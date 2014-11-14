@@ -8,10 +8,10 @@ This means you will need to manage two things (aside from any other configuratio
 
 .bashrc
 -------
-This file contains your custom module loads, shortcuts, and paths that you have manually defined. They could be copied between machines manually, or symlinked to a 'master' .bashrc you put in /projects/${username}/home/:
+This file contains your custom module loads, shortcuts, and paths that you have manually defined. They could be copied between machines manually, or symlinked to a 'master' .bashrc you put in /projects/${USER}/home/:
 
     rm ~/.bashrc
-    ln -s ~/.bashrc /projects/${username}/home/.bashrc
+    ln -s ~/.bashrc /projects/${USER}/home/.bashrc
 
 Note that if you symlink it to /projects and the network goes down, you won't be able to log in any longer.
 
