@@ -11,3 +11,15 @@
     $ ssh kimsrv "cat id_rsa.pub >> ~/.ssh/authorized_keys"
     ```
 3. You should now be able to log in remotely from your computer. Ask one of us techie people for the hostname to ssh to. (We don't want to advertise that here. `:D`)
+
+## Remote access for journal articles (SOCKS proxy)
+
+Wouldn't it be nice if you could access journal articles at home, in the same way you do from the university? In this part we'll use the SSH connection to the lab as a route for web traffic. To do this we'll need to a) tell SSH to act as a "web proxy", and b) tell your browser to use the SSH web proxy. 
+
+1. Make an ssh connection to lab, but this time use the option `-D 5048` when you call ssh, e.g. `ssh -D 5048 hostname`. The -D option tells SSH to run a proxy on port 5048. 
+
+2. In your browser, configure it to use a SOCKS proxy on host `localhost` and port `5048`. 
+
+Search "ssh socks proxy <your browser name>" for more detailed instructions, for instance: 
+
+> http://www.cs.columbia.edu/crf/howto/ssh-tunnel-web.html
