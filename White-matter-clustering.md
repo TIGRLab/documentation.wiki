@@ -11,7 +11,7 @@ That's a mouthful, but roughly the situation is this:
 2. Unfortunately, to run any statistics on these groups (e.g. find mean FA per tract) we need to have the groups of clusters represented using the Models plugin. 
 3. The Models plugin *does not* let you group clusters interactively by pointing and clicking on the image. So that sucks. 
 
-Solution: @pipitone has written a helpful script that take a PickTracts group file, and MRML scene file, and spits out a MRML scene file with the groups represented as Model Hierarchies. 
+Solution: @pipitone has written a helpful script that takes a PickTracts group file, and MRML scene file, and spits out a MRML scene file with the groups represented as Model Hierarchies. 
 
 The script is here online: 
 https://github.com/pipitone/whitematteranalysis/blob/picktracts-converter/bin/picktracts_converter.py
