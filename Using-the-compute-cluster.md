@@ -1,8 +1,60 @@
 A compute cluster is a just a pile of computers set up to allow you to easily run processes on them. In the TIGR lab we have a cluster made up from our workstations, and the cluster itself is managed by the Grid Engine software. 
 
-- Monitoring jobs using `qstat`
-- Using `qsub` to submit commands
-- Using `sge_batch` and `sge_array` from the `SGE-extras` module
-- Submitting jobs that use more than one process
-- Submitting jobs that use lots of memory
-- Other compute clusters we use (SCC, SciNet)
+### Monitoring job status
+- Use `qstat` to see the status of your jobs. 
+- Use `qstat -u'*'` to see the status of everyone's jobs. 
+- Use `qtop` from the `SGE-extras` module to see an updating display of job status. 
+
+### Submitting a job to the queue
+- `qsub` is your friend. Use it like so: 
+
+   ```sh 
+   qsub -V -cwd <command>     # where <command> is your command line to run
+   ```
+   There are many many options for `qsub`, check the `man` page for details. 
+- A more friendly way of submitting jobs is available from the `SGE-extras` module: 
+
+   ```sh
+    sge_batch <command>
+   ```
+
+### Submitting many jobs at once
+- Use a for-loop to submit many individual jobs. e.g.:
+
+   ```sh
+   for i in {0..100}; do 
+      sge_batch process_subject $i
+   done
+   ```
+- Use an "array job", which is a single job that has as many parts as you have commands. 
+   1. Create a file with all of your commands in it, one per line:
+
+      ```sh
+      for i in {0..100}; do 
+         echo process_subject $i       # echo the command
+      done > commands.txt              # save all commands in a file
+      ```
+   2. Use `sge_submit_array` from the `SGE-extras` module to submit an single job that runs those commands: 
+
+        ```sh
+        sge_submit_array commands.txt
+        ```
+
+### Submitting jobs that use lots of memory
+
+When using `qsub`, `sge_batch`, or `sge_submit_array`, use the `-l` option, like so: 
+
+```sh
+qsub -V -cwd -l mem_free=8G,virtual_free=8G <command>
+```
+
+Set `mem_free` and `virtual_free` to whatever your maximum expected memory consumption will be. Be generous. 
+
+### Submitting jobs that use more than one process
+When using `qsub`, `sge_batch`, or `sge_submit_array`, use the `-pe` option, like so: 
+
+```sh
+qsub -V -cwd -pe per_node 8 <command>
+```
+
+In the example above, we've requested 8 cores per job.
