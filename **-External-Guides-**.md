@@ -1,31 +1,10 @@
-**Freesurfer Cortical Thickness Analysis** 
 
-http://blog.cogneurostats.com/?p=521
-
-**Network Science Course by Albert-László Barabási**
-
-http://barabasilab.neu.edu/courses/phys5116/
-
-**Angry Guide to R**
-
-http://tim-smith.us/arrgh/index.html
-
-**Git -- A Simple Guide**
-
-http://rogerdudler.github.io/git-guide/
-
-**7 Ways to Plot Dendrograms in R**
-
-http://gastonsanchez.com/blog/how-to/2012/10/03/Dendrograms.html
-
-**Python Matplotlib Tutorial**
-
-http://www.labri.fr/perso/nrougier/teaching/matplotlib/
-
-**Seaborn: Python Matplotlib Extension Library**
-
-http://stanford.edu/~mwaskom/software/seaborn/
-
-**MRI Basics & Physics**
-
-http://mri-q.com/
+- [Freesurfer Cortical Thickness Analysis](http://blog.cogneurostats.com/?p=521)
+- [Network Science Course by Albert-László Barabási](http://barabasilab.neu.edu/courses/phys5116/)
+  - Also [this commentary](https://news.ycombinator.com/item?id=9555547)
+- [Angry Guide to R](http://tim-smith.us/arrgh/index.html)
+- [Git -- A Simple Guide](http://rogerdudler.github.io/git-guide/)
+- [7 Ways to Plot Dendrograms in R](http://gastonsanchez.com/blog/how-to/2012/10/03/Dendrograms.html)
+- [Python Matplotlib Tutorial](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
+- [Seaborn: Python Matplotlib Extension Library](http://stanford.edu/~mwaskom/software/seaborn/)
+- [MRI Basics & Physics](http://mri-q.com/)
