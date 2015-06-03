@@ -26,3 +26,6 @@ http://www.labri.fr/perso/nrougier/teaching/matplotlib/
 
 http://stanford.edu/~mwaskom/software/seaborn/
 
+**MRI Basics & Physics**
+
+http://mri-q.com/
