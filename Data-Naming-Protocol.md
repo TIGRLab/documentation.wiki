@@ -1,0 +1,88 @@
+This document describes a naming protocol for our data files that explicitly indicates who, what, when, and where the data was acquired. The naming protocol is inspired by the  [OBI naming scheme](https://github.com/TIGRLab/spins/raw/master/docs/guides/spred-upload-tutorial-v1.5.pdf). 
+
+## Standard Prefix
+
+Generally, each data file should start with a string that follows this pattern: 
+
+```
+[study]_[site]_[subjectid]_[timepoint]_[repeat]
+```
+
+Where, 
+- `[study]` is a short code indicating the overall study (eg. "`DTI`") and may be modified to indicate major study protocol differences (e.g. "`COGBDY`" vs. "COGBDO" to distinguish between young and older COGBD protocols).
+- `[site]` indicates the site/scanner used (e.g. `CMH` indicates the CAMH 3T scanner)
+- `[timepoint]` indicates which time point in the study design the data was collected for (e.g. 01 for baseline, 02 for 5yr follow up, etc..)
+- `[repeat]` is a sequential numbering over scans at each time point in order that repeats/redos are obvious (i.e. the first scan at time point `01` is labeled `_01_01`, and a redo scan to collect a mis-acquired sequence would be labeled with as `_01_02`). 
+
+For example, the first time a follow up scan for subject H240 is completed in the "DTI" study using the CAMH scanner, we might label it as `DTI_CMH_H240_02_01`. If the subject had to come in a second day to complete or repeat some acquisitions, we would label those files as `DTI_CMH_H240_02_02` (i.e. a repeat code of '02' because this is the second time they've come in for the '02' timepoint). 
+
+The following table lists  our current studies by name, study and site codes to use in the naming, and a few example file names to illustrate this naming protocol in action: 
+
+| Study Name       | Study Code | Sites                  | Examples                   | 
+|------------------|------------|------------------------|----------------------------| 
+| DTI study        | DTI        | TGH, CMH               | `DTI_TGH_H001_01_01`       | 
+| SPINS            | SPN01      | CMH, ZHH, MRC          | `SPN01_CMH_0002_01_02`     | 
+| COGBD - older    | COGBO      | CMH                    | `COGBO_CMH_203211_01_01`   | 
+| COGBD - younger  | COGBY      | CMH                    | `COGBY_CMH_208260_01_01`   | 
+| rTMS working mem | RTMSWM     | CMH                    | `RMTSWM_CMH_WM001_02_01`   | 
+| STOPPDII         | STOPPD     | MAS, PMC, NKI, CMH     | `STOPPD_PMC_310010_02_01`  |
+| PRELAPSE         | PRE01      |  
+
+## Sites
+
+| Site                                   | Code |
+|----------------------------------------|------|
+| Toronto General Hospital               | TGH  |
+| Centre for Addiction and Mental Health | CMH  |      
+| University of Massachusetts            | MAS  |
+| Maryland Psychiatric Research Centre   | MRC  | 
+| Zucker Hillside Hospital               | ZHH  | 
+| Pittsburg Medical Center               | PMC  |
+| Nathan Kline Institute                 | NKI  |
+| U Iowa College of Med                  | IWA  |
+| U Minnesota                            | MIN  |
+| Grady Hospital                         | GRD  |
+| Cherry Street                          | CRY  |
+| Borgess WMU School of Medicine         | BRG  |
+| Creighton U.                           | CTN  |
+| Peace Health                           | PCE  |
+| Stanford University                    | SFD  |
+| U Texas                                | TXS  |
+| U Michigan                             | MCH  |
+
+
+
+
+
+
+
+## Extended  Naming
+
+The naming scheme above specifies naming an entire dataset acquired at a point in time, but the naming scheme can be extended to label different kinds of data within that acquisition. For instance, in an MR exam, each series could be labelled separately to indicate T1 vs. T2 vs. DTI data.
+
+Generally, extending naming should follow this convention: 
+
+```
+<prefix>_[type]_[description]
+```
+
+where 
+- `<prefix>` is the full prefix as described above.
+- `[type]` is a friendly short code to indicate the type of data, e.g. `T1`, `T2`, `DTI`
+- `[description]` is longer and more specific string that describes the data. It should not contain underscores (_) or spaces.  For instance, for exam series, the description field should be mangled (see below) version of the MR scanner's series description field, e.g. `AXIAL-DIFFUSION-TENSOR-23`
+
+For instance, for the exam `DTI_TGH_H001_02_01`, we would have the following extended file names: 
+
+| Series Description      | Full Name |
+| ----------------------- | ---------------- |
+| 3-PLANE LOC             | `DTI_TGH_H001_02_01_LOC_3-PLANE-LOC` |
+| Calibration             | `DTI_TGH_H001_02_01_CAL_Calibration` |
+| AXIAL 3D SPGR IR PREP   | `DTI_TGH_H001_02_01_T1_AXIAL-3D-SPGR-IR-PREP` |
+| AX FSE PD/T2 2.0 mm     | `DTI_TGH_H001_02_01_PD_AX-FSE-PD-T2-2.0-mm` |
+| AX FLAIR                | `DTI_TGH_H001_02_01_FLAIR_AX-FLAIR` |
+| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI_AXIAL-DIFFUSION-TENSOR-23` |
+| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI_AXIAL-DIFFUSION-TENSOR-23` |
+| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI_AXIAL-DIFFUSION-TENSOR-23` |
+
+**Mangling** is simply this: characters that aren't numbers or letters are converted to a `-` character, and runs of `-`s are converted to a single `-`.
+
