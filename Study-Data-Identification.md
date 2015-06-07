@@ -1,4 +1,4 @@
-Our [Data Naming Protocol] outlines how data files should be unambiguously named after participants and sites are given identifiers. *This* document describes how, for our specific studies, we will generate new identifiers. 
+Our [[Data Naming Protocol]] outlines how data files should be unambiguously named after participants and sites are given identifiers. *This* document describes how, for our specific studies, we will generate new identifiers. 
 
 ## DTI Study 
 Subject identifiers follow the format: 
