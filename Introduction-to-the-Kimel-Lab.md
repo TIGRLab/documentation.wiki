@@ -1,4 +1,4 @@
-# Instructions for new members to the Kimel Lab
+Here are a few introductory notes for new members to the lab. 
 
 ## Github repository
 
