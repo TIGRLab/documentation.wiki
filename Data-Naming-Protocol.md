@@ -63,26 +63,28 @@ The naming scheme above specifies naming an entire dataset acquired at a point i
 Generally, extending naming should follow this convention: 
 
 ```
-<prefix>_[type]_[description]
+<prefix>_[tag]_[series]_[description]
 ```
 
 where 
 - `<prefix>` is the full prefix as described above.
-- `[type]` is a friendly short code to indicate the type of data, e.g. `T1`, `T2`, `DTI`
-- `[description]` is longer and more specific string that describes the data. It should not contain underscores (_) or spaces.  For instance, for exam series, the description field should be mangled (see below) version of the MR scanner's series description field, e.g. `AXIAL-DIFFUSION-TENSOR-23`
+- `[tag]` is a friendly short code to indicate the type of data, e.g. `T1`, `T2`, `DTI33-1000`
+- `[series]` is a number enumerating this acquisition within the exam. 
+- `[description]` is longer and more specific string that describes the data. It should not contain 
+underscores (_) or spaces.  For instance, for exam series, the description field should be mangled (see below) version of the MR scanner's series description field, e.g. `AXIAL-DIFFUSION-TENSOR-23`
 
 For instance, for the exam `DTI_TGH_H001_02_01`, we would have the following extended file names: 
 
 | Series Description      | Full Name |
 | ----------------------- | ---------------- |
-| 3-PLANE LOC             | `DTI_TGH_H001_02_01_LOC_3-PLANE-LOC` |
-| Calibration             | `DTI_TGH_H001_02_01_CAL_Calibration` |
-| AXIAL 3D SPGR IR PREP   | `DTI_TGH_H001_02_01_T1_AXIAL-3D-SPGR-IR-PREP` |
-| AX FSE PD/T2 2.0 mm     | `DTI_TGH_H001_02_01_PD_AX-FSE-PD-T2-2.0-mm` |
-| AX FLAIR                | `DTI_TGH_H001_02_01_FLAIR_AX-FLAIR` |
-| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI_AXIAL-DIFFUSION-TENSOR-23` |
-| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI_AXIAL-DIFFUSION-TENSOR-23` |
-| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI_AXIAL-DIFFUSION-TENSOR-23` |
+| 3-PLANE LOC             | `DTI_TGH_H001_02_01_LOC_01_3-PLANE-LOC` |
+| Calibration             | `DTI_TGH_H001_02_01__CAL_04_Calibration` |
+| AXIAL 3D SPGR IR PREP   | `DTI_TGH_H001_02_01_T1_04_AXIAL-3D-SPGR-IR-PREP` |
+| AX FSE PD/T2 2.0 mm     | `DTI_TGH_H001_02_01_PD_09_AX-FSE-PD-T2-2.0-mm` |
+| AX FLAIR                | `DTI_TGH_H001_02_01_FLAIR_12_AX-FLAIR` |
+| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI23-1000_10_AXIAL-DIFFUSION-TENSOR-23` |
+| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI23-1000_04_AXIAL-DIFFUSION-TENSOR-23` |
+| AXIAL DIFFUSION TENSOR (23) | `DTI_TGH_H001_02_01_DTI23-1000_05_AXIAL-DIFFUSION-TENSOR-23` |
 
 **Mangling** is simply this: characters that aren't numbers or letters are converted to a `-` character, and runs of `-`s are converted to a single `-`.
 
