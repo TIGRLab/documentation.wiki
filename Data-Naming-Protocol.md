@@ -5,16 +5,16 @@ This document describes a naming protocol for our data files that explicitly ind
 Generally, each data file should start with a string that follows this pattern: 
 
 ```
-[study]_[site]_[subjectid]_[timepoint]_[repeat]
+[study]_[site]_[subjectid]_[timepoint]_[session]
 ```
 
 Where, 
 - `[study]` is a short code indicating the overall study (eg. "`DTI`") and may be modified to indicate major study protocol differences (e.g. "`COGBDY`" vs. "COGBDO" to distinguish between young and older COGBD protocols).
 - `[site]` indicates the site/scanner used (e.g. `CMH` indicates the CAMH 3T scanner)
 - `[timepoint]` indicates which time point in the study design the data was collected for (e.g. 01 for baseline, 02 for 5yr follow up, etc..)
-- `[repeat]` is a sequential numbering over scans at each time point in order that repeats/redos are obvious (i.e. the first scan at time point `01` is labeled `_01_01`, and a redo scan to collect a mis-acquired sequence would be labeled with as `_01_02`). 
+- `[session]` is a sequential numbering over scans at each time point in order that repeats/redos are obvious (i.e. the first scan at time point `01` is labeled `_01_01`, and a redo scan to collect a mis-acquired sequence would be labeled with as `_01_02`). 
 
-For example, the first time a follow up scan for subject H240 is completed in the "DTI" study using the CAMH scanner, we might label it as `DTI_CMH_H240_02_01`. If the subject had to come in a second day to complete or repeat some acquisitions, we would label those files as `DTI_CMH_H240_02_02` (i.e. a repeat code of '02' because this is the second time they've come in for the '02' timepoint). 
+For example, the first time a follow up scan for subject H240 is completed in the "DTI" study using the CAMH scanner, we might label it as `DTI_CMH_H240_02_01`. If the subject had to come in a second day to complete or repeat some acquisitions, we would label those files as `DTI_CMH_H240_02_02` (i.e. a session code of '02' because this is the second time they've come in for the '02' timepoint). 
 
 The following table lists  our current studies by name, study and site codes to use in the naming, and a few example file names to illustrate this naming protocol in action: 
 
@@ -26,7 +26,7 @@ The following table lists  our current studies by name, study and site codes to 
 | COGBD - younger  | COGBY      | CMH                    | `COGBY_CMH_208260_01_01`   | 
 | rTMS working mem | RTMSWM     | CMH                    | `RMTSWM_CMH_WM001_02_01`   | 
 | STOPPDII         | STOPPD     | MAS, PMC, NKI, CMH     | `STOPPD_PMC_310010_02_01`  |
-| PRELAPSE         | PRE01      |  
+| PRELAPSE         | PRE01      |                        |                            |
 
 ## Sites
 
@@ -51,12 +51,7 @@ The following table lists  our current studies by name, study and site codes to 
 | U Michigan                             | MCH  |
 
 
-
-
-
-
-
-## Extended  Naming
+## Naming Scans Within Exams
 
 The naming scheme above specifies naming an entire dataset acquired at a point in time, but the naming scheme can be extended to label different kinds of data within that acquisition. For instance, in an MR exam, each series could be labelled separately to indicate T1 vs. T2 vs. DTI data.
 
