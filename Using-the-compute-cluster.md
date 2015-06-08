@@ -4,6 +4,7 @@ A compute cluster is a just a pile of computers set up to allow you to easily ru
 - Use `qstat` to see the status of your jobs. 
 - Use `qstat -u'*'` to see the status of everyone's jobs. 
 - Use `qtop` from the `SGE-extras` module to see an updating display of job status. 
+- Use 'qdel' to delete your jobs (e.g. `qdel '*'` to delete all jobs, or `qdel 193295` to delete the job with ID 193295)
 
 ### Submitting a job to the queue
 - `qsub` is your friend. Use it like so: 
