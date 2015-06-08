@@ -1,8 +1,10 @@
 In short: don't. 
 
-The RIC network should not be used to transfer (in or out) datasets more than 100-200GB in a day. 
+At least, don't do it from the Research Imaging Centre (RIC) network. The RIC network should not be used to transfer (in or out) datasets more than 100-200GB in a day. 
 
-To copy data to SciNet via the SCC:
+Instead, transfer via the SCC. 
+
+For example, to copy data to SciNet via the SCC:
 
 ```sh
 # First, create an empty folder on the SCC 
