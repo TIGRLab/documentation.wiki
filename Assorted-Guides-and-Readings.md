@@ -4,12 +4,15 @@
 - [7 Ways to Plot Dendrograms in R](http://gastonsanchez.com/blog/how-to/2012/10/03/Dendrograms.html)
 - [Python Matplotlib Tutorial](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
 - [Seaborn: Python Matplotlib Extension Library](http://stanford.edu/~mwaskom/software/seaborn/)
-- [Freesurfer Cortical Thickness Analysis](http://blog.cogneurostats.com/?p=521)
 
 ## Statistics
 - [Nature: Statistics for Biologists](http://www.nature.com/collections/qghhqm)
 - [Standford: Statistical Learning Course](http://online.stanford.edu/course/statistical-learning-winter-2014)
 - [ An Introduction to Statistical Learning: with Applications in R](http://www-bcf.usc.edu/~gareth/ISL/)
+
+## Analysis 
+- [Bioinformatics Workshops](bioinformatics.ca/workshops/2013)
+- [Freesurfer Cortical Thickness Analysis](http://blog.cogneurostats.com/?p=521)
 
 ## Science
 - [Network Science Course by Albert-László Barabási](http://barabasilab.neu.edu/courses/phys5116/)
