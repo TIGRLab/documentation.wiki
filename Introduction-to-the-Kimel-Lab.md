@@ -1,17 +1,20 @@
 Here are a few introductory notes for new members to the lab. 
 
+## Getting started TODO list: 
+- [ ] Request access to the kimel-lab mailing list: send an email to kimel-lab-join@info2.camh.net
+- [ ] Get an account set up on the kimel lab network
+- [ ] Create a [github account](http://github.com) and send your username to Jon/Joseph
+- [ ] Read through the rest of this page and this wiki! Once you have your github account, you may add/edit pages (please do!)
+
 ## Github repository
 
-1.	Create a Github account at: http://github.com  
-2.	Go through the documentation section: http://github.com/tigrlab/documentation/wiki 
-3.	File any issues you have with the system/software/data here: http://github.com/TIGRLab/admin/issues  
+File any issues you have with the system/software/data here: http://github.com/TIGRLab/admin/issues  
 
 ## Lab File System
 
-1. Ask Jon Pipitone to create an account for you on the imaging-research lab network.
-2. Useful folders on the File System:
-  + `/projects`: Shared folder that is backed up nightly and keeps a month’s back up log.
-  + `/scratch`: Shared folder with no back up.
+Useful folders on the File System:
+  + `/projects`: Shared folder that is backed up nightly and keeps a month’s back up log. Put your important code/data here. 
+  + `/scratch`: Shared folder with no back up. This is a good place for working files that can easily be regenerated. Once you know your work is good enough to backup, move it to `/projects`
   + `/archive/data-2.0`: Contains data from past and current studies.
   + Every study in the archive has the following folders and information. Here I have used the RTMSWM study as an example (`/archive/data-2.0/RTMSWM` folder):
     1.	`qc/`: contains pdf files with information for quality control (including BOLD contrast, head motion, signal-to-fluctuation-noise ratio (SFNR), fMRI slice/TR abnormalities).
