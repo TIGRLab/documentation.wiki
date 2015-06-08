@@ -1,6 +1,8 @@
 ## Software
 - [Angry Guide to R](http://tim-smith.us/arrgh/index.html)
-- [Git -- A Simple Guide](http://rogerdudler.github.io/git-guide/)
+- Git
+  - [Git -- A Simple Guide](http://rogerdudler.github.io/git-guide/)
+  - [How to undo (almost) anything with Git](https://github.com/blog/2019-how-to-undo-almost-anything-with-git)
 - [7 Ways to Plot Dendrograms in R](http://gastonsanchez.com/blog/how-to/2012/10/03/Dendrograms.html)
 - [Python Matplotlib Tutorial](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
 - [Seaborn: Python Matplotlib Extension Library](http://stanford.edu/~mwaskom/software/seaborn/)
