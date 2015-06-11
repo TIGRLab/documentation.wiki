@@ -11,6 +11,7 @@
 - [Nature: Statistics for Biologists](http://www.nature.com/collections/qghhqm)
 - [Standford: Statistical Learning Course](http://online.stanford.edu/course/statistical-learning-winter-2014)
 - [ An Introduction to Statistical Learning: with Applications in R](http://www-bcf.usc.edu/~gareth/ISL/)
+- [Model-Based Machine Learning](http://www.mbmlbook.com/toc.html)
 
 ## Analysis 
 - [Bioinformatics Workshops](bioinformatics.ca/workshops/2013)
