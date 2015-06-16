@@ -3,9 +3,9 @@
 - Git
   - [Git -- A Simple Guide](http://rogerdudler.github.io/git-guide/)
   - [How to undo (almost) anything with Git](https://github.com/blog/2019-how-to-undo-almost-anything-with-git)
-- [7 Ways to Plot Dendrograms in R](http://gastonsanchez.com/blog/how-to/2012/10/03/Dendrograms.html)
 - [Python Matplotlib Tutorial](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
 - [Seaborn: Python Matplotlib Extension Library](http://stanford.edu/~mwaskom/software/seaborn/)
+- [The Art of the Commandline](https://github.com/jlevy/the-art-of-command-line)
 
 ## Statistics
 - [Nature: Statistics for Biologists](http://www.nature.com/collections/qghhqm)
@@ -16,6 +16,7 @@
 ## Analysis 
 - [Bioinformatics Workshops](bioinformatics.ca/workshops/2013)
 - [Freesurfer Cortical Thickness Analysis](http://blog.cogneurostats.com/?p=521)
+- [7 Ways to Plot Dendrograms in R](http://gastonsanchez.com/blog/how-to/2012/10/03/Dendrograms.html)
 
 ## Science
 - [Network Science Course by Albert-László Barabási](http://barabasilab.neu.edu/courses/phys5116/)
