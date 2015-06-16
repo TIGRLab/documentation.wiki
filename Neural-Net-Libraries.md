@@ -19,7 +19,7 @@ This will display which GPU is installed. Make sure it is CUDA compatible by ver
 [CUDA compatible NVIDIA GPUs](https://developer.nvidia.com/cuda-gpus)
 
 ## Upgrading Drivers
-Warning: The following section requires sudo access, and is based on documentation provided by NVIDIA. Refer to the this link for more specific info:
+Warning: The following section requires sudo access, and is based on documentation provided by NVIDIA. Refer to this link for more specific info:
 [CUDA Getting Started](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html)
 
 First, check which version of the drivers you currently have. The 311.* series of drivers may be installed by default, in which case you will need to upgrade to the current set of drivers.  
