@@ -1,0 +1,78 @@
+# Documentation
+[NVIDIA CUDA Documentation](http://docs.nvidia.com/cuda/index.html)  
+[Blocks](http://blocks.readthedocs.org/en/latest/index.html)  
+[Theano](http://deeplearning.net/software/theano/index.html)  
+[Caffe](http://caffe.berkeleyvision.org/)  
+[Blocks Forums](https://groups.google.com/forum/#!forum/blocks-users)  
+[Theano Forums](https://groups.google.com/forum/#!forum/theano-users)  
+[Caffe Forums](https://groups.google.com/forum/#!forum/caffe-users)  
+
+
+# GPU Drivers
+Training neural networks is hard work: you definitely want to let your GPU do the heavy lifting. This section describes how to upgrade your GPU drivers to the latest stable release which works with both of the neural network libraries described below.
+
+## Do you have a CUDA compatible GPU?
+Check whether your system has an NVIDIA GPU from the command line:  
+`$ lspci | grep VGA`
+
+This will display which GPU is installed. Make sure it is CUDA compatible by verifying that it's listed somewhere here:
+[CUDA compatible NVIDIA GPUs](https://developer.nvidia.com/cuda-gpus)
+
+## Upgrading Drivers
+Warning: The following section requires sudo access, and is based on documentation provided by NVIDIA. Refer to the this link for more specific info:
+[CUDA Getting Started](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html)
+
+First, check which version of the drivers you currently have. The 311.* series of drivers may be installed by default, in which case you will need to upgrade to the current set of drivers.  
+`$ nvidia-smi`
+
+We upgrade the CUDA and GPU drivers using apt-get. First, download the 
+[Ubuntu CUDA Network Installer](https://developer.nvidia.com/cuda-downloads) to disk, and install the cuda repository:  
+`$ sudo dpkg -i cuda-repo-<distro>_<version>_<architecture>.deb`
+
+Update your repository cache:  
+`$ sudo apt-get update`
+
+Upgrade your cuda drivers:  
+`$ sudo apt-get install cuda-drivers`
+
+Install the cuda toolkit:  
+`$ sudo apt-get install cuda`
+
+Update your $HOME/.bashrc file to contain the following environment variables:  
+`export PATH=/usr/local/cuda-7.0/bin:$PATH`  
+`export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:$LD_LIBRARY_PATH`
+
+Verify that the Driver Version listed in the nvidia-smi output has changed to the current driver. You may need to reboot the system.
+
+# Blocks and Theano
+Fortunately, the Theano and Blocks libraries can be installed entirely within a virtual environment. This section describes how to install Blocks/Theano into an anaconda environment.
+
+## Miniconda
+Download the miniconda bash install script from [here](http://conda.pydata.org/miniconda.html), and run it. Once finished with the install, create a new environment for blocks/theano:  
+`$ conda create -n myenv python=2.7`
+
+Activate your new environment and install dependencies:  
+`$ source activate myenv`  
+`$ conda install hdf5 scipy h5py`  
+
+You may want to add this variable to your $HOME/.bashrc file:  
+`export HDF5_DIR=/path/to/your/new/conda/env/include/`
+
+## Theano
+From your conda shell, install the bleeding-edge Theano:  
+`$ pip install --no-deps git+git://github.com/Theano/Theano.git`
+
+## Blocks
+Fork and locally clone Blocks as described in their [documentation](http://blocks.readthedocs.org/en/latest/setup.html)
+
+From the same terminal where you activated your conda environment, install Blocks locally:  
+`$ pip install -e git+git@github.com:USER/blocks.git#egg=blocks[test,docs] --src=$HOME \
+  -r https://raw.githubusercontent.com/mila-udem/blocks/master/requirements.txt`
+
+Set up an env variable for FUEL (Block's data library):  
+`export FUEL_DATA_PATH=/path/to/your/data/folder/`
+
+For real time plotting, you may want to install bokeh:  
+`conda install bokeh`
+
+# Caffe
