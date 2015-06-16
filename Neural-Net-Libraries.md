@@ -11,14 +11,14 @@
 # GPU Drivers
 Training neural networks is hard work: you definitely want to let your GPU do the heavy lifting. This section describes how to upgrade your GPU drivers to the latest stable release which works with both of the neural network libraries described below.
 
-## Do you have a CUDA compatible GPU?
+### Do you have a CUDA compatible GPU?
 Check whether your system has an NVIDIA GPU from the command line:  
 `$ lspci | grep VGA`
 
 This will display which GPU is installed. Make sure it is CUDA compatible by verifying that it's listed somewhere here:
 [CUDA compatible NVIDIA GPUs](https://developer.nvidia.com/cuda-gpus)
 
-## Upgrading Drivers
+### Upgrading Drivers
 Warning: The following section requires sudo access, and is based on documentation provided by NVIDIA. Refer to this link for more specific info:
 [CUDA Getting Started](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html)
 
@@ -47,7 +47,7 @@ Verify that the Driver Version listed in the nvidia-smi output has changed to th
 # Blocks and Theano
 Fortunately, the Theano and Blocks libraries can be installed entirely within a virtual environment. This section describes how to install Blocks/Theano into an anaconda environment.
 
-## Miniconda
+### Miniconda
 Download the miniconda bash install script from [here](http://conda.pydata.org/miniconda.html), and run it. Once finished with the install, create a new environment for blocks/theano:  
 `$ conda create -n myenv python=2.7`
 
@@ -58,11 +58,11 @@ Activate your new environment and install dependencies:
 You may want to add this variable to your $HOME/.bashrc file:  
 `export HDF5_DIR=/path/to/your/new/conda/env/include/`
 
-## Theano
+### Theano
 From your conda shell, install the bleeding-edge Theano:  
 `$ pip install --no-deps git+git://github.com/Theano/Theano.git`
 
-## Blocks
+### Blocks
 Fork and locally clone Blocks as described in their [documentation](http://blocks.readthedocs.org/en/latest/setup.html)
 
 From the same terminal where you activated your conda environment, install Blocks locally:  
@@ -76,3 +76,27 @@ For real time plotting, you may want to install bokeh:
 `conda install bokeh`
 
 # Caffe
+Caffe uses several dependencies that are not available for the anaconda virtual env, so the following section describes how to set up Caffe on your system and assumes you have sudo access. The instructions are based on the [Ubuntu Installation](http://caffe.berkeleyvision.org/install_apt.html) documentation.
+
+### Dependencies
+All of the dependencies can be installed using apt-get:  
+`$ sudo apt-get install libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev libatlas-base-dev python-dev libgflags-dev libgoogle-glog-dev liblmdb-dev protobuf-compiler`
+
+Now locally clone Caffe directly from the github site:  
+`$ git clone https://github.com/BVLC/caffe.git`
+
+### Building Caffe
+Create a copy of the Makefile.config.example file. Unless you have a specific virtual env set up for your python dependencies, or want to compile Caffe to use cuDNN, you should not need to edit it. See the [installation docs](http://caffe.berkeleyvision.org/installation.html) for details.
+
+Make Caffe using, say, 8 threads for faster compilation:  
+`make all -j8`  
+
+Ensure all the tests pass:
+`make test`  
+`make runtest`
+
+Add the built caffe binaries to your $PATH for ease of access:  
+`export PATH=/path/to/caffe/build/tools:$PATH`
+
+
+
