@@ -4,7 +4,17 @@ A compute cluster is a just a pile of computers set up to allow you to easily ru
 - Use `qstat` to see the status of your jobs. 
 - Use `qstat -u'*'` to see the status of everyone's jobs. 
 - Use `qtop` from the `SGE-extras` module to see an updating display of job status. 
-- Use 'qdel' to delete your jobs (e.g. `qdel '*'` to delete all jobs, or `qdel 193295` to delete the job with ID 193295)
+- Use `qdel` to delete your jobs (e.g. `qdel '*'` to delete all jobs, or `qdel 193295` to delete the job with ID 193295)
+- Look at the following log file on `mrsdti`: `/var/spool/gridengine/qmaster/messages`. It should have log entries for jobs that are failing. 
+
+### Disabling/enabling computers from the queue
+If you need your workstation in order to do local, intensive processing you can remove it from the queue so that jobs are scheduled on it: 
+
+    $ qmod -d main.q@computername    (e.g. qmod -d main.q@davinci.kimel.ric)
+
+And enable it like so: 
+
+    $ qmod -e main.q@computername
 
 ### Submitting a job to the queue
 - `qsub` is your friend. Use it like so: 
