@@ -1,4 +1,18 @@
-A compute cluster is a just a pile of computers set up to allow you to easily run processes on them. In the TIGR lab we have a cluster made up from our workstations, and the cluster itself is managed by the Grid Engine software. 
+A compute cluster is a just a pile of computers set up to allow you to easily run processes on them. In the TIGR lab we have access to several different clusters: 
+
+- The CAMH Specialised Computing Centre (SCC): a cluster of about ~20 nodes.
+- The TIGR Lab cluster: a cluster made up from our workstations, and the cluster itself is managed by the Grid Engine software. About ~160 cores. 
+- U of T's SciNet: a massive cluster of upwards of 3000 nodes, each with 16 hyperthreaded cores. There is also a GPU cluster, and high memory cluster, and others. For more info, see [the SciNet wiki](https://wiki.scinet.utoronto.ca/wiki/index.php/SciNet_User_Support_Library)
+
+## CAMH Specialised Computing Centre (SCC)
+
+For more info and to get a user account, visit: http://info2.camh.net/scc/index.php/Users_Guide
+
+To access the SCC from the Research Imaging Centre network: 
+ - login via: `login.scc.camh.net`
+ - fila transfer via: `ftp.scc.camh.net`
+
+## TIGR Lab Cluster
 
 ### Monitoring job status
 - Use `qstat` to see the status of your jobs. 
