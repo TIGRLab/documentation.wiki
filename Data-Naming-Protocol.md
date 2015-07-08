@@ -22,13 +22,15 @@ The following table lists  our current studies by name, study and site codes to 
 
 | Study Name       | Study Code | Sites                  | Examples                   | 
 |------------------|------------|------------------------|----------------------------| 
+| Anorexa study    | ANDT       | CMH                    | `ANDT_CMH_201_01_01`       |
+| Autism study     | ASDD       | CMH                    | `ASDD_CMH_EF00_01_01`      |
 | DTI study        | DTI        | TGH, CMH               | `DTI_TGH_H001_01_01`       | 
 | SPINS            | SPN01      | CMH, ZHH, MRC          | `SPN01_CMH_0002_01_02`     | 
-| COGBD - older    | COGBDO     | CMH                    | `COGBDO_CMH_203211_01_01`  | 
-| COGBD - younger  | COGBDY     | CMH                    | `COGBDY_CMH_208260_01_01`  | 
+| COGBD older      | COGBDO     | CMH                    | `COGBDO_CMH_203211_01_01`  | 
+| COGBD younger    | COGBDY     | CMH                    | `COGBDY_CMH_208260_01_01`  |  
 | rTMS working mem | RTMSWM     | CMH                    | `RMTSWM_CMH_WM001_02_01`   | 
 | STOPPDII         | STOPPD     | MAS, PMC, NKI, CMH     | `STOPPD_PMC_310010_02_01`  |
-| PRELAPSE         | PRE01      |                        |                            |
+| PRELAPSE         | PRE01      | many :D                |                            |
 
 ## Sites
 
