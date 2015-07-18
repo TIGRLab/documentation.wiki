@@ -41,7 +41,7 @@ If you are already in the lab, do the following:
 
 From outside, we need to use a 'proxy server' to first connect to the login node (`kimsrv`), and then from there connect to your X2GO server running on the workstation of your choice. Remember, the login node is a WEAKLING and if you run any jobs on it everyone will cry.
 
-This assumes you already have passwordless ssh setup to kimsrv on your machine. If you don't, [set it up!](#SSH-access)
+This assumes you already have passwordless ssh setup to kimsrv on your machine. If you don't, [set it up!](https://github.com/TIGRLab/documentation/wiki/Remote-Access#ssh-access)
 
 + Download an X2GO client: http://wiki.x2go.org/doku.php/doc:installation:x2goclient
 + On your computer, generate an SSH key pair and install the public key in your user account on `kimsrv`. See [[Remote Access|Remote Access]] for instructions on how to do this. 
