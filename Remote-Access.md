@@ -1,4 +1,5 @@
-# SSH Access
+SSH Access
+----------
 1. On the computer you want to connect remotely with (e.g. your laptop, home computer, etc), generate an SSH key pair with the command: 
 
     ```bash
@@ -13,8 +14,8 @@
     ```
 3. You should now be able to log in remotely from your computer. Ask one of us techie people for the hostname to ssh to. (We don't want to advertise that here. `:D`)
 
-## Remote access for journal articles (SOCKS proxy)
-
+Remote access for journal articles (SOCKS proxy)
+------------------------------------------------
 Wouldn't it be nice if you could access journal articles at home, in the same way you do from the university? In this part we'll use the SSH connection to the lab as a route for web traffic. To do this we'll need to a) tell SSH to act as a "web proxy", and b) tell your browser to use the SSH web proxy. 
 
 1. Make an ssh connection to lab, but this time use the option `-D 5048` when you call ssh, e.g. `ssh -D 5048 hostname`. The -D option tells SSH to run a proxy on port 5048. 
@@ -25,8 +26,8 @@ Search "ssh socks proxy <your browser name>" for more detailed instructions, for
 
 > http://www.cs.columbia.edu/crf/howto/ssh-tunnel-web.html
 
-
-# Remote Desktop Access using X2GO
+Remote Desktop Access using X2GO
+--------------------------------
 All workstations are configured for remote desktop access using [x2go](http://x2go.org). This will allow you to easily use GUI programs from home (and is generally faster than plain x-forwarding a la `ssh -X bob@compukewl.ca`).
 
 **Logging in from inside the RIC network**
