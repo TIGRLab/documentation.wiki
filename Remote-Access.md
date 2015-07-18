@@ -49,6 +49,8 @@ Crucially, `kimsrv` will ALSO need passwordless access to the target workstation
 Finally:
 
 + Download an X2GO client: http://wiki.x2go.org/doku.php/doc:installation:x2goclient
++ Click the 'new session' button on the top left corner (looks like a page with a star inside).
++ Everything we need to configure is on the 'session' tab.
 + Turn on 'try auto login' and 'use proxy server'.
 + For server: use the workstation you want to connect to `[hostname].kimel.ric`.
 + For server: login is your username and SSH port is `22`.
