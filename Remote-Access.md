@@ -42,9 +42,18 @@ If you are already in the lab, do the following:
 
 From outside, we need to use a 'proxy server' to first connect to the login node (`kimsrv`), and then from there connect to your X2GO server running on the workstation of your choice. Remember, the login node is a WEAKLING and if you run any jobs on it everyone will cry.
 
-This assumes you already have passwordless ssh setup to kimsrv on your machine. If you don't, [set it up!](https://github.com/TIGRLab/documentation/wiki/Remote-Access#ssh-access)
+This assumes you already have passwordless ssh setup to kimsrv on your machine. If you don't, [set it up!](https://github.com/TIGRLab/documentation/wiki/Remote-Access#ssh-access).
+
+Crucially, `kimsrv` will ALSO need passwordless access to the target workstation you want to access (e.g., the computer you sit at). To do this, generate an RSA key on kimsrv for your user, and copy the `id_rsa.pub` information into `authorized_keys` on the workstation you want to use. Or, do this for *all* the workstations (if you want to be a true player).
+
+Finally:
 
 + Download an X2GO client: http://wiki.x2go.org/doku.php/doc:installation:x2goclient
-+ On your computer, generate an SSH key pair and install the public key in your user account on `kimsrv`. See [[Remote Access|Remote Access]] for instructions on how to do this. 
++ Turn on 'try auto login' and 'use proxy server'.
++ For server: use the workstation you want to connect to `[hostname].kimel.ric`.
++ For server: login is your username and SSH port is `22`.
++ For proxy: type is SSH. Host is `da55.pet.utoronto.ca` and port is `993`.
++ For proxy: turn on 'same login as on X2Go Server' and 'SSH Agent or default SSH key'.
++ Session type is XFCE.
 
-Then, in your X2GO client, configure the connection as above, but also check off "Use Proxy server for SSH connection" and use public facing RIC center hostname, port and username you use for SSH remote access. Be sure to set your RSA/DSA key as your *private* key. 
+If you did all of this correctly, you should be able to connect directly to your workstation from home using X2Go without entering any passwords.
