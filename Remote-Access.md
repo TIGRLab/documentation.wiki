@@ -26,18 +26,24 @@ Search "ssh socks proxy <your browser name>" for more detailed instructions, for
 > http://www.cs.columbia.edu/crf/howto/ssh-tunnel-web.html
 
 
-# Remote Desktop Access
-We have one workstation configured for remote access, `golgi`, using the [x2go](http://x2go.org) server. You should use this workstation to run long running MATLAB jobs (see [#51](https://github.com/TIGRLab/admin/issues/51)).
+# Remote Desktop Access using X2GO
+All workstations are configured for remote desktop access using [x2go](http://x2go.org). This will allow you to easily use GUI programs from home (and is generally faster than plain x-forwarding a la `ssh -X bob@compukewl.ca`).
 
-## Logging in from the RIC network
+**Logging in from inside the RIC network**
 
-In your x2go client, use the host name `golgi.clarke-inst.on.ca`. Set the session type to `XFCE`. Use your TIGR lab username and password. 
+If you are already in the lab, do the following:
 
-## Logging in from outside the RIC network
++ In your x2go client, use the host name `[hostname].kimel.ric`. 
++ Set the session type to `XFCE`. 
++ Use your TIGR lab username for login and password. 
 
-To begin you'll need to things: 
+**Logging in from the outside**
 
-1. Download an X2GO client: http://wiki.x2go.org/doku.php/doc:installation:x2goclient
-2. On your computer, generate an SSH key pair and install the public key in your user account on `kimsrv`. See [[Remote Access|Remote Access]] for instructions on how to do this. 
+From outside, we need to use a 'proxy server' to first connect to the login node (`kimsrv`), and then from there connect to your X2GO server running on the workstation of your choice. Remember, the login node is a WEAKLING and if you run any jobs on it everyone will cry.
+
+This assumes you already have passwordless ssh setup to kimsrv on your machine. If you don't, [set it up!](#SSH-access)
+
++ Download an X2GO client: http://wiki.x2go.org/doku.php/doc:installation:x2goclient
++ On your computer, generate an SSH key pair and install the public key in your user account on `kimsrv`. See [[Remote Access|Remote Access]] for instructions on how to do this. 
 
 Then, in your X2GO client, configure the connection as above, but also check off "Use Proxy server for SSH connection" and use public facing RIC center hostname, port and username you use for SSH remote access. Be sure to set your RSA/DSA key as your *private* key. 
