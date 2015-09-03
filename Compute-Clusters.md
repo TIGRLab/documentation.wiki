@@ -108,6 +108,3 @@ For more info and to get a user account, visit: http://info2.camh.net/scc/index.
 To access the SCC from the Research Imaging Centre network: 
  - login via: `login.scc.camh.net`
  - fila transfer via: `ftp.scc.camh.net`
-
-**TIGR Lab Cluster**
-
