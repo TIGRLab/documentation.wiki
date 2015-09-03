@@ -35,6 +35,41 @@ And enable it like so:
     sge_batch <command>
    ```
 
+
+
+**Submitting many jobs at once**
+
+- Use a for-loop to submit many individual jobs. e.g.:
+
+   ```sh
+   for i in {0..100}; do 
+      sge_batch process_subject $i
+   done
+   ```
+- Use an "array job", which is a single job that has as many parts as you have commands. 
+   1. Create a file with all of your commands in it, one per line:
+
+      ```sh
+      for i in {0..100}; do 
+         echo process_subject $i       # echo the command
+      done > commands.txt              # save all commands in a file
+      ```
+   2. Use `sge_submit_array` from the `SGE-extras` module to submit an single job that runs those commands: 
+
+        ```sh
+        sge_submit_array commands.txt
+        ```
+
+**Submitting jobs that use more than one process**
+
+When using `qsub`, `sge_batch`, or `sge_submit_array`, use the `-pe` option, like so: 
+
+```sh
+qsub -V -cwd -pe per_node 8 <command>
+```
+
+In the example above, we've requested 8 cores per job.
+
 **Submitting Jobs**
 
 `sge_batch` is a tool used to submit a bunch of jobs through `qsub`, the submission system for Sun Grid Engine's (SGE) scheduler system. It lives in the `SGE-extras` module. 
@@ -76,34 +111,3 @@ To access the SCC from the Research Imaging Centre network:
 
 **TIGR Lab Cluster**
 
-
-### Submitting many jobs at once
-- Use a for-loop to submit many individual jobs. e.g.:
-
-   ```sh
-   for i in {0..100}; do 
-      sge_batch process_subject $i
-   done
-   ```
-- Use an "array job", which is a single job that has as many parts as you have commands. 
-   1. Create a file with all of your commands in it, one per line:
-
-      ```sh
-      for i in {0..100}; do 
-         echo process_subject $i       # echo the command
-      done > commands.txt              # save all commands in a file
-      ```
-   2. Use `sge_submit_array` from the `SGE-extras` module to submit an single job that runs those commands: 
-
-        ```sh
-        sge_submit_array commands.txt
-        ```
-
-### Submitting jobs that use more than one process
-When using `qsub`, `sge_batch`, or `sge_submit_array`, use the `-pe` option, like so: 
-
-```sh
-qsub -V -cwd -pe per_node 8 <command>
-```
-
-In the example above, we've requested 8 cores per job.
