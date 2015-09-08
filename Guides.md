@@ -23,3 +23,5 @@
   - Also [this commentary](https://news.ycombinator.com/item?id=9555547)
 - [MRI Basics & Physics](http://mri-q.com/)
 
+## Neural Networks
+-[LTSM + Recurrent Neural Nets](http://deeplearning4j.org/lstm.html)
