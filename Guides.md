@@ -9,6 +9,7 @@
 - [Bokeh: Interactive Figures in Python](http://bokeh.pydata.org/en/latest/docs/gallery.html)
 - [Pandas: R-like data frames in Python](http://pandas.pydata.org/pandas-docs/stable/tutorials.html)
 - [NumPy: MATLAB-like matrix math in Python](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html)
+- [SciKit Learn: R-like model building in Python](http://scikit-learn.org/stable/)
 - [The Art of the Commandline](https://github.com/jlevy/the-art-of-command-line)
 
 ## Statistics
