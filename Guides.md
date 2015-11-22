@@ -3,8 +3,12 @@
 - Git
   - [Git -- A Simple Guide](http://rogerdudler.github.io/git-guide/)
   - [How to undo (almost) anything with Git](https://github.com/blog/2019-how-to-undo-almost-anything-with-git)
+- [Python Matplotlib Library](http://matplotlib.org/gallery.html)
 - [Python Matplotlib Tutorial](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
 - [Seaborn: Python Matplotlib Extension Library](http://stanford.edu/~mwaskom/software/seaborn/)
+- [Bokeh: Interactive Figures in Python](http://bokeh.pydata.org/en/latest/docs/gallery.html)
+- [Pandas: R-like data frames in Python](http://pandas.pydata.org/pandas-docs/stable/tutorials.html)
+- [NumPy: MATLAB-like matrix math in Python](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html)
 - [The Art of the Commandline](https://github.com/jlevy/the-art-of-command-line)
 
 ## Statistics
