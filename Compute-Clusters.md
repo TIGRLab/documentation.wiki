@@ -9,7 +9,7 @@ Our cluster is made up from our workstations. About 15 nodes, ~160 cores.
 - Use `qstat -u'*'` to see the status of everyone's jobs. 
 - Use `qtop` from the `SGE-extras` module to see an updating display of job status. 
 - Use `qdel` to delete your jobs (e.g. `qdel '*'` to delete all jobs, or `qdel 193295` to delete the job with ID 193295)
-- Look at the following log file on `mrsdti`: `/var/spool/gridengine/qmaster/messages`. It should have log entries for jobs that are failing. 
+- Look at the following log file on `srv-sge`: `/var/spool/gridengine/qmaster/messages`. It should have log entries for jobs that are failing. 
 
 **Disabling/enabling computers from the queue**
 
