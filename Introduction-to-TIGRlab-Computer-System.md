@@ -6,11 +6,11 @@ Here are a few introductory notes for new members to the lab.
 - [ ] Create a [github account](http://github.com) and send your username to Jon/Joseph
 - [ ] Read through the rest of this page and this wiki! Once you have your github account, you may add/edit pages (please do!)
 
-## Github repository
+## Issue Tracker
 
 File any issues you have with the system/software/data here: http://github.com/TIGRLab/admin/issues  
 
-## Lab File System
+## File System
 
 Useful folders on the File System:
   + `/projects`: Shared folder that is backed up nightly and keeps a month’s back up log. Put your important code/data here. 
