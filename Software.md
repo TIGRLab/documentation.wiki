@@ -66,6 +66,7 @@ Neural Net Libraries
 This guide describes how to set up your system and GPU for neural network development using the Blocks/Theano and Caffe libraries.
 
 **Useful Resources**
+
 [NVIDIA CUDA Documentation](http://docs.nvidia.com/cuda/index.html)  
 [Blocks](http://blocks.readthedocs.org/en/latest/index.html)  
 [Theano](http://deeplearning.net/software/theano/index.html)  
