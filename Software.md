@@ -110,10 +110,12 @@ Update your $HOME/.bashrc file to contain the following environment variables:
 Verify that the Driver Version listed in the nvidia-smi output has changed to the current driver. You may need to reboot the system.
 
 **Blocks and Theano**
-Fortunately, the Theano and Blocks libraries can be installed entirely within a virtual environment. This section describes how to install Blocks/Theano into an anaconda environment.
+
+
 
 **Miniconda**
-Download the miniconda bash install script from [here](http://conda.pydata.org/miniconda.html), and run it. Once finished with the install, create a new environment for blocks/theano:  
+
+This section describes how to install Blocks/Theano into an anaconda virtual environment environment. Download the miniconda bash install script from [here](http://conda.pydata.org/miniconda.html), and run it. Once finished with the install, create a new environment for blocks/theano:  
 `$ conda create -n myenv python=2.7`
 
 Activate your new environment and install dependencies:  
@@ -124,10 +126,12 @@ You may want to add this variable to your $HOME/.bashrc file:
 `export HDF5_DIR=/path/to/your/new/conda/env/include/`
 
 **Theano**
+
 From your conda shell, install the bleeding-edge Theano:  
 `$ pip install --no-deps git+git://github.com/Theano/Theano.git`
 
 **Blocks**
+
 Fork and locally clone Blocks as described in their [documentation](http://blocks.readthedocs.org/en/latest/setup.html)
 
 From the same terminal where you activated your conda environment, install Blocks locally:  
@@ -141,6 +145,7 @@ For real time plotting, you may want to install bokeh:
 `conda install bokeh`
 
 **Caffe**
+
 Caffe uses several dependencies that are not available for the anaconda virtual env, so the following section describes how to set up Caffe on your system and assumes you have sudo access. The instructions are based on the [Ubuntu Installation](http://caffe.berkeleyvision.org/install_apt.html) documentation.
 
 All of the dependencies can be installed using `apt-get`:  
