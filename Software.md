@@ -109,10 +109,6 @@ Update your $HOME/.bashrc file to contain the following environment variables:
 
 Verify that the Driver Version listed in the nvidia-smi output has changed to the current driver. You may need to reboot the system.
 
-**Blocks and Theano**
-
-
-
 **Miniconda**
 
 This section describes how to install Blocks/Theano into an anaconda virtual environment environment. Download the miniconda bash install script from [here](http://conda.pydata.org/miniconda.html), and run it. Once finished with the install, create a new environment for blocks/theano:  
