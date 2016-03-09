@@ -41,7 +41,7 @@ The `filetype/` name tells you a little about what kind of data you should expec
 + `mnc/`: DICOM-to-MINC converted data.
 + `nii/`: DICOM-to-NIFTI converted data.
 + `nrrd/`: DICOM-to-nrrd converted data.
-+ `RESOURCES`: all 'other' (non dicom) data extracted from the XNAT server for a given subject.
++ `RESOURCES`: all 'other' (non dicom) data extracted from the XNAT server for a given subject. This could be things like the raw behavioural data from a subject, or the tech notes from the MR unit.
 
 Accompanying these files are outputs from some of our analytic pipelines:
 
