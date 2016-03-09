@@ -46,8 +46,8 @@ While most files you will use in `/projects` or `/scratch` are shared between ma
 
 This means you will need to manage two things (aside from any other configuration things you are interested in):
 
-.bashrc
--------
+**.bashrc**
+
 This file contains your custom module loads, shortcuts, and paths that you have manually defined. They could be copied between machines manually, or symlinked to a 'master' `.bashrc` you put in `/projects/${USER}/`:
 
     rm ~/.bashrc
@@ -55,7 +55,7 @@ This file contains your custom module loads, shortcuts, and paths that you have 
 
 Note that if you symlink it to `/projects` and the network goes down, you won't be able to log in any longer.
 
-.ssh/
------
+**.ssh/**
+
 This folder controls your remote access. Your old `.ssh/` file is now in `/home` on kimsrv, which is now the master `.ssh/` folder. This will be rsynced across machines automatically. Therefore, to change your `.ssh/` folder, modify the one found on kimsrv.
 
