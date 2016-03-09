@@ -75,18 +75,20 @@ This guide describes how to set up your system and GPU for neural network develo
 [Caffe Forums](https://groups.google.com/forum/#!forum/caffe-users)  
 
 **GPU Drivers**
+
 Training neural networks is hard work: you definitely want to let your GPU do the heavy lifting. This section describes how to upgrade your GPU drivers to the latest stable release which works with both of the neural network libraries described below.
 
 **Do you have a CUDA compatible GPU?**
+
 Check whether your system has an NVIDIA GPU from the command line:  
+
 `$ lspci | grep VGA`
 
-This will display which GPU is installed. Make sure it is CUDA compatible by verifying that it's listed somewhere here:
-[CUDA compatible NVIDIA GPUs](https://developer.nvidia.com/cuda-gpus)
+This will display which GPU is installed. Make sure it is CUDA compatible by verifying that it's listed somewhere here: [CUDA compatible NVIDIA GPUs](https://developer.nvidia.com/cuda-gpus)
 
 **Upgrading Drivers**
-Warning: The following section requires sudo access, and is based on documentation provided by NVIDIA. Refer to this link for more specific info:
-[CUDA Getting Started](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html)
+
+Refer to this link for more specific info: [CUDA Getting Started](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html)
 
 First, check which version of the drivers you currently have. The 311.* series of drivers may be installed by default, in which case you will need to upgrade to the current set of drivers.  
 `$ nvidia-smi`
