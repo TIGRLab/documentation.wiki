@@ -1,5 +1,3 @@
-
-
 via http://enigma.ini.usc.edu/protocols/dti-protocols/:
 
 > **An important note **in the analysis is that the ROI labeled “IFO” is actually different that the same ROI under the most current FSL JHU Atlas label. This was different in the older JHU atlas used to create the template and make the protocols. Please note this will not play a role in ENIGMA-DTI GWAS as we will not be using this ROI for GWAS (it is very small) but it may be considered for disorder studies.
