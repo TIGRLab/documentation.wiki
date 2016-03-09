@@ -52,3 +52,9 @@ Accompanying these files are outputs from some of our analytic pipelines:
 + `imob/`: the pre-processed data (via [epitome](https://github.com/josephdviviano/epitome)) and 1st level GLM analysis files from the imitate-observe experiment.
 + `ea/`: the pre-processed data (via [epitome](https://github.com/josephdviviano/epitome)) and 1st level GLM analysis files from the empathic accuracy experiment.
 + `rest/`: the pre-processed data (via [epitome](https://github.com/josephdviviano/epitome)) of the resting state experiment.
+
+And some other, less organized folders might be there too:
+
++ `clinical/`: contains *timestamped* spreadsheets of cognitive variables pulled from the Slaight Centre.
++ `bkup/`: contains any zip files obtained via FTP, email, etc, that are too valuable to throw away, but should be available already somewhere else in the directories.
+
