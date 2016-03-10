@@ -1,3 +1,5 @@
+Data stored in `/archive/data-2.0/` and `/archive/publications` should be accompanied by a `README.md` file containing the following information:
+
 ```
 Title of dataset
 ================
