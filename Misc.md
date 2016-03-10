@@ -22,3 +22,7 @@ jp@scinet-datamover:~$ rsync -az scc:mnt/myproject /scratch/.../
 
 The official affiliation you should list for work done in the TIGR lab is: 
 > Kimel Family Translational Imaging-Genetics Research Lab, Research Imaging Centre, Campbell Family Mental Health Research Institute, Centre for Addiction and Mental Health, Toronto, Canada
+
+# SOP tracking documents
+
+Found on the CAMH `T` drive: `T:\Geriatric Mental Health Program\Memory Clinic Research & Neurogeriatric Research\Neurogeriatric Research\Kimel\`
