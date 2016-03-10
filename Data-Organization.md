@@ -91,4 +91,14 @@ jdv@davinci:/archive/data-2.0/SPINS/data/nii$ head ~/list-of-SPINS-restingstate-
 ```
 
 + `gold_standards/`: a folder structure containing known good `.dcm` files. This is used by a header-comparison tool to ensure that vital settings (e.g., TE, TR, flip angle) are not changing between scans during a scan.
-+ 
++ `protocols/`: a list of MRI protocols from CAMH and any other external sites. These should include the expected scans and most of the important MRI settings.
++ `design/`: These are files associated with the experimental design (e.g., stimulus files for fMRI tasks). Meant mostly as a backup of the code.
+
+**qc/**
+
+Contains, for each subject, the full QC output as an `html` page. Also contains `subject-qc.db`, which contains QC metrics as a sqlite database.
+
+**website/**
+
+Some studies have websites for tracking the QC of the phantom data over time. This is where we store a github pages - formatted (via jekyll) website that we push to github to be rendered as a subdomain of our website: http://imaging-genetics.camh.ca/. For a list of the currently active websites, see here: http://imaging-genetics.camh.ca/database/qc/
+ 
