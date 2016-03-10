@@ -1,8 +1,13 @@
 # Contents
 * [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
++ [Intro to the Computer System][intro]
++ Data
+    + [Organization][data-org]
+    + [Naming][data-name]
+    + [Documentation][data-doc]
 
 [home]: https://github.com/TIGRLab/documentation/wiki
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
+[intro]: https://github.com/TIGRLab/documentation/wiki/Introduction-to-TIGRlab-Computer-System
+[data-org]: https://github.com/TIGRLab/documentation/wiki/Data-Organization
+[data-name]: https://github.com/TIGRLab/documentation/wiki/Data-Naming
+[data-doc]: https://github.com/TIGRLab/documentation/wiki/Data-Documentation
