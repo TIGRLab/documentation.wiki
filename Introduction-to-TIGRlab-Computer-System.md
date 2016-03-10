@@ -15,30 +15,11 @@ File any issues you have with the system/software/data here: http://github.com/T
 Useful folders on the File System:
   + `/projects`: Shared folder that is backed up nightly and keeps a month’s back up log. Put your important code/data here. 
   + `/scratch`: Shared folder with no back up. This is a good place for working files that can easily be regenerated. Once you know your work is good enough to backup, move it to `/projects`
-  + `/archive/data-2.0`: Contains data from past and current studies.
-  + Every study in the archive has the following folders and information. Here I have used the RTMSWM study as an example (`/archive/data-2.0/RTMSWM` folder):
-    1.	`qc/`: contains pdf files with information for quality control (including BOLD contrast, head motion, signal-to-fluctuation-noise ratio (SFNR), fMRI slice/TR abnormalities).
-    2. 	`metadata/`: 
-        + `checklist.csv`: contains the names of files and the person who checked them for quality control.
-        + `blacklist.csv`: brain scans that had problems were removed from the study folder and their file names have been stored in this csv. To retrieve any of those files, contact Jon Pipitone.
-        + `scans.csv`: contains a mapping of the source name assigned at the time of scan acquisition with the naming convention used in the lab. 
-    3.	`data/`:
-        + `dicom/`: contains the dicom files with the lab [[Data Naming Convention]]
-        + `zips/`: contains the dicom files with the original scan names.
-        + `freesurfer/`: Contains the freesurfer subject folders for each subject.
-        + `RESOURCES/`: contains Technotes.pdf - please refer to these notes to read about any issues encountered during scan acquisition.
-    4. `README.md`: A description of the study.
-
-### Tutorial for Unix and Linux operating system basics
-www.ee.surrey.ac.uk/Teaching/Unix/ 
-
-### Useful commands for the terminal
-
-1. `module available`: Check what modules are available.
-2. `module load` or `module unload`: Load or unload the module that needs to be used. 
-3. `module list`: Show the modules that are currently loaded.
-4. `which`: Shows the full path of shell commands. E.g. `which ls` 
-5. `<command> --help`: Provides a description of the usage and function of a command. E.g. `ls --help`
+  + `/archive/data-2.0`: Contains data from past and current studies collected at CAMH.
+    + See [Data Organization](https://github.com/TIGRLab/documentation/wiki/Data-Organization) and [Data Naming](https://github.com/TIGRLab/documentation/wiki/Data-Naming) for information on how the data is organized (in great detail!). 
+  + `/archive/publications`: Contains a copy of the fully-analyzed data used in a publication.
+  + `/external`: Contains data from publicly-available datasets.
+  + `/home/${USERNAME}`: Your home folder, which is **unique on each machine**. See below for more information.
 
 ### Home Folder
 
@@ -58,4 +39,16 @@ Note that if you symlink it to `/projects` and the network goes down, you won't 
 **.ssh/**
 
 This folder controls your remote access. Your old `.ssh/` file is now in `/home` on kimsrv, which is now the master `.ssh/` folder. This will be rsynced across machines automatically. Therefore, to change your `.ssh/` folder, modify the one found on kimsrv.
+
+### Tutorial for Unix and Linux operating system basics
+www.ee.surrey.ac.uk/Teaching/Unix/ 
+
+### Useful commands for the terminal
+
+1. `module available`: Check what modules are available.
+2. `module load` or `module unload`: Load or unload the module that needs to be used. 
+3. `module list`: Show the modules that are currently loaded.
+4. `which`: Shows the full path of shell commands. E.g. `which ls` 
+5. `<command> --help`: Provides a description of the usage and function of a command. E.g. `ls --help`
+
 
