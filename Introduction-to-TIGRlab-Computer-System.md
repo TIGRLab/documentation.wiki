@@ -3,7 +3,7 @@ Here are a few introductory notes for new members to the lab.
 ## Getting started TODO list: 
 - [ ] Request access to the kimel-lab mailing list: send an email to kimel-lab-join@info2.camh.net
 - [ ] Get an account set up on the kimel lab network
-- [ ] Create a [github account](http://github.com) and send your username to Jon/Joseph
+- [ ] Create a [github account](http://github.com) and send your username to tigrlab@camh.ca
 - [ ] Read through the rest of this page and this wiki! Once you have your github account, you may add/edit pages (please do!)
 
 ## Issue Tracker
