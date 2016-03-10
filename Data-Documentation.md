@@ -13,7 +13,7 @@ Title of dataset
 
 - description of QC steps
 
-- changelog (record of changes made to the data or preprocessing)
+- change log (record of changes made to the data or preprocessing)
 
 - citation and authorship requirements if this data is used
 
