@@ -13,7 +13,11 @@ Therefore, from time to time AND especially a the conclusion of a project it is 
 ### Date Collected:
 ### Date Processed:
 ### Dataset: 
-### Project:
+
+* brief summary of dataset/study
+* description of how data is acquired
+* what each folder contains 
+* pointers to external data used
 * Location of the raw data
 * Inclusion Exclusion Specific to this analysis  (i.e. all data collected as of..., all data for which this other variable was available...)
 
@@ -21,6 +25,7 @@ Therefore, from time to time AND especially a the conclusion of a project it is 
 * Principal Investigator
 * Primary: (the person who ran the data)
 * Others: (the person(s) who else we might be able to ask questions of if the Primary is not reachable)
+* citation and authorship requirements if this data is used
 
 ### System on which data was run: 
 * (SciNet, TIGRlab, other?)
