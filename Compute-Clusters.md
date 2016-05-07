@@ -65,7 +65,7 @@ And enable it like so:
 When using `qsub`, `sge_batch`, or `sge_submit_array`, use the `-pe` option, like so: 
 
 ```sh
-qsub -V -cwd -pe per_node 8 <command>
+qsub -V -cwd -pe simple 8 <command>
 ```
 
 In the example above, we've requested 8 cores per job.
