@@ -11,6 +11,8 @@
     + [Remote Access][ad-remote]
     + [Compute Clusters][ad-clusters]
     + [Software][ad-software]
++ Methods
+    + [[DTI Processing]]
 + [Misc][misc]
 
 [home]: https://github.com/TIGRLab/documentation/wiki
