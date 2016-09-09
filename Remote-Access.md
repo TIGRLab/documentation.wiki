@@ -16,3 +16,11 @@ Next, click 'connect' while highlighting your new CAMH connection in shrewsoft. 
 If the VPN client shows 'tunnel enabled' or similar, you are now connected to the CAMH network. To test this, you can shell into your favorite computer like so:
 
     ssh -X jviviano@nissl.camhres.ca 
+
+_## Note for Mac users_
+
+There's a couple of additional / different steps for Macs:
+
+1. Before you install Shrew Soft, install dependency [LGPL Qt]( http://files.linux-addicted.net/qtproject/archive/qt/4.7/qt-mac-opensource-4.7.1.dmg) and [TAP](https://sourceforge.net/projects/tuntaposx/files/tuntap/20150118/tuntap_20150118.tar.gz/download?use_mirror=pilotfiber)
+2. Install Shrew Soft from [here](http://www.shrew.net/download/vpn/vpn-client-install.dmghttp://www.shrew.net/download/vpn/vpn-client-install.dmg)
+3. Instead of sshing to your computer name `ssh -X yourname@computername.camhres.ca`, you may need to identify your computer by IP `ssh -X yourname@XXX.XX.XXX.XX`.
