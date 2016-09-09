@@ -17,7 +17,7 @@ If the VPN client shows 'tunnel enabled' or similar, you are now connected to th
 
     ssh -X jviviano@nissl.camhres.ca 
 
-_## Note for Mac users_
+## Note for Mac users##
 
 There's a couple of additional / different steps for Macs:
 
