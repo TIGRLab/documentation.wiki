@@ -7,6 +7,7 @@
     + [[ Organization | Data Organization]]
     + [[ Naming | Data Naming ]]
     + [[ Documentation | Data Documentation ]]
+    + [[ QC ]]
 + Advanced
     + [[ Remote Access ]]
     + [[ Compute Clusters ]]
