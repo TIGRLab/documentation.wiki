@@ -1,6 +1,4 @@
-page in development. 
-
-:dancers: 
+page in development. :dancers: 
 
 ## Generating the QC list
 
@@ -29,21 +27,50 @@ What you've done should look something like this:
 
 ![](https://cloud.githubusercontent.com/assets/13733654/19322005/4511204a-9085-11e6-943c-c4a5b0daa333.png)
 
-## Anatomy of a QC report
+## Anatomy of a QC document
 
-## Where to look for more info
+**Header.** At the top of the QC document, you'll see a list of tags (expected acquisition types), links to files, and a column for notes, that    
+**Link to Tech Notes.** At present, scanned document. If something is illegible, contact Anusha (AR), Hilary (H_), or Gary (G_) Tech Notes should be referenced while QCing
+Visualizations. With a couple of exceptions (namely FMAPS and MRS scans), we've visualized every acquisition in some way.
 
-**Tech Notes**
-**RA 'scan completed' email**
+## Where to go for more info
+
+**Tech Notes**  
+
+**RA 'scan completed' email**  
+
+**Review the data more thoroughly  
 
 ## Raising issues / notifying others
 
 **About issues specific to a given scan**
 **About patterns you're noticing over time**
 
+|      Study Code      |      PI contact      |       Study RA       |       QC staff      |
+| -------------------- | -------------------- | -------------------- | ------------------- |
+<sub>	ANDT	| <sub>	Aristotle Voineskos	| <sub>	Amy Miles	| <sub>	Erin Dickie
+<sub>	ASDD	| <sub>	Stephanie Ameis	| <sub>	Rachael Lyon	| <sub>	Dawn Smith, Mark O'Reilly, Avideh Gharehgazlou 
+<sub>	COGBD-O	| <sub>	Benoit Mulsant	| <sub>	Tatiana Nichol	| <sub>	Navona Calarco 
+<sub>	COGBD-Y	| <sub>	Benoit Mulsant, Aristotle Voineskos	| <sub>	Tatiana Nichol	| <sub>	Navona Calarco 
+<sub>	DBDC	| <sub>	Stephanie Ameis	| <sub>	Lee Propp	| <sub>	Dawn Smith, Rachael Lyon, Lee Propp 
+<sub>	DTI	| <sub>	Aristotle Voineskos	| <sub>	Heather Brooks	| <sub>	Navona Calarco 
+<sub>	PACt-MD	| <sub>	Benoit Mulsant	| <sub>	Alexandra Minea; Rhea Harduwar; Sara Gambino; Shima Ovaysikia	| <sub>	Tom Wright & Dawson Overton
+<sub>	PASD	| <sub>	Stephanie Ameis	| <sub>	Avideh Gharehgazlou	| <sub>	Tom Wright & Dawson Overton
+<sub>	PNS	| <sub>	Aristotle Voineskos	| <sub>	Marzena Boczulak	| <sub>	Navona Calarco 
+<sub>	PRELAPSE	| <sub>	Aristotle Voineskos	| <sub>	NA	| <sub>	Erin Dickie & Joseph Viviano
+<sub>	rTMSWM	| <sub>	Aristotle Voineskos	| <sub>	Sam Barbosa	| <sub>	Dawn Smith 
+<sub>	SPINS	| <sub>	Aristotle Voineskos	| <sub>	Judy Kwan	| <sub>	Navona Calarco & Joseph Viviano
+<sub>	STOPPD	| <sub>	Aristotle Voineskos	| <sub>	Judy Kwan| <sub>	Joseph Viviano
+<sub>	VIPR	| <sub>	George Foussias	| <sub>	Jessica D'Arcey; Sarah Saperia	| <sub>	Navona Calarco
+<sub>	tDCS	| <sub>	George Foussias	| <sub>	Lianne Thai; Sarah Saperia	| <sub>	Navona Calarco 
+
 Let's say 
 
-## Signing off
+## Blacklisting on blacklist.csv
+
+## Removing bad data
+
+## Finally, signing off on checklist.csv
 
 Once you are certain that (i) the scan in our system is complete and (ii) you have clarified/resolved any issues, you can sign off on the scan. 
 
@@ -59,7 +86,7 @@ When you press enter, your current window will be replaced with a list of all pa
 
 ![](https://cloud.githubusercontent.com/assets/13733654/19323346/84fb4ec4-908a-11e6-8ad3-af2b78c7f092.png)
 
-6. Navigate to the given subject ID (displayed alphabetically).
+6. Navigate to the given subject ID (displayed alphabetically, and generated automatically).
 7. Type your initials
 8. If applicable, include brief notes about (i) scan quality, (ii) missing or extra scans, (iv) 'blacklisted' scans, and (iv) participant behaviour as reported by MRI Tech or RA
 9. When complete, type `Ctrl``X`, `Y`, and then `Enter` to save and exit checklist.csv
