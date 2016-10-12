@@ -27,10 +27,28 @@ Various staff and students have been assigned to QC incoming scans for a particu
 
 What you've done should look something like this: 
 
-
+![](https://cloud.githubusercontent.com/assets/13733654/19322005/4511204a-9085-11e6-943c-c4a5b0daa333.png)
 
 ## Anatomy of a QC report
 
-## Signing off
+## Where to look for more info
+
+**Tech Notes. **
+**RA 'scan completed' email**
 
 ## Raising issues / notifying others
+
+**About issues specific to a given scan**
+**About patterns you're noticing over time**
+
+Let's say 
+
+## Signing off
+
+Once you are certain that (i) the scan in our system is complete and (ii) you have clarified/resolved any issues, you can sign off on the scan. 
+
+1. For ease of use, right click on the terminal screen and split the screen. This allows you to keep different sorts of activities separate
+2. Navigate to the given study folder by typing `cd ../../archive/data/STUDYNAME`
+3. Open the given study's checklist by typing `nano metadata/checklist.csv` (you can use a text editor other than nano, such as vi, if you'd prefer)
+
+What you've done should look something like this: 
