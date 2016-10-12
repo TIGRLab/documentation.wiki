@@ -33,7 +33,7 @@ What you've done should look something like this:
 
 ## Where to look for more info
 
-**Tech Notes. **
+**Tech Notes**
 **RA 'scan completed' email**
 
 ## Raising issues / notifying others
@@ -52,3 +52,14 @@ Once you are certain that (i) the scan in our system is complete and (ii) you ha
 3. Open the given study's checklist by typing `nano metadata/checklist.csv` (you can use a text editor other than nano, such as vi, if you'd prefer)
 
 What you've done should look something like this: 
+
+![](https://cloud.githubusercontent.com/assets/13733654/19323089/8e918f1c-9089-11e6-9504-3c654e171f6a.png)
+
+When you press enter, your current window will be replaced with a list of all past and present QC documents that have been/need to be signed off on. Your window should look something like this:
+
+![](https://cloud.githubusercontent.com/assets/13733654/19323346/84fb4ec4-908a-11e6-8ad3-af2b78c7f092.png)
+
+6. Navigate to the given subject ID (displayed alphabetically).
+7. Type your initials
+8. If applicable, include brief notes about (i) scan quality, (ii) missing or extra scans, (iv) 'blacklisted' scans, and (iv) participant behaviour as reported by MRI Tech or RA
+9. When complete, type `Ctrl``X`, `Y`, and then `Enter` to save and exit checklist.csv
