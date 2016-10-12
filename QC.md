@@ -11,6 +11,26 @@ page in development.
 
 If everything was worked, you'll see something that looks like this: 
 
+![](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png)
+
+## Understanding the QC list
+
+The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans, and adds to this list, once every day. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
+
+Various staff and students have been assigned to QC incoming scans for a particular study. Look out for the study name that you've been assigned in the third component of the path, and a given subject's ID in the fifth and sixth components of the path `archive/data-2.0/STUDYNAME/qc/SUBJECTID/qc_SUBJECTID.html`
+
+## Opening a QC document
+
+1. For ease of use, right click on the terminal screen and split the screen. This allows you to keep the QC list intact while working in a separate window
+2. In the QC list window, copy the entire path (starting at `archive` and ending at `.html`) of a QC document
+3. In the separate working window, type 'firefox' and paste the path
+
+What you've done should look something like this: 
 
 
-## Reviewing a QC report
+
+## Anatomy of a QC report
+
+## Signing off
+
+## Raising issues / notifying others
