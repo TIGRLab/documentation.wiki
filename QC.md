@@ -51,11 +51,11 @@ In addition to making sure our data is complete, we need to have an idea of the 
 
 #### What should I be doing?
 :white_small_square: look through data for quality issues
-    ▪️T1  
+    ▪️T1    
     ▪️T2  
-    ▪️fMRI  
+    ▪️fMRI    
+    ▪️...    
     ▪️...  
-    ▪️...
 :white_small_square: look out for header differences. If you see any, email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).  
 
 You know your study best. If you see lots of issues caused by motion, you might want to emphasize importance of staying still to participants. If caused by scanner, need to contact MRI Centre. 
@@ -64,10 +64,16 @@ You might need more info: RA 'scan completed' email and/or review the data more 
 
 #### Discarding duplicate data
 
-Tech Notes might indicate that a particular acquisition was repeated due to scanner malfunction or participant behaviour. If the second acquisition was successful, they might recommend that we "discard" the first. 
-
+Tech Notes might indicate that a particular acquisition was repeated due to scanner malfunction or participant behaviour. You'll see another indication of this as "Repeat" will be noted in the Notes column of the header. If the second acquisition was successful, they might recommend that we "discard" the first. 
 
 #####Deleting
+➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`
+➕ Copy the file name of the acquisition, _without the `.nii.gz` extension_, from the header of the QC document
+➕ In the terminal, type `find . -name` and paste the copied file name, followed by an asterisk `*`
+
+If everything was worked, you'll see something that looks like [this]
+
+
 #####Blacklisting
 Ensures data doesn't come back in.
 
