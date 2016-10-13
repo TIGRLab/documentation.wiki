@@ -1,3 +1,15 @@
+** Table of contents **
+
+	* [Generating the QC list](#generating-the-qc-list)
+	* [Understanding the QC list](#understanding-the-qc-list)
+	* [Opening a QC document](#opening-a-qc-document)
+	* [Anatomy of a QC document](#anatomy-of-a-qc-document)
+	* [Where to go for more info](#where-to-go-for-more-info)
+	* [Raising issues / notifying others](#raising-issues--notifying-others)
+	* [Blacklisting on blacklist.csv](#blacklisting-on-blacklistcsv)
+	* [Removing bad data](#removing-bad-data)
+	* [Finally, signing off on checklist.csv](#finally-signing-off-on-checklistcsv)
+
 page in development. :dancers: 
 
 ## Generating the QC list
