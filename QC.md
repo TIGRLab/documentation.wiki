@@ -50,7 +50,7 @@ An important aspect of QC is to make sure that we have all our data - and a lot 
 In addition to making sure our data is complete, we need to have an idea of the data's quality. Poor quality might be the result of participant behaviour (motion, metal), MRI Tech error (FOV positioning, header differences), and/or scanner/computational problems (usually related to head coil and reconstruction). We have several automatic processes that help identify problematic data at a later stage, by some things are best - and most quickly - detected by eye.
 
 #### What should I be doing?
-:white_small_square: look through data for quality issues
+:white_small_square: look through data for quality issues  
     ▪️T1    
     ▪️T2  
     ▪️fMRI    
@@ -67,17 +67,23 @@ You might need more info: RA 'scan completed' email and/or review the data more 
 Tech Notes might indicate that a particular acquisition was repeated due to scanner malfunction or participant behaviour. You'll see another indication of this as "Repeat" will be noted in the Notes column of the header. If the second acquisition was successful, they might recommend that we "discard" the first. 
 
 #####Deleting
-➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`
-➕ Copy the file name of the acquisition, _without the `.nii.gz` extension_, from the header of the QC document
-➕ In the terminal, type `find . -name` and paste the copied file name, followed by an asterisk `*`
-
-If everything was worked, you'll see something that looks like [this]
-
-
-#####Blacklisting
-Ensures data doesn't come back in.
+➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`  
+➕ Copy the file name of the acquisition, _without _the `.nii.gz` extension, from the header of the QC document  
+➕ In the terminal, type `find . -name FILENAME*`
+➕ If everything was worked, you'll see at least one file printed to the screen,like [this]
+➕ Confirm that you have entered the right file name. When content, type the same command you did before, with `-exec rm -r {} + ` appended to the end (press the 'up' arrow key so that you don't have to type the first command twice)
+➕ Ensure that the data is deleted by rerunning the original find command `find . -name FILENAME*`
 
 If you've made a mistake, don't panic. Deleting data from our system doesn't mean it's gone forever. But please let us know right away.
+
+#####Blacklisting
+If you followed the steps above, you've successfully deleted the data. Now, we need to ensure that the data doesn't come back in (our system looks for discrepancies between our file system and database, and it brings back in what it assumes to be missing). Can prevent this by adding file to blacklist.
+
+➕ In the terminal, navigate to `cd ~/../../archive/data/STUDYNAME/metadata`
+➕ Open `blacklist.csv` by typing `nano blacklist.csv`
+➕ Scroll to the bottom of the list, and paste the file name of the acquisition, _without _the `.nii.gz` extension, as you did above
+➕ Indicate the reason that the scan has been blacklisted
+➕ When complete, type `Ctrl``X`, `Y`, and then `Enter` to save and exit blacklist.csv  
 
 ### :email:   Communication
 
