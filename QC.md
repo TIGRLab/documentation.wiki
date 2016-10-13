@@ -1,3 +1,5 @@
+###A brief introduction to QC for external groups
+
 IN DEVELOPMENT
 
 * [Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#generating-the-qc-list)  
@@ -10,63 +12,78 @@ IN DEVELOPMENT
 * [Removing bad data](https://github.com/TIGRLab/documentation/wiki/Q#removing-bad-data)
 * [Finally, signing off on checklist.csv](https://github.com/TIGRLab/documentation/wiki/Q#finally-signing-off-on-checklistcsv)
 
-### 📄 Generating the QC list
+### :page_facing_up:  Generating the QC list
 
 ➕ Log into a Kimel computer in the lab or via VPN using your lab (not CAMH) ID  
 ➕  Open a terminal. (We tend to use the _Terminator_ application, as it allows us to open multiple windows.)  
-➕  Load the necessary modules by typing `module load /archive/code/datman.module`  
+➕  Load the necessary module by typing `module load /archive/code/datman.module`  
 ➕  Run the necessary script by typing `dm-qc-todo.py | grep -v TGH | sort`  
 
-If everything was worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png) 
-
 #### What am I looking at?
+
+If everything was worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png) 
 
 The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans, and adds to this list, once every day. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
 
 Various staff and students have been assigned to QC incoming scans for a particular study. Look out for the study name that you've been assigned in the third component of the path, and a given subject's ID in the fifth and sixth components of the path `archive/data-2.0/STUDYNAME/qc/SUBJECTID/qc_SUBJECTID.html`
 
-### 📂 Opening a QC document
+### :file_folder:  Opening a QC document
 
 ➕  For ease of use, right click on the terminal screen and split the screen. This allows you to keep the QC list intact while working in a separate window  
-➕  In the QC list window, copy the entire path (starting at `archive` and ending at `.html`) of a QC document  
-➕  In the separate working window, type 'firefox' and paste the path  
+➕  In the QC list window, copy the entire path (starting at `archive` and ending at `.html`) of a QC document. You'll need to use the mouse, not the keyboard, to copy  
+➕  In the separate working window, type 'firefox' and paste the path. Again, use the mouse to paste
 
-What you've done should look something like [this](https://cloud.githubusercontent.com/assets/13733654/19322005/4511204a-9085-11e6-943c-c4a5b0daa333.png). 
+#### What am I looking at?
 
-### 💭 Evaluating Scan Completeness
-At the top of the QC document, you'll see a list of tags (expected acquisition types), links to files, and a column for notes, that  
+What you've done in the terminal should look something like [this](https://cloud.githubusercontent.com/assets/13733654/19322005/4511204a-9085-11e6-943c-c4a5b0daa333.png), and when you press enter, you should see a new window open. This is the QC document. It has 3 distinct components: (i) a header, which lists all expected acquisition types, (ii) a link to Tech Notes, and (iii) visualizations of all collected data. 
 
-At present, scanned document. If something is illegible, contact Anusha (AR), Hilary (H_), or Gary (G_) Tech Notes should be referenced while QCing
+### :thought_balloon:  Evaluating Scan Completeness
 
-### 💭 Evaluating Scan Quality
-At present, scanned document. If something is illegible, contact Anusha (AR), Hilary (H_), or Gary (G_) Tech Notes should be referenced while QCing
+An important aspect of QC is to make sure that we have all our data - and a lot can go wrong here. Basically, we need to track down any missing data that really exists, and have an explanation for any data that really is absent.
 
-With a couple of exceptions (namely FMAPS and MRS scans), we've visualized every acquisition in some way.
+#### What should I be doing?
 
-#### Common artifacts
-▪️T1  
-▪️T2  
-▪️fMRI  
-▪️...  
-▪️...  
+:white_small_square: Review the _header_ of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes. If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong. Email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues). We'll fix things up so that the QC document can find it  
+:white_small_square: Review the _body_ of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Again, email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues). We'll fix things up. Please note that, at present, we do not have visualizations for FMAPS and MRS scans, so it should be expected that those files names are not proceeded by any images.
 
-_Note:_ Currently no QC metric for FMAPS or MRS scans.
+### :thought_balloon:  Evaluating Scan Quality
+In addition to making sure our data is complete, we need to have an idea of the data's quality. Poor quality might be the result of participant behaviour (motion, metal), MRI Tech error (FOV positioning, header differences), and/or scanner/computational problems (usually related to head coil and reconstruction). We have several automatic processes that help identify problematic data at a later stage, by some things are best - and most quickly - detected by eye.
 
-#### Extra Resources
+#### What should I be doing?
+:white_small_square: look through data for quality issues
+    ▪️T1  
+    ▪️T2  
+    ▪️fMRI  
+    ▪️...  
+    ▪️...
+:white_small_square: look out for header differences. If you see any, email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).  
 
-You might need more info: RA 'scan completed' email and/or review the data more thoroughly  
+You know your study best. If you see lots of issues caused by motion, you might want to emphasize importance of staying still to participants. If caused by scanner, need to contact MRI Centre. 
 
-#### Blacklisting 
+You might need more info: RA 'scan completed' email and/or review the data more thoroughly.  
 
-#### Removing blacklisted data
+#### Discarding duplicate data
 
-### 📨 Communication
+Tech Notes might indicate that a particular acquisition was repeated due to scanner malfunction or participant behaviour. If the second acquisition was successful, they might recommend that we "discard" the first. 
 
-Do not sign off on a scan until you are certain. Signing off triggers various pre-processing pipelines.
 
-QC contacts are [here](https://docs.google.com/spreadsheets/d/1MTuU7Y7hqAHbiHMP2NsnrW1wZ9UZrmz4AQpJCQ1-_BQ/edit?usp=sharing). 
+#####Deleting
+#####Blacklisting
+Ensures data doesn't come back in.
 
-### 👍🏻 Signing off 
+If you've made a mistake, don't panic. Deleting data from our system doesn't mean it's gone forever. But please let us know right away.
+
+### :email:   Communication
+
+Do not sign off on a scan until you are certain. Missing data found or explained. Any image quality questions resolved. Signing off triggers various pre-processing pipelines.
+
+[QC contacts](https://docs.google.com/spreadsheets/d/1MTuU7Y7hqAHbiHMP2NsnrW1wZ9UZrmz4AQpJCQ1-_BQ/edit?usp=sharing). 
+
+You know your study best. PI might want to know about any major issues. 
+
+Let us know if you notice recurring issue with particular scan type. Will almost certainly impact other groups. We will communicate this with MRI Centre.
+
+### :pen: Signing off 
 
 Once you are certain that (i) the scan in our system is complete and (ii) you have clarified/resolved any issues, you can sign off on the scan. 
 
