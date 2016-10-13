@@ -1,23 +1,4 @@
-
-❕ 
-❔ 
-💭 
-💬 
-📨 
-📂 
-🔧 
-✖️ 
-➖ 
-✔️ 
-▪️ 
-⚪️ 
-▫️ 
-➕ 
-⚠️ 
-💁🏻
-👍🏻
-►
-
+IN DEVELOPMENT
 
 * [Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#generating-the-qc-list)  
 * [Understanding the QC list](https://github.com/TIGRLab/documentation/wiki/Q#understanding-the-qc-list)
@@ -38,7 +19,7 @@
 
 If everything was worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png) 
 
-##### ❔ What am I looking at?
+#### What am I looking at?
 
 The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans, and adds to this list, once every day. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
 
@@ -71,13 +52,13 @@ With a couple of exceptions (namely FMAPS and MRS scans), we've visualized every
 
 _Note:_ Currently no QC metric for FMAPS or MRS scans.
 
-#### 🔧 Extra Resources
+#### Extra Resources
 
 You might need more info: RA 'scan completed' email and/or review the data more thoroughly  
 
-#### 🙅🏻 Blacklisting 
+#### Blacklisting 
 
-#### ⚠️ Removing bad data
+#### Removing blacklisted data
 
 ### 📨 Communication
 
