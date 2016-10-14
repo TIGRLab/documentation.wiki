@@ -25,7 +25,7 @@ If everything was worked, you'll see something that looks like [this](https://cl
 
 The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans, and adds to this list, once every day. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
 
-Note... If a scan that you expect to see on the basis of incoming 'scan completed' emails isn't here next day, likely something wrong with naming. Tell us, we'll see if in XNAT.
+If a scan that you expect to see, on the basis of your knowledge of the MRI Scheduler or a 'scan completed' email, doesn't appear on the list the day _after_ the scan was completed, something has gone wrong, likely with the naming convention that our system relies on. Email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).
 
 Various staff and students have been assigned to QC incoming scans for a particular study. Look out for the study name that you've been assigned in the third component of the path, and a given subject's ID in the fifth and sixth components of the path `archive/data-2.0/STUDYNAME/qc/SUBJECTID/qc_SUBJECTID.html`
 
@@ -43,11 +43,20 @@ What you've done in the terminal should look something like [this](https://cloud
 
 An important aspect of QC is to make sure that we have all our data - and a lot can go wrong here. Basically, we need to track down any missing data that really exists, and have an explanation for any data that really is absent.
 
-#### What should I be doing?
+If something is missing, email your QC contact or post on our [GitHub issues page](https://github.com/tigrlab/admin/issues)
 
-:white_small_square: Review the _header_ of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong. Email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues). We'll fix things up so that the QC document can find it  
-:white_small_square: Review the _body_ of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Again, email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues). We'll fix things up. Please note that, at present, we do not have visualizations for FMAPS and MRS scans, so it should be expected that those files names are not proceeded by any images.
-:white_small_square: Review the _body contents_ of the QC document at a more micro level...
+#### How do I know if data is missing?
+
+#####Header
+Review the _header_ of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong somewhere along the way, and we will have to hunt the file down.
+
+#####Body - general
+Review the _body_ of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
+
+Please note that, at present, we do not have visualizations for FMAPS and MRS scans, so it should be expected that those files names are not proceeded by any images.
+
+#####Body - contents
+Review the individual visualizations of the scans. Every visualization should look complete, that is (in nearly all cases), every cell of the visualization grid should have an image in it. If not, that's an indication that the scan started, but did not run its full length, i.e., it was truncated. In some but not all cases, a truncated scan cannot be used in analysis, so should be blacklisted and deleted (see below). The decision of what truncated scans can or cannot be used should be made a priori by your PI.
 
 ### :thought_balloon:  Evaluating Scan Quality
 In addition to making sure our data is complete, we need to have an idea of the data's quality. Poor quality might be the result of participant behaviour (motion, metal), MRI Tech error (FOV positioning, header differences), and/or scanner/computational problems (usually related to head coil and reconstruction). We have several automatic processes that help identify problematic data at a later stage, by some things are best - and most quickly - detected by eye. 
@@ -66,23 +75,21 @@ Common artifacts include:
 ▪️...    
 ▪️...  
 
-For visualizations of these artifacts, see a helpful QC manual from Stanford [here].
+For further discussion of common artifacts, see a helpful QC manual from Stanford [here].
 
 #### Interpreting header differences. 
-These are printed out on the QC document. Generated by a comparison of the parameters of a given scan to one of the earlier, correct scans. 
-Some differences aren't consequential. 
-Gradually, building a list of differences that are't important so that flags aren't raised.
-If you see any, email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).  
+Header differences are printed on the QC document. Header differences flag any unexpected difference between the parameters of a given scan and an earlier, "gold standard" scan that is known to represent correct parameters. 
+Some differences aren't consequential. However, some differences are integral, as diverging parameters of some kinds mean that data cannot be compared across subjects. Gradually, we are expanding our list of differences that can be safely ignored so that only important header difference flags are raised. If your QC documents indicate any header differences, please email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).  
 
 #### Discarding data
 
-Tech Notes might indicate that a particular acquisition was repeated due to scanner malfunction or participant behaviour. You'll see another indication of this as "Repeat" will be noted in the Notes column of the header. If the second acquisition was successful, they might recommend that we "discard" the first. 
+Sometimes, data should be discarded. The first, most common example of when this is the case is if the Tech Notes indicate that a particular scan was re-acquired (usually due to scanner malfunction or participant behaviour). If the second acquisition was successful, the Tech Notes might recommend that the scan's first instance should be "discarded". You'll see another indication of this as "Repeat" will be noted beside the scan's second instance in the 'Notes' column of the QC document header. 
 
-In extreme cases, might also want to delete data because its quality is so poor that it's unusable without question. 
+The second situation in which you might want to delete data is if an acquisition's quality is so poor that it's unusable without question, even if the particular scan has not been re-acquired.
 
 #####Deleting
 ➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`    
-➕ Copy the file name of the acquisition, _without _the `.nii.gz` extension, from the header of the QC document    
+➕ Copy the file name of the acquisition, _without _the `.nii.gz` extension, from the __header__ of the QC document    
 ➕ In the terminal, type `find . -name FILENAME*`  
 ➕ If everything was worked, you'll see at least one file printed to the screen,like [this]  
 ➕ Confirm that you have entered the right file name. When content, type the same command you did before, with `-exec rm -r {} + ` appended to the end (press the 'up' arrow key so that you don't have to type the first command twice)  
@@ -91,17 +98,17 @@ In extreme cases, might also want to delete data because its quality is so poor 
 If you've made a mistake, don't panic. Deleting data from our file system doesn't mean it's gone forever. But please let us know right away.
 
 #####Blacklisting
-If you followed the steps above, you've successfully deleted the data. Now, we need to ensure that the data doesn't come back in (our system looks for discrepancies between our file system and database, and it brings back in what it assumes to be missing). Can prevent this by adding file to blacklist.
+If you followed the steps above, you've successfully deleted the data. Now, we need to ensure that the data doesn't come back (our system looks for discrepancies between our file system and our imaging database, and it brings in discrepant files that have not been blacklisted). In short, we ensure that deleted files stay deleted by adding those files to `blacklist.csv`
 
 ➕ In the terminal, navigate to `cd ~/../../archive/data/STUDYNAME/metadata`  
 ➕ Open `blacklist.csv` by typing `nano blacklist.csv` (you can use a text editor other than nano, such as vi, if you'd prefer).    
-➕ Scroll to the bottom of the list, and paste the file name of the acquisition, _without_ the `.nii.gz` extension, as you did above  
-➕ Indicate the reason that the scan has been blacklisted  
+➕ Scroll to the bottom of the list, and paste the file name of the acquisition, _without_ the `.nii.gz` extension, as you did when deleting the file
+➕ Indicate the reason that the scan has been deleted/blacklisted  
 ➕ When complete, type `Ctrl``X`, `Y`, and then `Enter` to save and exit blacklist.csv    
 
 ### :pen: Signing off 
 
-Once you are certain that (i) the scan in our system is complete and (ii) you have clarified/resolved any issues, you can sign off on the scan.  Do not sign off on a scan until you are certain. Missing data found or explained. Any image quality questions resolved. Signing off triggers various pre-processing pipelines.
+Once you are certain that (i) the participant's scan in our system is as complete as it will ever be and (ii) you have clarified/resolved any issues, you can sign off on the scan.  Do not sign off on a scan until all issues have been resolved, as the act of signing off triggers various processing pipelines.
 
 ➕ Split the terminal screen  
 ➕ Navigate to the given study folder by typing `cd ~/../../archive/data/STUDYNAME`  
@@ -112,7 +119,7 @@ Once you are certain that (i) the scan in our system is complete and (ii) you ha
 ➕ If applicable, include brief notes about (i) scan quality, (ii) missing or extra scans, (iv) 'blacklisted' scans, and (iv) participant behaviour as reported by MRI Tech or RA    
 ➕ When complete, type `Ctrl``X`, `Y`, and then `Enter` to save and exit checklist.csv  
 
-### 💌 Communication 
+### :e-mail:  Communication 
 
 It's essential to keep in mind that several of the issues you encounter while QCing may be of interest to others. For instance, if you notice that many participants exhibit extensive motion during an experimental task, you should inform the study RA that they might better emphasize the importance of staying still. If you notice MRI Tech or scanner-caused artifacts, you need to inform us and the MRI Centre, so that these artifacts are scrutinized elsewhere, and corrected. If you find that a protocol is often not completed for lack of time, you should ensure that the PI knows the frequency with which final series are being dropped. Or, if a particular participant's scan is virtually unusable due to poor quality (especially if the poor quality is _not_ a result of participant behaviour), the PI might want to be notified, so that the possibility of rescanning the participant can be considered.
 
@@ -123,5 +130,6 @@ QC manual
 TIGRlab QC staff contacts
 TIGRlab GitHub 'issues' page
 TIGRlab 'scan completed' survey
+TIGRlab XNAT database
 CAMH REDCap account request form
 Helpful linux commands
