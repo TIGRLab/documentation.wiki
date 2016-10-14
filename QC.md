@@ -1,16 +1,11 @@
 ###A brief introduction to QC for external groups
 
-IN DEVELOPMENT
-
-* [Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#generating-the-qc-list)  
-* [Understanding the QC list](https://github.com/TIGRLab/documentation/wiki/Q#understanding-the-qc-list)
-* [Opening a QC document](https://github.com/TIGRLab/documentation/wiki/Q#opening-a-qc-document)
-* [Anatomy of a QC document](https://github.com/TIGRLab/documentation/wiki/Q#anatomy-of-a-qc-document)
-* [Where to go for more info](https://github.com/TIGRLab/documentation/wiki/Q#where-to-go-for-more-info)
-* [Raising issues / notifying others](https://github.com/TIGRLab/documentation/wiki/Q#raising-issues--notifying-others)
-* [Blacklisting on blacklist.csv](https://github.com/TIGRLab/documentation/wiki/Q#blacklisting-on-blacklistcsv)
-* [Removing bad data](https://github.com/TIGRLab/documentation/wiki/Q#removing-bad-data)
-* [Finally, signing off on checklist.csv](https://github.com/TIGRLab/documentation/wiki/Q#finally-signing-off-on-checklistcsv)
+[Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#page_facing_up--generating-the-qc-list)
+[Opening a QC document](https://github.com/TIGRLab/documentation/wiki/QC#file_folder--opening-a-qc-document)
+[Evaluating Scan Completeness](https://github.com/TIGRLab/documentation/wiki/QC#thought_balloon--evaluating-scan-completeness)
+[Evaluating Scan Quality](https://github.com/TIGRLab/documentation/wiki/QC#thought_balloon--evaluating-scan-quality)
+[Signing off](https://github.com/TIGRLab/documentation/wiki/QC#pen-signing-off)
+[Communication](https://github.com/TIGRLab/documentation/wiki/QC#e-mail--communication)
 
 ### :page_facing_up:  Generating the QC list
 
@@ -27,7 +22,7 @@ The list generated as described above indicates all of the scans that have yet t
 
 If a scan that you expect to see, on the basis of your knowledge of the MRI Scheduler or a 'scan completed' email, doesn't appear on the list the day _after_ the scan was completed, something has gone wrong, likely with the naming convention that our system relies on. Email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).
 
-Various staff and students have been assigned to QC incoming scans for a particular study. Look out for the study name that you've been assigned in the third component of the path, and a given subject's ID in the fifth and sixth components of the path `archive/data-2.0/STUDYNAME/qc/SUBJECTID/qc_SUBJECTID.html`
+Various staff and students have been assigned to QC incoming scans for a particular study. Look out for the study name that you've been assigned in the third component of the path, and a given subject's ID in the fifth and sixth components of the path `archive/data-2.0/STUDYNAME/qc/SUBJECTID/qc_SUBJECTID.html`.
 
 ### :file_folder:  Opening a QC document
 
@@ -43,20 +38,17 @@ What you've done in the terminal should look something like [this](https://cloud
 
 An important aspect of QC is to make sure that we have all our data - and a lot can go wrong here. Basically, we need to track down any missing data that really exists, and have an explanation for any data that really is absent.
 
-If something is missing, email your QC contact or post on our [GitHub issues page](https://github.com/tigrlab/admin/issues)
+If something is missing, email your QC contact or post on our [GitHub issues page](https://github.com/tigrlab/admin/issues).
 
 #### How do I know if data is missing?
 
-#####Header
-Review the _header_ of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong somewhere along the way, and we will have to hunt the file down.
+**Header.** Review the header of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong somewhere along the way, and we will have to hunt the file down.
 
-#####Body - general
-Review the _body_ of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
+**Body - general.** Review the body of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
 
 Please note that, at present, we do not have visualizations for FMAPS and MRS scans, so it should be expected that those files names are not proceeded by any images.
 
-#####Body - contents
-Review the individual visualizations of the scans. Every visualization should look complete, that is (in nearly all cases), every cell of the visualization grid should have an image in it. If not, that's an indication that the scan started, but did not run its full length, i.e., it was truncated. In some but not all cases, a truncated scan cannot be used in analysis, so should be blacklisted and deleted (see below). The decision of what truncated scans can or cannot be used should be made a priori by your PI.
+**Body - contents.** Review the individual visualizations of the scans. Every visualization should look complete, that is (in nearly all cases), every cell of the visualization grid should have an image in it. If not, that's an indication that the scan started, but did not run its full length, i.e., it was truncated. In some but not all cases, a truncated scan cannot be used in analysis, so should be blacklisted and deleted (see below). The decision of what truncated scans can or cannot be used should be made a priori by your PI.
 
 ### :thought_balloon:  Evaluating Scan Quality
 In addition to making sure our data is complete, we need to have an idea of the data's quality. Poor quality might be the result of participant behaviour (motion, metal), MRI Tech error (FOV positioning, header differences), and/or scanner/computational problems (usually related to head coil and reconstruction). We have several automatic processes that help identify problematic data at a later stage, by some things are best - and most quickly - detected by eye. 
@@ -67,13 +59,18 @@ When we evaluate scan quality, we're essentially taking a quick look over the da
 
 #### Identifying artifacts
 
-Common artifacts include:
+Common artifacts _as evident on our QC documents_ include:
 
-▪️T1    
-▪️T2  
-▪️fMRI    
-▪️...    
-▪️...  
+tag    |    participant related                  |  MRI tech related  |     scanner / computation related 
+-------| --------------------------------------- | ------------------ |---------------------------------
+DTI    | ghosting                                |                    |
+FLAIR  |                                         |                    |
+fMRI   | motion slice artifact, ghosting         | spiking            | signal inhomogeneity
+MRS    |                                         |                    |
+T1     | ringing, striping, blurring             | wrapping, FOV      | ghosting, shadowed arc artifact
+T2     | ringing, striping, blurring             | wrapping, FOV      | ghosting, shadowed arc artifact
+RST    | motion slice artifact, ghosting         | spiking            | signal inhomogeneity
+SPRL   |                                         |                    | signal inhomogeneity
 
 For further discussion of common artifacts, see a helpful QC manual from Stanford [here].
 
@@ -89,7 +86,7 @@ The second situation in which you might want to delete data is if an acquisition
 
 #####Deleting
 ➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`    
-➕ Copy the file name of the acquisition, _without _the `.nii.gz` extension, from the __header__ of the QC document    
+➕ Copy the file name of the acquisition, _without_ the `.nii.gz` extension, from the _header_ of the QC document    
 ➕ In the terminal, type `find . -name FILENAME*`  
 ➕ If everything was worked, you'll see at least one file printed to the screen,like [this]  
 ➕ Confirm that you have entered the right file name. When content, type the same command you did before, with `-exec rm -r {} + ` appended to the end (press the 'up' arrow key so that you don't have to type the first command twice)  
@@ -98,11 +95,11 @@ The second situation in which you might want to delete data is if an acquisition
 If you've made a mistake, don't panic. Deleting data from our file system doesn't mean it's gone forever. But please let us know right away.
 
 #####Blacklisting
-If you followed the steps above, you've successfully deleted the data. Now, we need to ensure that the data doesn't come back (our system looks for discrepancies between our file system and our imaging database, and it brings in discrepant files that have not been blacklisted). In short, we ensure that deleted files stay deleted by adding those files to `blacklist.csv`
+If you followed the steps above, you've successfully deleted the data. Now, we need to ensure that the data doesn't come back (our system looks for discrepancies between our file system and our imaging database, and it brings in discrepant files that have not been blacklisted). In short, we ensure that deleted files stay deleted by adding those files to `blacklist.csv`.
 
 ➕ In the terminal, navigate to `cd ~/../../archive/data/STUDYNAME/metadata`  
-➕ Open `blacklist.csv` by typing `nano blacklist.csv` (you can use a text editor other than nano, such as vi, if you'd prefer).    
-➕ Scroll to the bottom of the list, and paste the file name of the acquisition, _without_ the `.nii.gz` extension, as you did when deleting the file
+➕ Open `blacklist.csv` by typing `nano blacklist.csv` (you can use a text editor other than nano, such as vi, if you'd prefer)      
+➕ Scroll to the bottom of the list, and paste the file name of the acquisition, _without_ the `.nii.gz` extension, as you did when deleting the file  
 ➕ Indicate the reason that the scan has been deleted/blacklisted  
 ➕ When complete, type `Ctrl``X`, `Y`, and then `Enter` to save and exit blacklist.csv    
 
@@ -126,10 +123,10 @@ It's essential to keep in mind that several of the issues you encounter while QC
 These are but a few examples. The important point is that you communicate any findings that bear on others reliably and quickly.
 
 #####Summary of links
-QC manual
-TIGRlab QC staff contacts
-TIGRlab GitHub 'issues' page
-TIGRlab 'scan completed' survey
-TIGRlab XNAT database
-CAMH REDCap account request form
-Helpful linux commands
+QC manual  
+TIGRlab QC staff contacts  
+TIGRlab GitHub 'issues' page  
+TIGRlab 'scan completed' survey  
+TIGRlab XNAT database  
+CAMH REDCap account request form  
+Helpful linux commands  
