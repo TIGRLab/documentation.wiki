@@ -1,10 +1,10 @@
 ###A brief introduction to QC for external groups
 
-[Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#page_facing_up--generating-the-qc-list)
-[Opening a QC document](https://github.com/TIGRLab/documentation/wiki/QC#file_folder--opening-a-qc-document)
-[Evaluating Scan Completeness](https://github.com/TIGRLab/documentation/wiki/QC#thought_balloon--evaluating-scan-completeness)
-[Evaluating Scan Quality](https://github.com/TIGRLab/documentation/wiki/QC#thought_balloon--evaluating-scan-quality)
-[Signing off](https://github.com/TIGRLab/documentation/wiki/QC#pen-signing-off)
+[Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#page_facing_up--generating-the-qc-list)  
+[Opening a QC document](https://github.com/TIGRLab/documentation/wiki/QC#file_folder--opening-a-qc-document)  
+[Evaluating Scan Completeness](https://github.com/TIGRLab/documentation/wiki/QC#thought_balloon--evaluating-scan-completeness)  
+[Evaluating Scan Quality](https://github.com/TIGRLab/documentation/wiki/QC#thought_balloon--evaluating-scan-quality)  
+[Signing off](https://github.com/TIGRLab/documentation/wiki/QC#pen-signing-off)  
 [Communication](https://github.com/TIGRLab/documentation/wiki/QC#e-mail--communication)
 
 ### :page_facing_up:  Generating the QC list
