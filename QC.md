@@ -73,7 +73,7 @@ T2     | ringing, striping, blurring             | wrapping, FOV      | ghosting
 RST    | motion slice artifact, ghosting         | spiking            | signal inhomogeneity
 SPRL   |                                         |                    | signal inhomogeneity
 
-For further discussion of common artifacts, see a helpful QC manual from Stanford [here].
+For further discussion of common artifacts, see a helpful [QC manual](https://github.com/TIGRLab/documentation/files/530007/qual-qc-manual.pdf) from Stanford. 
 
 #### Interpreting header differences. 
 Header differences are printed on the QC document. Header differences flag any unexpected difference between the parameters of a given scan and an earlier, "gold standard" scan that is known to represent correct parameters. 
@@ -89,7 +89,7 @@ The second situation in which you might want to delete data is if an acquisition
 ➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`    
 ➕ Copy the file name of the acquisition, _without_ the `.nii.gz` extension, from the _header_ of the QC document    
 ➕ In the terminal, type `find . -name FILENAME*`  
-➕ If everything was worked, you'll see at least one file printed to the screen,like [this]  
+➕ If everything was worked, you'll see at least one file printed to the screen 
 ➕ Confirm that you have entered the right file name. When content, type the same command you did before, with `-exec rm -r {} + ` appended to the end (press the 'up' arrow key so that you don't have to type the first command twice)  
 ➕ Ensure that the data is deleted by rerunning the original find command `find . -name FILENAME*`  
 
@@ -124,7 +124,7 @@ It's essential to keep in mind that several of the issues you encounter while QC
 These are but a few examples. The important point is that you communicate any findings that bear on others reliably and quickly.
 
 #####Summary of links
-[QC manual] 
+[QC manual](https://github.com/TIGRLab/documentation/files/530007/qual-qc-manual.pdf) 
 [TIGRlab QC staff contacts](https://docs.google.com/spreadsheets/d/1MTuU7Y7hqAHbiHMP2NsnrW1wZ9UZrmz4AQpJCQ1-_BQ/edit?usp=sharing)  
 [TIGRlab GitHub 'issues' page](https://github.com/tigrlab/admin/issues)  
 [TIGRlab 'scan completed' survey](http://tinyurl.com/scancompleted)   
