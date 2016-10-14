@@ -65,6 +65,7 @@ tag    |    participant related                  |  MRI tech related  |     scan
 -------| --------------------------------------- | ------------------ |---------------------------------
 DTI    | ghosting                                |                    |
 FLAIR  |                                         |                    |
+FMAPS  |                                         |                    |
 fMRI   | motion slice artifact, ghosting         | spiking            | signal inhomogeneity
 MRS    |                                         |                    |
 T1     | ringing, striping, blurring             | wrapping, FOV      | ghosting, shadowed arc artifact
@@ -123,10 +124,10 @@ It's essential to keep in mind that several of the issues you encounter while QC
 These are but a few examples. The important point is that you communicate any findings that bear on others reliably and quickly.
 
 #####Summary of links
-QC manual  
-TIGRlab QC staff contacts  
-TIGRlab GitHub 'issues' page  
-TIGRlab 'scan completed' survey  
-TIGRlab XNAT database  
-CAMH REDCap account request form  
-Helpful linux commands  
+[QC manual] 
+[TIGRlab QC staff contacts](https://docs.google.com/spreadsheets/d/1MTuU7Y7hqAHbiHMP2NsnrW1wZ9UZrmz4AQpJCQ1-_BQ/edit?usp=sharing)  
+[TIGRlab GitHub 'issues' page](https://github.com/tigrlab/admin/issues)  
+[TIGRlab 'scan completed' survey](http://tinyurl.com/scancompleted)   
+[TIGRlab XNAT database](https://xnat.imaging-genetics.camh.ca)  
+[CAMH REDCap account request form](https://edc.camhx.ca/redcap/surveys/?s=W8KRWYEJMX)  
+[Helpful linux commands](http://linuxcommand.org/)
