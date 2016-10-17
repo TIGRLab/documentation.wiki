@@ -77,7 +77,11 @@ For further discussion of common artifacts, see a helpful [QC manual](https://gi
 
 #### Interpreting header differences. 
 Header differences are printed on the QC document. Header differences flag any unexpected difference between the parameters of a given scan and an earlier, "gold standard" scan that is known to represent correct parameters. 
-Some differences aren't consequential. However, some differences are integral, as diverging parameters of some kinds mean that data cannot be compared across subjects. Gradually, we are expanding our list of differences that can be safely ignored so that only important header difference flags are raised. If your QC documents indicate any header differences, please email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).  
+Some differences aren't consequential. However, some differences are integral, as diverging parameters of some kinds mean that data cannot be compared across subjects. Gradually, we are expanding our list of differences that can be safely ignored so that only important header difference flags are raised. If your QC documents indicate any header differences, please email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues) with the `header differences` label. 
+
+In some unusual cases, flagged header differences that we know to be important can be ignored. For example, when a scan is repeated (due to scanner issues or participant behaviour), some scan parameters may be altered by the MRI Tech for want of time. Flags that can be ignored in this circumstance will related to number of excitations (NEX) value, and include:
+1.  NumberOfAverages
+2. PercentSampling
 
 #### Discarding data
 
