@@ -132,4 +132,4 @@ These are but a few examples. The important point is that you communicate any fi
 [TIGRlab 'scan completed' survey](http://tinyurl.com/scancompleted)   
 [TIGRlab XNAT database](https://xnat.imaging-genetics.camh.ca)  
 [CAMH REDCap account request form](https://edc.camhx.ca/redcap/surveys/?s=W8KRWYEJMX)  
-Helpful [linux commands](http://linuxcommand.org/) & [linux tutorial](www.ee.surrey.ac.uk/Teaching/Unix/]
+Helpful [linux commands](http://linuxcommand.org/) & [linux tutorial](www.ee.surrey.ac.uk/Teaching/Unix/)
