@@ -16,9 +16,9 @@
 
 #### What am I looking at?
 
-If everything was worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png) 
+If everything worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png) 
 
-The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans, and adds to this list, once every day. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
+The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans once per day and adds to this list. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
 
 If a scan that you expect to see, on the basis of your knowledge of the MRI Scheduler or a 'scan completed' email, doesn't appear on the list the day _after_ the scan was completed, something has gone wrong, likely with the naming convention that our system relies on. Email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).
 
@@ -91,7 +91,7 @@ The second situation in which you might want to delete data is if an acquisition
 ➕ In the terminal, navigate to your study's data folder by typing `cd ~/../../archive/data/STUDYNAME/data`    
 ➕ Copy the file name of the acquisition, _without_ the `.nii.gz` extension, from the _header_ of the QC document    
 ➕ In the terminal, type `find . -name FILENAME*`  
-➕ If everything was worked, you'll see at least one file printed to the screen 
+➕ If everything worked, you'll see at least one file printed to the screen 
 ➕ Confirm that you have entered the right file name. When content, type the same command you did before, with `-exec rm -r {} + ` appended to the end (press the 'up' arrow key so that you don't have to type the first command twice)  
 ➕ Ensure that the data is deleted by rerunning the original find command `find . -name FILENAME*`  
 
