@@ -16,7 +16,7 @@
 
 #### What am I looking at?
 
-If everything worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png) 
+If everything worked, you'll see something that looks like [this](https://cloud.githubusercontent.com/assets/13733654/19321337/9e26f8a6-9082-11e6-8a06-a839d5d44ecf.png). 
 
 The list generated as described above indicates all of the scans that have yet to be signed off on at a given point in time. Our system looks for new scans once per day and adds to this list. When a scan is signed off on, it will be removed from the list in real-time (you'll have to rerun `dm-qc-todo.py` to regenerate the list).
 
