@@ -12,7 +12,7 @@
 ➕ Log into a Kimel computer in the lab or via VPN using your lab (not CAMH) ID  
 ➕  Open a terminal. (We tend to use the _Terminator_ application, as it allows us to open multiple windows.)  
 ➕  Load the necessary module by typing `module load /archive/code/datman.module`  
-➕  Run the necessary script by typing `dm-qc-todo.py | grep -v TGH | sort`  
+➕  Run the necessary script by typing `dm-qc-todo.py`  
 
 #### What am I looking at?
 
