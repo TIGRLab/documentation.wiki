@@ -108,7 +108,7 @@ It's essential to keep in mind that several of the issues you encounter while QC
 These are but a few examples. The important point is that you communicate any findings that bear on others reliably and quickly.
 
 #####Summary of links
-[QC manual](https://github.com/TIGRLab/documentation/files/530007/qual-qc-manual.pdf) 
+[QC manual](https://github.com/TIGRLab/documentation/files/530007/qual-qc-manual.pdf)   
 [TIGRlab QC staff contacts](https://docs.google.com/spreadsheets/d/1MTuU7Y7hqAHbiHMP2NsnrW1wZ9UZrmz4AQpJCQ1-_BQ/edit?usp=sharing)  
 [TIGRlab GitHub 'issues' page](https://github.com/tigrlab/admin/issues)  
 [TIGRlab 'scan completed' survey](http://tinyurl.com/scancompleted)   
