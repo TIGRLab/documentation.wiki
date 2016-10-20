@@ -44,36 +44,18 @@ If something is missing, email your QC contact or post on our [GitHub issues pag
 
 **Header.** Review the header of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong somewhere along the way, and we will have to hunt the file down.
 
-**Body - general.** Review the body of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
+**Body.** Review the body of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
 
 Please note that, at present, we do not have visualizations for FMAPS and MRS scans, so it should be expected that those files names are not proceeded by any images.
-
-**Body - contents.** Review the individual visualizations of the scans. Every visualization should look complete, that is (in nearly all cases), every cell of the visualization grid should have an image in it. If not, that's an indication that the scan started, but did not run its full length, i.e., it was truncated. In some but not all cases, a truncated scan cannot be used in analysis, so should be blacklisted and deleted (see below). The decision of what truncated scans can or cannot be used should be made a priori by your PI.
 
 ### :thought_balloon:  Evaluating Scan Quality
 In addition to making sure our data is complete, we need to have an idea of the data's quality. Poor quality might be the result of participant behaviour (motion, metal), MRI Tech error (FOV positioning, header differences), and/or scanner/computational problems (usually related to head coil and reconstruction). We have several automatic processes that help identify problematic data at a later stage, by some things are best - and most quickly - detected by eye. 
 
 #### What should I be doing?
 
-When we evaluate scan quality, we're essentially taking a quick look over the data to ensure that everything looks as it should, and notifying the appropriate parties if it doesn't. 
+When we evaluate scan quality, we're essentially taking a quick look over the data to ensure that everything looks as it should, and notifying the appropriate parties if it doesn't. More specifically, we are looking out for (i) images that are not biologically plausible, (ii) geometric-looking distortions, and (iii) obvious and unexpected pathology. 
 
-#### Identifying artifacts
-
-Common artifacts _as evident on our QC documents_ include:
-
-tag    |    participant related                  |  MRI tech related  |     scanner / computation related 
--------| --------------------------------------- | ------------------ |---------------------------------
-DTI    | ghosting                                |                    |
-FLAIR  |                                         |                    |
-FMAPS  |                                         |                    |
-fMRI   | motion slice artifact, ghosting         | spiking            | signal inhomogeneity
-MRS    |                                         |                    |
-T1     | ringing, striping, blurring             | wrapping, FOV      | ghosting, shadowed arc artifact
-T2     | ringing, striping, blurring             | wrapping, FOV      | ghosting, shadowed arc artifact
-RST    | motion slice artifact, ghosting         | spiking            | signal inhomogeneity
-SPRL   |                                         |                    | signal inhomogeneity
-
-For further discussion of common artifacts, see a helpful [QC manual](https://github.com/TIGRLab/documentation/files/530007/qual-qc-manual.pdf) from Stanford. 
+Common issues of this sort are nicely illustrated [here](https://github.com/TIGRLab/documentation/files/530007/qual-qc-manual.pdf). If you're unsure if what you're seeing is a problem, post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues) with the `scan artefacts` label. 
 
 #### Interpreting header differences. 
 Header differences are printed on the QC document. Header differences flag any unexpected difference between the parameters of a given scan and an earlier, "gold standard" scan that is known to represent correct parameters. 
