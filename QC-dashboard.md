@@ -20,8 +20,17 @@ You can select a study from the list on the main page or from the dropdown menu 
 From the study overview, clicking on the Session QC tab will display which sessions have not been signed off on for this study (unless all sessions have been signed off on). Clicking on one of these sessions will take you to the session overview page:
 [screenshot]
 
-[...]
+From here, you can click the QC Doc link to view scan slices, tech notes, and simple metrics (the way that QC was done exclusively before the implementation of Dashboard). Returning to the session overview page, you can also sign off on scans immediately by pressing the pencil icon next to "QC Comment", and leaving a comment in the following format: `yourinitials -- comments about scan`. For example: `djo -- no FLAIR exists`.
+
+It is also possible to blacklist scans from this page, by clicking on the pencil icon beside the series you would like to blacklist. You will then need to enter a reason for blacklisting.
+
+If follow-up work needs to be done related to this session (e.g., a PI needs to be notified that a scan is unusable), or if it's unclear if you should blacklist a scan and want to bring the session to someone's attention, the best way to do this is through a GitHub issue. Press the "Create GitHub Issue" button in the top-right corner of the session overview page, and a pop-up will appear; make sure you leave the session name in the textbox (but you may add further details, in brief, in the issue title before pressing OK). Another pop-up will appear, allowing you to explain the issue with this session in more detail. If successful, a "Issue '<session name>' created!" message will appear. Returning to this session page in the future, the "Create GitHub Issue" button will be replaced with "Go to open GitHub Issue". All future discussion about this session should take place on GitHub, and the issue should be closed when it is resolved.
+
+From the study overview, it is possible to find any session associated with the study from the "Sessions" tab. Clicking this tab will display a paginated list of sessions, which can be filtered by using the search box in the top-right corner. Clicking on any of these session names will bring you to that session's overview.
 
 #Viewing QC Metrics
 
-[...]
+If you would like to view QC metrics over time for human subjects (as will usually be the case), click on the Subjects tab from a study overview page (the Phantoms tab allows you to view metrics for phantoms). You will then need to select a scan type, subtype, and metric type, and at least one site. Once all of these options have been selected, a graph will appear, showing the values of that metric for all human subjects in the given study (if no graph appears, this means that there is no data for the options you selected). Scrolling the mouse wheel on the graph will allow you to expand and contract the x-axis and make out individual points more clearly. You can also hover over the site name in the legend (at the bottom of the graph) to highlight data for only that site. 
+[screenshot]
+
+Importantly, you are able to view a session's page by clicking on the data point of interest in the graph. For example, you might be looking at "#ndirs" for DTI scans, and notice that one session has a reduced number of directions compared to the others, suggesting a truncated scan. You can click this data point, and proceed with QC as usual by looking at that session's QC doc.
