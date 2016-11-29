@@ -8,8 +8,8 @@
     + [[ Organization | Data Organization]]
     + [[ Naming | Data Naming ]]
     + [[ Documentation | Data Documentation ]]
-    + [[ QC | terminal]]
-    + [[ QC | dashboard]]
+    + [[ QC - terminal]]
+    + [[ QC - dashboard]]
 + Advanced
     + [[ Remote Access ]]
     + [[ Compute Clusters ]]
