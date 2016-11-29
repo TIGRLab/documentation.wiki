@@ -4,6 +4,7 @@
     + [[ Computer System | Introduction to TIGRlab Computer System ]]
     + [[ Lab Calendar ]]
 + Data
+    + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
     + [[ Naming | Data Naming ]]
     + [[ Documentation | Data Documentation ]]
