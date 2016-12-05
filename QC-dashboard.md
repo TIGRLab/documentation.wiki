@@ -8,7 +8,7 @@ Once you have an account, go to http://srv-dashboard.camhres.ca/. Click the "Git
 
 If it's your first time logging into Dashboard, you will also see a screen like this:
 
-![](https://github.com/TIGRLab/documentation/blob/master/6.png)
+![](https://github.com/TIGRLab/documentation/blob/master/dashboard_authorize.png)
 
 Click authorize application, and you will be redirected to the main Dashboard page.
 
