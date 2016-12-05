@@ -8,7 +8,7 @@
     + [[ Organization | Data Organization]]
     + [[ Naming | Data Naming ]]
     + [[ Documentation | Data Documentation ]]
-    + [[ QC ]]
+    + [[ QC - terminal ]]
     + [[ QC dashboard]]
 + Advanced
     + [[ Remote Access ]]
