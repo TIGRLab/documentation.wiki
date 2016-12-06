@@ -1,22 +1,30 @@
-#Background
-The QC Dashboard was released in December 2016 as a way to more easily track QC metrics for scans in Kimel Lab studies over time. It provides a unified interface for viewing trends in metrics over time, looking at scans of individual participants in detail, and bringing issues with scans to the attention of others.
+###Welcome to the new QC Dashboard!
 
-#Logging in
+The QC Dashboard was developed in the Kimel Lab and released in December 2016 in an effort to better conduct MRI QC. It provides a unified interface for viewing longitudinal trends, examining individual participant data in detail, and offers an integrated way to communicate issues with others.
 
-Dashboard uses a GitHub account to authenticate users. If you have not created an account already, you will need to do so here: https://github.com/join.
+### :computer: Logging in
 
-Once you have an account, go to http://srv-dashboard.camhres.ca/. Click the "GitHub" link, and you will be redirected to GitHub and see a screen like this:
+The Dashboard is found at [http://srv-dashboard.camhres.ca/](http://srv-dashboard.camhres.ca/)
 
-![](https://github.com/TIGRLab/documentation/blob/master/2.png)
+The Dashboard login uses a GitHub authentication, which means that, if you do not have a GitHub account already, you will need [make one](https://webmail.camh.net/owa/redir.aspx?C=ifPDfrqja6VdzrQPzHSSh-GSKUl8E7qGvc9H6JWcPsxJ6nJPJh7UCA..&URL=https%3a%2f%2fgithub.com%2fjoin%3fsource%3dheader-home). Then, email us at [tigrlab@camh.ca](tigrlab@camh.ca) with your user name, and we'll add you with the appropriate permissions. 
 
-If it's your first time logging into Dashboard, you will also see a screen like this:
+Once we've set you up, go to http://srv-dashboard.camhres.ca/. You'll see a login screen that looks [like this](https://github.com/TIGRLab/documentation/blob/master/2.png?raw=true). And, if it's your first time, you'll see a [request](https://github.com/TIGRLab/documentation/blob/master/2.png) to authorize the application.
 
-![](https://github.com/TIGRLab/documentation/blob/master/dashboard_authorize2.png)
+Once you authorize the application, and you will be redirected to the main Dashboard page.
 
-Click authorize application, and you will be redirected to the main Dashboard page.
+When you're in, you will see a list of the studies that you have been granted access to.
 
-#Choosing a study ("Overview" tab)
+###What you're looking at
 
+#### Overview
+
+#### Session QC
+
+#### Sessions
+
+#### Phantoms
+
+#### Subjects
 You can select a study from the list on the main page or from the dropdown menu in the top-right corner. You will see a study overview page that looks like this:
 
 ![](https://github.com/TIGRLab/documentation/blob/master/5.png)
