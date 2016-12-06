@@ -1,3 +1,6 @@
+#Background
+The QC Dashboard was released in December 2016 as a way to more easily track QC metrics for scans in Kimel Lab studies over time. It provides a unified interface for viewing trends in metrics over time, looking at scans of individual participants in detail, and bringing issues with scans to the attention of others.
+
 #Logging in
 
 Dashboard uses a GitHub account to authenticate users. If you have not created an account already, you will need to do so here: https://github.com/join.
@@ -18,13 +21,15 @@ You can select a study from the list on the main page or from the dropdown menu 
 
 ![](https://github.com/TIGRLab/documentation/blob/master/5.png)
 
+Note that the overview page will only display studies for which you have permission to access, and thus the list will likely appear smaller for you.
+
 #"QC to-do list" tab
 
 From the study overview, clicking on the "QC to-do list" tab will display which sessions have not been signed off on for this study (unless all sessions have been signed off on). Clicking on one of these sessions will take you to the session overview page:
 
 ![](https://github.com/TIGRLab/documentation/blob/master/4.png)
 
-From here, you can click the QC Doc link to view scan slices, tech notes, and simple metrics (the way that QC was done exclusively before the implementation of Dashboard). Returning to the session overview page, you can also sign off on scans immediately by pressing the pencil icon next to "QC Comment", and leaving a comment in the following format: `yourinitials -- comments about scan`. For example: `djo -- no FLAIR exists`.
+From here, you can click the QC Doc link to view scan slices, tech notes, and simple metrics. Returning to the session overview page, you can also sign off on scans immediately by pressing the pencil icon next to "QC Comment", and leaving a comment in the following format: `yourinitials -- comments about scan`. For example: `djo -- no FLAIR exists`.
 
 It is also possible to blacklist scans from this page, by clicking on the pencil icon beside the series you would like to blacklist. You will then need to enter a reason for blacklisting.
 
