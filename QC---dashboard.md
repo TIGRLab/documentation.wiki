@@ -12,15 +12,15 @@ If it's your first time logging into Dashboard, you will also see a screen like 
 
 Click authorize application, and you will be redirected to the main Dashboard page.
 
-#Choosing a study
+#Choosing a study ("Overview" tab)
 
 You can select a study from the list on the main page or from the dropdown menu in the top-right corner. You will see a study overview page that looks like this:
 
 ![](https://github.com/TIGRLab/documentation/blob/master/5.png)
 
-#QC
+#"QC to-do list" tab
 
-From the study overview, clicking on the Session QC tab will display which sessions have not been signed off on for this study (unless all sessions have been signed off on). Clicking on one of these sessions will take you to the session overview page:
+From the study overview, clicking on the "QC to-do list" tab will display which sessions have not been signed off on for this study (unless all sessions have been signed off on). Clicking on one of these sessions will take you to the session overview page:
 
 ![](https://github.com/TIGRLab/documentation/blob/master/4.png)
 
@@ -32,9 +32,10 @@ If follow-up work needs to be done related to this session (e.g., a PI needs to 
 
 ![](https://github.com/TIGRLab/documentation/blob/master/3.png)
 
+#"Sessions" tab
 From the study overview, it is possible to find any session associated with the study from the "Sessions" tab. Clicking this tab will display a paginated list of sessions, which can be filtered by using the search box in the top-right corner. Clicking on any of these session names will bring you to that session's overview.
 
-#Viewing QC Metrics
+#Viewing QC Metrics ("Phantoms" and "Subjects" tabs)
 
 If you would like to view QC metrics over time for human subjects (as will usually be the case), click on the Subjects tab from a study overview page (the Phantoms tab allows you to view metrics for phantoms). You will then need to select a scan type, subtype, and metric type, and at least one site. Once all of these options have been selected, a graph will appear, showing the values of that metric for all human subjects in the given study (if no graph appears, this means that there is no data for the options you selected). Scrolling the mouse wheel on the graph will allow you to expand and contract the x-axis and make out individual points more clearly. You can also hover over the site name in the legend (at the bottom of the graph) to highlight data for only that site. 
 
