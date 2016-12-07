@@ -89,10 +89,10 @@ scan type | tag | what it is | appearance
 fMRI |rdc | Measure of local spatial correlation due to scanner noise |Should be low    
 fMRI |sfnr| Signal-to-fluctuation-noise ratio | Should be high 
 DTI | AVENyqratio | Nyquist signal-to-noise ratio | Should be high
-T1 | c1 | _in development_  | _in development_
-T1 |c2 |_in development_   | _in development_
-T1 |c3 |_in development_   | _in development_
-T1 |c4 |_in development_   | _in development_
+T1 | c1 | T1 contrast measure | Should be constant over time
+T1 |c2 |T1 contrast measure | Should be constant over time
+T1 |c3 |T1 contrast measure | Should be constant over time
+T1 |c4 |T1 contrast measure | Should be constant over time
 
 ---
 
