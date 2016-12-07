@@ -1,3 +1,5 @@
+### Note:  We've largely moved QC over to our new QC [Dashboard](https://github.com/TIGRLab/documentation/wiki/QC---terminal).
+
 ###A brief introduction to QC for external groups
 
 [Generating the QC list](https://github.com/TIGRLab/documentation/wiki/QC#page_facing_up--generating-the-qc-list)  
