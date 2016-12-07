@@ -20,6 +20,8 @@ When you're in, you will see a list of the studies that you have been granted ac
 
 The 'Overview' tab is just that; it provides some basic READ-ME-type information about the study, such as study name, and PI and study RA contact information.
 
+You should add any information here that you think is essential for others conducting QC to see. 
+
 #####What you should be doing here.  
 
 #### :two: Session QC ![sessionqc](https://cloud.githubusercontent.com/assets/13733654/20948434/23fdc088-bbe2-11e6-9272-a0e0bad0004b.png)
@@ -34,7 +36,9 @@ Clicking on one of these sessions will take you to the session overview page. Th
 
 This is where the bulk of the work happens. Look at data from a scan on an individual level.
 
-### :thought_balloon:  Evaluating Scan Completeness. An important aspect of QC is to make sure that we have all our data - and a lot can go wrong here. Basically, we need to track down any missing data that really exists, and have an explanation for any data that really is absent. **Header.** Review the header of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong somewhere along the way, and we will have to hunt the file down. **Body.** Review the body of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
+### :thought_balloon:  Evaluating Scan Completeness. 
+
+An important aspect of QC is to make sure that we have all our data - and a lot can go wrong here. Basically, we need to track down any missing data that really exists, and have an explanation for any data that really is absent. **Header.** Review the header of the QC document. If you see "Missing" in the 'Notes' column, cross-reference with the Tech Notes (and RA notes, if applicable). If the Tech Notes indicate that that acquisition was not collected, that explains why we don't have it - you'll make a note on `checklist.csv`, and that's that (discussed further below). If the Tech Notes indicate that the acquisition _was_ collected, something has gone wrong somewhere along the way, and we will have to hunt the file down. **Body.** Review the body of the QC document, i.e., the visualizations. If you see a file name that is not proceeded by associated images, it may be that something is wrong with the file itself or our image generation. Usually, where the images should be will be encased by a border or filled with blank space, but not always.  
 
 Please note that, at present, we do not have visualizations for FMAPS and MRS scans, so it should be expected that those files names are not proceeded by any images.
 
@@ -70,13 +74,42 @@ Once you are certain that (i) the participant's scan in our system is as complet
 
 It is possible to find any session associated with the study from the "Sessions" tab. Clicking this tab will display a paginated list of sessions, which can be filtered by using the search box in the top-right corner. Clicking on any of these session names will bring you to that session's overview.
 
+So, this is where you go if you want to review individual participant's data on scans you've already signed off on, as well as those you haven't.
+Check mark indicates it has been, pencil and paper indicates it is still outstanding. 
+
+Contains both human subject data and phantom data (if applicable). 
+
+At present, p
+
 #### :four: Phantoms ![phantoms](https://cloud.githubusercontent.com/assets/13733654/20948445/32bb9ac8-bbe2-11e6-81ca-1cd89d518c2d.png)
+
+Longitudinal over time
+
+Less likely you'll be looking at this, but it is the exact analogue of what appears in the `Subjects` tab.
+
+Select scan type: FMRI, DTI, T1
+FMRI: rdc, sfnr
+DTI: AVENyqratio
+T1: c1, c2, c3, c4
+
+If applicable, 
 
 #### :five: Subjects ![subjects](https://cloud.githubusercontent.com/assets/13733654/20948375/d6648280-bbe1-11e6-8098-8d8dda6c6210.png)
 
 After the 'Session QC' tab, this is where you will spend a lot of time. Indicates if any given participant deviates significantly from others.
 
 If you would like to view QC metrics over time for human subjects (as will usually be the case), click on the Subjects tab from a study overview page (the Phantoms tab allows you to view metrics for phantoms). You will then need to select a scan type, subtype, and metric type, and at least one site. Once all of these options have been selected, a graph will appear, showing the values of that metric for all human subjects in the given study (if no graph appears, this means that there is no data for the options you selected). Scrolling the mouse wheel on the graph will allow you to expand and contract the x-axis and make out individual points more clearly. You can also hover over the site name in the legend (at the bottom of the graph) to highlight data for only that site. 
+
+FMRI 
+   ScanLength
+   mean_fd
+   mean_sfnr 
+DTI
+   #ndirs
+   meanRELrms
+   tsnr_bX
+
+also need to indicate scan subtype, and sites, if applicable. 
 
 ### :thought_balloon:  Evaluating Scan Completeness
 
