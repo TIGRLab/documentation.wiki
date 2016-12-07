@@ -1,6 +1,22 @@
-### :idea: Intro
+[Intro] (https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#idea-intro)
+[Logging in](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#--logging-in)
+[Navigating the Dashboard]
+ [Overview]
+ [Session QC]
+ [Sessions]
+ [Phantoms]
+ [Subjects]
+[Communication]
+[Feedback]
+[Important links]
+
+---
+
+### 💡 Intro
 
 The QC Dashboard was developed in the Kimel Lab and released in December 2016 in an effort to better conduct MRI QC. It provides a unified interface for viewing longitudinal trends, examining individual participant data in detail, and offers an integrated way to communicate issues with others.
+
+---
 
 ### 🔓 : Logging in
 
@@ -10,7 +26,9 @@ The Dashboard login uses a GitHub authentication, which means that, if you do no
 
 Once we've set you up, go to the [Dashboard](http://srv-dashboard.camhres.ca/). You'll see a [login screen](https://github.com/TIGRLab/documentation/blob/master/2.png?raw=true) where you'll need to enter your GitHub name and password, and, just for your first time, you'll need to [authorize the application](https://github.com/TIGRLab/documentation/blob/master/2.png). Once you do so, you should be in!
 
-###:computer: Welcome to the Dashboard!
+---
+
+###:computer: Navigating the Dashboard
 
 On the Dashboard's landing page, you will see a list of the studies that you have been granted access to.
 
@@ -21,6 +39,8 @@ The 'Overview' tab is just that; it provides some basic READ-ME-type information
 You should add any information here that you think is essential for others conducting QC to see. 
 
 #####What you should be doing here.  
+
+---
 
 #### :two: Session QC ![sessionqc](https://cloud.githubusercontent.com/assets/13733654/20948434/23fdc088-bbe2-11e6-9272-a0e0bad0004b.png)
 
@@ -71,6 +91,8 @@ Press the "Create GitHub Issue" button in the top-right corner of the session ov
 
 Once you are certain that (i) the participant's scan in our system is as complete as it will ever be and (ii) you have clarified/resolved any issues, you can sign off on the scan.  Do not sign off on a scan until all issues have been resolved, as the act of signing off triggers various processing pipelines.
 
+---
+
 #### :three: Sessions ![sessions](https://cloud.githubusercontent.com/assets/13733654/20948439/2afdc838-bbe2-11e6-9830-eca6890fcc22.png)
 
 It is possible to find any session associated with the study from the "Sessions" tab. Clicking this tab will display a paginated list of sessions, which can be filtered by using the search box in the top-right corner. Clicking on any of these session names will bring you to that session's overview.
@@ -95,6 +117,8 @@ T1: c1, c2, c3, c4
 
 If applicable, 
 
+---
+
 #### :five: Subjects ![subjects](https://cloud.githubusercontent.com/assets/13733654/20948375/d6648280-bbe1-11e6-8098-8d8dda6c6210.png)
 
 After the 'Session QC' tab, this is where you will spend a lot of time. Indicates if any given participant deviates significantly from others.
@@ -118,13 +142,7 @@ Importantly, you are able to view a session's page by clicking on the data point
 
 ##### :thought_balloon:  Evaluating Scan Quality
 
-### What the Dashboard doesn't do
-
-We need to do some things
-- delete data
-- check MRI server
-- display metrics 
-Best way is GitHub issue
+---
 
 ### :e-mail:  Communication 
 
@@ -132,8 +150,12 @@ It's essential to keep in mind that several of the issues you encounter while QC
 
 These are but a few examples. The important point is that you communicate any findings that bear on others reliably and quickly.
 
+---
+
 ### 🔧 : Feedback
 
 Please, please, please give us some, about anything that you like, don't like, aren't sure how to do, or want to see. You can file a GitHub issue directly on the lab's page [here](https://github.com/TIGRLab/documentation/admin) or email [tigrlab@camh.ca](tigrlab@camh.ca).
 
-###Summary of links
+---
+
+###Important links
