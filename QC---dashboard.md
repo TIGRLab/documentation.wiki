@@ -1,8 +1,8 @@
-###Welcome to the new QC Dashboard!
+###How to use the MRI QC Dashboard
 
 The QC Dashboard was developed in the Kimel Lab and released in December 2016 in an effort to better conduct MRI QC. It provides a unified interface for viewing longitudinal trends, examining individual participant data in detail, and offers an integrated way to communicate issues with others.
 
-### :computer: Logging in
+### 🔓 : Logging in
 
 The Dashboard is found at [http://srv-dashboard.camhres.ca/](http://srv-dashboard.camhres.ca/)
 
@@ -14,7 +14,7 @@ Once you authorize the application, and you will be redirected to the main Dashb
 
 When you're in, you will see a list of the studies that you have been granted access to.
 
-###What you're looking at
+###:computer: Welcome to the Dashboard!
 
 #### :one: Overview ![overview](https://cloud.githubusercontent.com/assets/13733654/20948416/11d0c1a8-bbe2-11e6-9a35-440d689e55a2.png)
 
@@ -56,13 +56,13 @@ Some differences aren't consequential. However, some differences are integral, a
 
 In some unusual cases, flagged header differences that we know to be important can be ignored. For example, when a scan is repeated (due to scanner issues or participant behaviour), some scan parameters may be altered by the MRI Tech for want of time. Flags that can be ignored in this circumstance will related to number of excitations (NEX) value, and include `NumberOfAverages` and `PercentSampling`.
  
-**Blacklisting data.** Sometimes, data should be discarded, or "blacklisted". The first, most common example of when this is the case is if the Tech Notes indicate that a particular scan was re-acquired (usually due to scanner malfunction or participant behaviour). If the second acquisition was successful, the Tech Notes might recommend that the scan's first instance should be "discarded". You'll see another indication of this as "Repeat" will be noted beside the scan's second instance in the 'Notes' column of the QC document header. The second situation in which you might want to delete data is if an acquisition's quality is so poor that it's unusable without question, even if the particular scan has not been re-acquired.
+**Blacklisting data.** 🙅  Sometimes, data should be discarded, or "blacklisted". The first, most common example of when this is the case is if the Tech Notes indicate that a particular scan was re-acquired (usually due to scanner malfunction or participant behaviour). If the second acquisition was successful, the Tech Notes might recommend that the scan's first instance should be "discarded". You'll see another indication of this as "Repeat" will be noted beside the scan's second instance in the 'Notes' column of the QC document header. The second situation in which you might want to delete data is if an acquisition's quality is so poor that it's unusable without question, even if the particular scan has not been re-acquired.
 
 Blacklist by clicking on the pencil icon beside the series you would like to blacklist. You need to enter a reason for blacklisting.
 
 _Note: _If familiar with QC in the terminal (our prior system), used to delete data. No longer the case. We are writing our blacklist such that sessions indicated on it are automatically removed and prevented from re-appearing. So, for all intents and purposes, consider blacklisting data to be equivalent to deleting.
 
-**Github.** If follow-up work needs to be done related to this session (e.g., a PI needs to be notified that a scan is unusable), or if it's unclear if you should blacklist a scan and want to bring the session to someone's attention, the best way to do this is through a GitHub issue. GitHub is primarily used to share open-source software repositories between developers, but we are using it here (in addition to authentication) for its "Issue Tracking" capability. Whenever you create an issue, it will be emailed to members of the lab, and others will be able to make comments on it and "close" it when the issue has been dealt with.
+**Github.** 🙋 If follow-up work needs to be done related to this session (e.g., a PI needs to be notified that a scan is unusable), or if it's unclear if you should blacklist a scan and want to bring the session to someone's attention, the best way to do this is through a GitHub issue. GitHub is primarily used to share open-source software repositories between developers, but we are using it here (in addition to authentication) for its "Issue Tracking" capability. Whenever you create an issue, it will be emailed to members of the lab, and others will be able to make comments on it and "close" it when the issue has been dealt with.
 
 Press the "Create GitHub Issue" button in the top-right corner of the session overview page, and a pop-up will appear; make sure you leave the session name in the textbox (but you may add further details, in brief, in the issue title before pressing OK). Another pop-up will appear, allowing you to explain the issue with this session in more detail. If successful, a "Issue '<session name>' created!" message will appear. Returning to this session page in the future, the "Create GitHub Issue" button will be replaced with "Go to open GitHub Issue". All future discussion about this session should take place on GitHub, and the issue should be closed when it is resolved. 
 
@@ -100,14 +100,14 @@ After the 'Session QC' tab, this is where you will spend a lot of time. Indicate
 
 If you would like to view QC metrics over time for human subjects (as will usually be the case), click on the Subjects tab from a study overview page (the Phantoms tab allows you to view metrics for phantoms). You will then need to select a scan type, subtype, and metric type, and at least one site. Once all of these options have been selected, a graph will appear, showing the values of that metric for all human subjects in the given study (if no graph appears, this means that there is no data for the options you selected). Scrolling the mouse wheel on the graph will allow you to expand and contract the x-axis and make out individual points more clearly. You can also hover over the site name in the legend (at the bottom of the graph) to highlight data for only that site. 
 
-FMRI 
-   ScanLength
-   mean_fd
-   mean_sfnr 
-DTI
-   #ndirs
-   meanRELrms
-   tsnr_bX
+:negative_squared_cross_mark:FMRI 
+  :heavy_multiplication_x: ScanLength
+  :heavy_multiplication_x: mean_fd
+   :heavy_multiplication_x:mean_sfnr 
+:negative_squared_cross_mark:DTI
+   :black_small_square:#ndirs
+   :black_small_square:meanRELrms
+   :black_small_square:tsnr_bX
 
 also need to indicate scan subtype, and sites, if applicable. 
 
