@@ -32,7 +32,7 @@ The Dashboard authenticates users via GitHub, which means that, if you do not ha
 On the Dashboard's landing page, you will see a list of the studies that you have been granted access to.
 
 Each study has 5 tabs that contain different information for your review:  
-:one:  Overview   
+:one:  Overview 
 :two: Session QC 
 :three: Sessions
 :four: Phantoms
@@ -52,9 +52,7 @@ The `Session QC` tab will indicate all of the scans that have yet to be signed o
 
 If a scan that you expect to see, on the basis of your knowledge of the MRI schedule or a 'scan completed' email, doesn't appear on the list the day _after_ the scan was completed, something has gone wrong, likely with the naming convention that our system relies on. Email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).
 
-Clicking on one of the listed scans will bring you to an html QC document. This document has 3 distinct components: (i) a header, which lists all expected acquisition types, (ii) a link to Tech Notes, and (iii) visualizations of all collected data. 
-
-#####What you should be doing here. This is where the bulk of the QC work happens, at the individual participant level. We need to do three main things: evaluate scan completeness, evaluate scan quality, and look out for any unexpected scan parameters (i.e., dicom header differences)
+Clicking on one of the listed scans will bring you to an html QC document. This document has 3 distinct components: (i) a header, which lists all expected acquisition types, (ii) a link to Tech Notes, and (iii) visualizations of all collected data. Reviewing the html QC document is where the bulk of the QC work happens. We need to do three main things: (i) evaluate scan completeness, (ii) evaluate scan quality, and (iii) look out for any unexpected scan parameters (i.e., dicom header differences).
 
 ##### :thought_balloon:  Evaluating Scan Completeness. 
 
@@ -71,7 +69,7 @@ When we evaluate scan quality, we're essentially taking a quick look over the da
 
 Header differences flag any unexpected difference between the parameters of a given scan and an earlier, "gold standard" scan that is known to represent correct parameters. Some differences aren't consequential. However, some differences are integral, as diverging parameters of some kinds mean that data cannot be compared across subjects. Gradually, we are expanding our list of differences that can be safely ignored so that only important header difference flags are raised. If your QC documents indicate any header differences, please email your QC contact or post an issue on our [GitHub issues page](https://github.com/tigrlab/admin/issues).
 
-In some unusual cases, flagged header differences that we know to be important _can _be ignored. For example, when a scan is repeated (due to scanner issues or participant behaviour), some scan parameters may be altered by the MRI Tech for want of time. Flags that can be ignored in this circumstance will related to number of excitations (NEX) value, and include `NumberOfAverages` and `PercentSampling`.
+In some unusual cases, flagged header differences that we know to be important _can_ be ignored. For example, when a scan is repeated (due to scanner issues or participant behaviour), some scan parameters may be altered by the MRI Tech for want of time. Flags that can be ignored in this circumstance will related to number of excitations (NEX) value, and include `NumberOfAverages` and `PercentSampling`.
  
 ---
 
@@ -96,7 +94,7 @@ T1:
 :black_small_square:c1     
 :black_small_square:c2   
 :black_small_square:c3   
-::black_small_square:c4  
+:black_small_square:c4  
 
 ---
 
@@ -110,7 +108,7 @@ You will then need to select a scan type, subtype, and metric type, and at least
 
 FMRI   
 :black_small_square:ScanLength    
-:black_small_square: mean_fd  
+:black_small_square:mean_fd  
 :black_small_square:mean_sfnr     
 DTI  
 :black_small_square:#ndirs  
