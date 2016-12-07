@@ -38,6 +38,7 @@ Each study has 5 tabs that contain different information for your review:
 :four: Phantoms
 :five: Subjects
 
+
 #### :one: Overview ![overview](https://cloud.githubusercontent.com/assets/13733654/20948416/11d0c1a8-bbe2-11e6-9a35-440d689e55a2.png)
 
 The `Overview` tab is just that; it provides some basic READ-ME-type information about a given study, including full study name, and PI and study RA contact information.
