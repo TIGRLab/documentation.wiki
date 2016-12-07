@@ -82,39 +82,37 @@ The `Sessions` tab displays a paginated list of sessions, which can be filtered 
 
 #### :four: Phantoms ![phantoms](https://cloud.githubusercontent.com/assets/13733654/20948445/32bb9ac8-bbe2-11e6-81ca-1cd89d518c2d.png)
 
-#NEED HELP HERE
-
-The `Phantoms` tab displays data from a given study's non-human phantom data collection. 
+The `Phantoms` tab displays data from a given study's non-human phantom data collection. Phantoms are not conducted in all studies; thus, this tab might be blank in your study. If data exists, the following information is available:
 
 FMRI:   
-:black_small_square: rdc    
-:black_small_square:sfnr    
+:black_small_square: rdc: Measure of local spatial correlation due to scanner noise. Should be low.    
+:black_small_square:sfnr: Signal-to-fluctuation-noise ratio. Should be high.     
 DTI:   
-:black_small_square:AVENyqratio    
+:black_small_square:AVENyqratio: Nyquist signal-to-noise ratio. Should be high.    
 T1:   
-:black_small_square:c1     
-:black_small_square:c2   
-:black_small_square:c3   
-:black_small_square:c4  
+:black_small_square:c1: _in development_
+:black_small_square:c2: _in development_   
+:black_small_square:c3: _in development_   
+:black_small_square:c4: _in development_ 
 
 ---
 
 #### :five: Subjects ![subjects](https://cloud.githubusercontent.com/assets/13733654/20948375/d6648280-bbe1-11e6-8098-8d8dda6c6210.png)
 
-The `Subjects` tab provides a comparison of various MRI metrics across all participants (i.e., over time). It's important to review this sort of data as (i) it provides a quick, visual indication if one particular session differs drastically from others, and/or (ii) if there's some sort of gradual but important shift in data over time.  
+The `Subjects` tab provides a comparison of various MRI metrics across all participants (i.e., over time). It's important to review this sort of data as (i) it provides a quick, visual indication if one particular session differs drastically from others (i.e., an outlier), (ii) if there's some sort of gradual but important shift in data over time, and, if applicable, (iii) if there's a bias between sites.
 
 You will then need to select a scan type, subtype, and metric type, and at least one site, if applicable. Once all required options have been selected, a graph will appear, showing the values of that metric for all human subjects in the given study (if no graph appears, this means that there is no data for the options you selected). Scrolling the mouse wheel on the graph will allow you to expand and contract the x-axis and make out individual points more clearly. You can also hover over the site name in the legend (at the bottom of the graph) to highlight data for only that site. Importantly, by clicking on a data point of interest in the graph, you can navigate to that session's QC page. 
 
-#NEED HELP HERE
+The `Subjects` tab presents the following information about human sessions:
 
 FMRI   
-:black_small_square:ScanLength    
-:black_small_square:mean_fd  
-:black_small_square:mean_sfnr     
+:black_small_square:ScanLength. Number of TRs (repetition time). Should be constant.   
+:black_small_square:mean_fd: Average framewise displacement, i.e., a measure of head motion. Should be low.  
+:black_small_square:mean_sfnr: Signal-to-fluctuation-noise ratio. Should be high.     
 DTI  
-:black_small_square:#ndirs  
-:black_small_square:meanRELrms  
-:black_small_square:tsnr_bX  
+:black_small_square:#ndirs: Number of encoding directions. Should be constant.  
+:black_small_square:meanRELrms: Average relative root mean square of displacement, i.e., a measure of head motion. Should be low.   
+:black_small_square:tsnr_bX: Temporal signal-to-noise ratio. Should be high.   
 
 ---
 
