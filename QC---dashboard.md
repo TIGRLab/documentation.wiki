@@ -6,7 +6,7 @@
 :white_small_square:[Sessions](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#three-sessions-)  
 :white_small_square:[Phantoms](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#four-phantoms-)  
 :white_small_square:[Subjects](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#five-subjects-)  
-[Posting a GitHub Issue, Blacklisting, and Signing Off]
+[Posting a GitHub Issue, Blacklisting, and Signing Off](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#posting-a-github-issue-blacklisting-and-signing-off)  
 [Communication](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#e-mail--communication)  
 [Feedback](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#--feedback)  
 [Important links](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#important-links)  
@@ -31,7 +31,7 @@ The Dashboard authenticates users via GitHub, which means that, if you do not ha
 
 On the Dashboard's landing page, you will see a list of the studies that you have been granted access to.
 
-Each study has 5 tabs that contain different information for your review:
+Each study has 5 tabs that contain different information for your review:  
 :one:  Overview   
 :two: Session QC 
 :three: Sessions
@@ -87,17 +87,16 @@ The `Sessions` tab displays a paginated list of sessions, which can be filtered 
 
 The `Phantoms` tab displays data from a given study's non-human phantom data collection. 
 
-Select scan type: 
-FMRI: 
-:heavy_multiplication_x: rdc  
-:heavy_multiplication_x: sfnr  
-DTI: 
-:heavy_multiplication_x: AVENyqratio  
-T1: 
-:heavy_multiplication_x:c1   
-:heavy_multiplication_x:c2   
-:heavy_multiplication_x:c3   
-:heavy_multiplication_x:c4  
+FMRI:   
+:black_small_square: rdc    
+:black_small_square:sfnr    
+DTI:   
+:black_small_square:AVENyqratio    
+T1:   
+:black_small_square:c1     
+:black_small_square:c2   
+:black_small_square:c3   
+::black_small_square:c4  
 
 ---
 
@@ -110,9 +109,9 @@ You will then need to select a scan type, subtype, and metric type, and at least
 #NEED HELP HERE
 
 FMRI   
-:heavy_multiplication_x: ScanLength    
-:heavy_multiplication_x: mean_fd  
-:heavy_multiplication_x:mean_sfnr     
+:black_small_square:ScanLength    
+:black_small_square: mean_fd  
+:black_small_square:mean_sfnr     
 DTI  
 :black_small_square:#ndirs  
 :black_small_square:meanRELrms  
