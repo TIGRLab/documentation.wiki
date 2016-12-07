@@ -1,14 +1,14 @@
-[Intro] (https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#idea-intro)
-[Logging in](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#--logging-in)
-[Navigating the Dashboard]
- [Overview]
- [Session QC]
- [Sessions]
- [Phantoms]
- [Subjects]
-[Communication]
-[Feedback]
-[Important links]
+[Intro] (https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#idea-intro)  
+[Logging in](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#--logging-in)  
+[Navigating the Dashboard](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#computer-navigating-the-dashboard)  
+ [Overview](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#one-overview-)  
+ [Session QC](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#two-session-qc-)  
+ [Sessions](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#three-sessions-)
+ [Phantoms](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#four-phantoms-)  
+ [Subjects](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#five-subjects-)  
+[Communication](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#e-mail--communication)  
+[Feedback](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#--feedback)  
+[Important links]https://github.com/TIGRLab/documentation/wiki/QC---dashboard#important-links)  
 
 ---
 
@@ -104,6 +104,8 @@ Contains both human subject data and phantom data (if applicable).
 
 At present, p
 
+---
+
 #### :four: Phantoms ![phantoms](https://cloud.githubusercontent.com/assets/13733654/20948445/32bb9ac8-bbe2-11e6-81ca-1cd89d518c2d.png)
 
 Longitudinal over time
@@ -152,7 +154,7 @@ These are but a few examples. The important point is that you communicate any fi
 
 ---
 
-### 🔧 : Feedback
+### 🔧 Feedback
 
 Please, please, please give us some, about anything that you like, don't like, aren't sure how to do, or want to see. You can file a GitHub issue directly on the lab's page [here](https://github.com/TIGRLab/documentation/admin) or email [tigrlab@camh.ca](tigrlab@camh.ca).
 
