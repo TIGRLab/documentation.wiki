@@ -13,13 +13,13 @@
 
 ---
 
-### 💡 Intro
+### :tada: Intro
 
 The QC Dashboard was developed in the Kimel Lab and released in December 2016 in an effort to better conduct MRI QC. It provides a unified interface for examining individual participant data, tracking longitudinal trends, and communicating issues with others.
 
 ---
 
-### 🔓 Logging in
+### :unlock: Logging in
 
 The Dashboard is found at [http://srv-dashboard.camhres.ca/](http://srv-dashboard.camhres.ca/). At present, the Dashboard is internal to CAMH, meaning that it can only be accessed from within the TransformingLives network, or via the Citrix VPN (MobaXTerm only).
 
@@ -120,11 +120,11 @@ DTI
 
 ### Posting a GitHub Issue, Blacklisting, and Signing Off
 
-##### 🙋 Posting a GitHub Issue
+##### :information_desk_person: Posting a GitHub Issue
 
 If you encounter something during QC that you don't know how to resolve (e.g., an acquisition scan hasn't rendered, the TechNotes are missing, the QC page displays important-seeming header differences, you have found an artifact), you should post a GitHub issue. Click the `Create GitHub Issue` button in the top-right corner of the session overview page, and a pop-up will appear; make sure you leave the session name in the textbox (but you may add further details, in brief, in the issue title before pressing OK). Another pop-up will appear, allowing you to explain the issue with this session in more detail. If successful, an "Issue '<session name>' created!" message will appear. Returning to this session page in the future, the `Create GitHub Issue` button will be replaced with `Go to open GitHub Issue`. Kimel lab staff monitor the issue-tracker constantly. All future discussion about this session should take place on GitHub, and the issue should be closed by you or the Staff member you are communicating with when it is resolved. 
 
-##### 🙅 Blacklisting data
+##### :no_good: Blacklisting data
 Sometimes, the QC process determines that some data should be discarded, or "blacklisted". The first, most common example of when this is the case is if the Tech Notes indicate that a particular scan was re-acquired (usually due to scanner malfunction or participant behaviour). If the second acquisition was successful, the Tech Notes might recommend that the scan's first instance should be "discarded". You'll see another indication of this as "Repeat" will be noted beside the scan's second instance in the 'Notes' column of the QC document header. The second situation in which you might want to delete data is if an acquisition's quality is so poor that it's unusable without question, even if the particular scan has not been re-acquired. You can blacklist by clicking on the pencil icon beside the series you would like to blacklist. You need to enter a reason for blacklisting.
 
 _Note:_ If you are familiar with QC in the terminal (our prior system) as opposed to the Dashboard, you will recall that we used to both blacklist and delete data; that is no longer the case. The blacklist is now operating such that all sessions indicated on it are automatically removed and prevented from re-appearing in our file system. So, for all intents and purposes, blacklisting data via the Dashboard is equivalent to both blacklisting and deleting on the old system.
@@ -143,7 +143,7 @@ It's essential to keep in mind that several of the issues you encounter while QC
 
 ---
 
-### 🔧 Feedback
+### :wrench: Feedback
 
 Please, please, please give us some, about anything that you like, don't like, aren't sure how to do, or want to see. You can file a GitHub issue directly on the lab's page [here](https://github.com/TIGRLab/documentation/admin) or email [tigrlab@camh.ca](tigrlab@camh.ca).
 
