@@ -84,16 +84,15 @@ The `Sessions` tab displays a paginated list of sessions, which can be filtered 
 
 The `Phantoms` tab displays data from a given study's non-human phantom data collection. Phantoms are not conducted in all studies; thus, this tab might be blank in your study. If data exists, the following information is available:
 
-FMRI:   
-:black_small_square: rdc: Measure of local spatial correlation due to scanner noise. Should be low.    
-:black_small_square:sfnr: Signal-to-fluctuation-noise ratio. Should be high.     
-DTI:   
-:black_small_square:AVENyqratio: Nyquist signal-to-noise ratio. Should be high.    
-T1:   
-:black_small_square:c1: _in development_
-:black_small_square:c2: _in development_   
-:black_small_square:c3: _in development_   
-:black_small_square:c4: _in development_ 
+scan type | tag | what it is | appearance
+----|-----------|-----------| -------------
+fMRI |rdc | Measure of local spatial correlation due to scanner noise |Should be low    
+fMRI |sfnr| Signal-to-fluctuation-noise ratio | Should be high 
+DTI | AVENyqratio | Nyquist signal-to-noise ratio | Should be high
+T1 | c1 | _in development_  | _in development_
+T1 |c2 |_in development_   | _in development_
+T1 |c3 |_in development_   | _in development_
+T1 |c4 |_in development_   | _in development_
 
 ---
 
@@ -105,14 +104,14 @@ You will then need to select a scan type, subtype, and metric type, and at least
 
 The `Subjects` tab presents the following information about human sessions:
 
-FMRI   
-:black_small_square:ScanLength. Number of TRs (repetition time). Should be constant.   
-:black_small_square:mean_fd: Average framewise displacement, i.e., a measure of head motion. Should be low.  
-:black_small_square:mean_sfnr: Signal-to-fluctuation-noise ratio. Should be high.     
-DTI  
-:black_small_square:#ndirs: Number of encoding directions. Should be constant.  
-:black_small_square:meanRELrms: Average relative root mean square of displacement, i.e., a measure of head motion. Should be low.   
-:black_small_square:tsnr_bX: Temporal signal-to-noise ratio. Should be high.   
+scan type |  tag | what it is | appearance
+----|-----------|-------------|-----------
+fMRI | ScanLength | Number of TRs (repetition time) | Should be constant   
+fMRI | mean_fd | Average framewise displacement, i.e., a measure of head motion | Should be low  
+fMRI |mean_sfnr | Signal-to-fluctuation-noise ratio | Should be high     
+DTI | #ndirs | Number of encoding directions | Should be constant  
+DTI |meanRELrms | Average relative root mean square of displacement, i.e., a measure of head motion | Should be low   
+DTI |tsnr_bX | Temporal signal-to-noise ratio | Should be high   
 
 ---
 
