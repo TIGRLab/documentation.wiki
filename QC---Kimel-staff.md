@@ -13,19 +13,17 @@ This will be a page with information about how to deal with various QC html page
 8. how to skip QC  
 9. how to run pipelines manually (see pipelines link)  
 
-**html QC pages**
+**html QC pages**  
 1. missing scans (but in system: regex - how to do a dryrun)  
 2. missing scans (not in system: check XNAT, FTP server, special processes for non-CAMH data)  
-3. images not rendering   
-4. tech notes not linked  
+3. images not rendering     
+4. tech notes not linked    
+5. how to delete html page / regenerate html page    
+6. how to rename incorrectly named participant (scans.csv, which is upstream of XNAT)    
+7. delete all participant data from file system    
+8. run a test    
 
-how to:
-1. delete html page / regenerate html page  
-2. rename incorrectly named participant (scans.csv, which is upstream of XNAT)  
-3. delete all participant data from file system  
-4. run a test  
-
-**Dashboard**
+**Dashboard**  
 1. how to add metric  
 2. need to initialize all READMEs  
 3. how to get a regenerated html page into the Dashboard  
