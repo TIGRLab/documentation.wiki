@@ -8,6 +8,7 @@
     + [[ Organization | Data Organization]]
     + [[ Naming | Data Naming ]]
     + [[ Documentation | Data Documentation ]]
+    + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
     + [[ QC - dashboard]]
 + Advanced
