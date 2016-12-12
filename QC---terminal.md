@@ -1,4 +1,4 @@
-### Note:  We've largely moved QC over to our new QC [Dashboard](https://github.com/TIGRLab/documentation/wiki/QC---terminal).
+### Note:  We've largely moved QC over to our new QC [Dashboard](https://github.com/TIGRLab/documentation/wiki/QC---Dashboard).
 
 ###A brief introduction to QC for external groups
 
