@@ -113,6 +113,8 @@ DTI | #ndirs | Number of encoding directions | Should be constant
 DTI |meanRELrms | Average relative root mean square of displacement, i.e., a measure of head motion | Should be low   
 DTI |tsnr_bX | Temporal signal-to-noise ratio | Should be high   
 
+You will also notice a "Remove Outliers" button below the graph. By pressing this button, the graph will be replotted with the selected settings, except that all points which have a value greater than 2 standard deviations from the mean value will be excluded. The main use of this button is for situations where a small number of outliers are skewing the y-axis, making it impossible to discern between other values visually.
+
 ---
 
 ### Posting a GitHub Issue, Blacklisting, and Signing Off
