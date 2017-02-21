@@ -13,16 +13,17 @@ To grant a user access to the dashboard database:
 
 1. User must be a valid local user on `srv-postgres` (usually configured via IPA), and able to login using ssh.
 2. As a user with sudo privilages, login to `srv-postgres` and change to postgres user.
+
     $sudo su postgres
 3. Run `psql`:
 
     $psql
 4. Create the postgres user:
 
-   #CREATE USER \<username>;
+   \#CREATE USER \<username>;
 5. Make the user a member of the appropriate role:
 
-   #GRANT \<rolename> TO \<username>;
+   \#GRANT \<rolename> TO \<username>;
 6. Exit psql:
 
-   #\q
+   \#\q
