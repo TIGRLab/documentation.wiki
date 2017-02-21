@@ -16,7 +16,7 @@
     + [[ Compute Clusters ]]
     + [[ Software ]]
     + [[ Coding ]]
-    + [[ Dashboard Database | Database access ]]
+    + [[ Database access | Dashboard Database ]]
 + Methods
     + [[ DTI Processing ]]
 + [[ Misc ]]
