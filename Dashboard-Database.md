@@ -30,7 +30,8 @@ To grant a user access to the dashboard database:
 
 ## Access the data
 ### From R
-The libraries `RPostgresSQL` and `dplyr` make direct access to the database simple.
+The libraries `RPostgresSQL` and `dplyr` make direct access to the database simple. The query below accesses the data and returns it in _long_ format. The _metrictype_ column describes the QC metric, while the value is in the _value_ column.
+
 
     library(RPostgreSQL)
     library(dplyr)
@@ -72,3 +73,14 @@ The libraries `RPostgresSQL` and `dplyr` make direct access to the database simp
                        metrictype = name,
                        metrictype_id,
                        value)
+
+*N.B.* The _value_ field is returned as a character value, this is to allow storage of array data and other formats in the database. The optional code segment below limits the query to just DTI metrics and converts to numeric values.
+
+    scan_pattern <- 'DTI%'
+    data %>%
+        mutate(is_blacklisted = !is.na(bl_comment)) %>%
+        filter(!is_phantom) %>%
+        filter(scantype %like% scan_pattern) %>%
+        filter(!metrictype %in% c('modulename','version','inputfile','outlist_bX','clipcount','clipval')) %>%
+        mutate(value_n=as.numeric(value))
+
