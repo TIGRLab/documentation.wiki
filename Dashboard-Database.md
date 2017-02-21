@@ -17,8 +17,8 @@ To grant a user access to the dashboard database:
 3. Run `psql`
     $psql
 4. Create the postgres user:
-   #CREATE USER <username>;
+   #CREATE USER \<username>;
 5. Make the user a member of the appropriate role:
-   #GRANT <rolename> TO <username>;
+   #GRANT \<rolename> TO \<username>;
 6. Exit psql:
    #\q
