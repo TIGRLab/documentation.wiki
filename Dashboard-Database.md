@@ -40,35 +40,35 @@ The libraries `RPostgresSQL` and `dplyr` make direct access to the database simp
                            host="172.26.216.68")
 
 
-``# link all the tables``
-``db_studies <- tbl(db_src, "studies")``
-``db_sites <- tbl(db_src, "sites")``
-``db_sessions <- tbl(db_src, "sessions")``
-``db_scantypes <- tbl(db_src, "scantypes")``
-``db_scans <- tbl(db_src, "scans") ``
-``db_metrictypes <- tbl(db_src, "metrictypes")``
-``db_metrics <- tbl(db_src, "scanmetrics") ``
+    # link all the tables
+    db_studies <- tbl(db_src, "studies")
+    db_sites <- tbl(db_src, "sites")
+    db_sessions <- tbl(db_src, "sessions")
+    db_scantypes <- tbl(db_src, "scantypes")
+    db_scans <- tbl(db_src, "scans")
+    db_metrictypes <- tbl(db_src, "metrictypes")
+    db_metrics <- tbl(db_src, "scanmetrics") 
 
-``# main query performing all joins``
-``data <- db_metrics %>% ``
-            ``left_join(db_metrictypes, by = c("metrictype_id"="id"), suffix=c('.metric', '.metrictype')) %>%``
-            ``left_join(db_scans, by = c("scan_id"="id") , suffix = c('', '.scan')) %>%``
-            ``left_join(db_scantypes, by = c("scantype_id"="id"), suffix = c('', '.scantype')) %>%``
-            ``left_join(db_sessions, by = c("session_id" = "id"), suffix = c('', '.session')) %>%``
-            ``left_join(db_sites, by = c("site_id"="id"), suffix = c("", ".site")) %>%``
-            ``left_join(db_studies, by = c("study_id"="id"), suffix = c("", ".study")) %>%``
-            ``select(study = nickname,``
-                   ``site = name.site,``
-                   ``session_id,``
-                   ``session = name.session,``
-                   ``series_number,``
-                   ``date,``
-                   ``is_phantom,``
-                   ``scan_id,``
-                   ``scan = name.scan,``
-                   ``scan_description = description,``
-                   ``scantype = name.scantype,``
-                   ``bl_comment,``
-                   ``metrictype = name,``
-                   ``metrictype_id,``
-                   ``value)``
+    # main query performing all joins
+    data <- db_metrics %>% 
+                left_join(db_metrictypes, by = c("metrictype_id"="id"), suffix=c('.metric', '.metrictype')) %>%
+                left_join(db_scans, by = c("scan_id"="id") , suffix = c('', '.scan')) %>%
+                left_join(db_scantypes, by = c("scantype_id"="id"), suffix = c('', '.scantype')) %>%
+                left_join(db_sessions, by = c("session_id" = "id"), suffix = c('', '.session')) %>%
+                left_join(db_sites, by = c("site_id"="id"), suffix = c("", ".site")) %>%
+                left_join(db_studies, by = c("study_id"="id"), suffix = c("", ".study")) %>%
+                select(study = nickname,
+                       site = name.site,
+                       session_id,
+                       session = name.session,
+                       series_number,
+                       date,
+                       is_phantom,
+                       scan_id,
+                       scan = name.scan,
+                       scan_description = description,
+                       scantype = name.scantype,
+                       bl_comment,
+                       metrictype = name,
+                       metrictype_id,
+                       value)
