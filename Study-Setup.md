@@ -28,6 +28,9 @@
  	* `$module load /archive/code/dashboard`
  	* `$/archive/code/dashboard/add_study_info.py`
 
+* Restart webserver
+  * In order for session pages to be viewed on the Dashboard, the webserver must be restarted (this appears to be a caching issue involving the Dashboard reading an old `tigrlab_config.yaml` file if not restarted)
+
 * Getting the data 
 	* Unless you have admin privileges, you will need to wait for the nightly run scripts to fetch the data and ensure everything was set-up properly. Come back tomorrow, and ensure all data is in the `<project>/data` folder, all QC pages are generated in `<project>/qc`, and all data was uploaded to XNAT. If there were any problems, look at the project-specific logfile in /archive/logs to try to diagnose what went wrong.
 
