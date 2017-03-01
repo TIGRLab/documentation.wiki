@@ -19,4 +19,5 @@
     + [[ Database access | Dashboard Database ]]
 + Methods
     + [[ DTI Processing ]]
+    + [[ fMRI Processing ]]
 + [[ Misc ]]
