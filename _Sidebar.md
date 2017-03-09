@@ -18,6 +18,7 @@
     + [[ Coding ]]
     + [[ Database access | Dashboard Database ]]
 + Methods
+    + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
     + [[ fMRI Processing ]]
 + [[ Misc ]]
