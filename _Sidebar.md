@@ -18,6 +18,6 @@
     + [[ Coding ]]
     + [[ Database access | Dashboard Database ]]
 + Methods
-    + [[ DTI Processing ]]
+    + [[ FSL based DTI Processing ]]
     + [[ fMRI Processing ]]
 + [[ Misc ]]
