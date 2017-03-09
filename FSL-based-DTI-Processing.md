@@ -101,7 +101,7 @@ ${PROJECTDIR}/data/nii
 dtifit-qc.py is a little script that loops over the dtifit outputs and generates two type of snaps-shots.
 
 1. Snapshots of the BET brainmask outline on the DWI images
-2. Some colorfull views of all DTI directions
+2. Some colorful views of all DTI directions
 
 This should just work on any ditfit output folder structure..
 
@@ -115,7 +115,16 @@ dm-proc-enigmadti.py does not actually run the enigma-dti pipeline itself but in
 2. [**dm-proc-enigma-concat.py**](https://github.com/TIGRLab/datman/blob/master/bin/dm-proc-enigma-concat.py) : concatenates all the ROI values into one csv file
 3. [**dm-qc-enigma.py**](https://github.com/TIGRLab/datman/blob/master/bin/dm-qc-enigma.py): creates qc snapshots of the skeleton for visual inspection.
 
-## The ENIGMA ROIs
+## The ENIGMA / JHU White Matter ROIs
+
+Read more about the ENIGMA Protocol from [their website](http://enigma.usc.edu/protocols/dti-protocols/)
+
+##### The ENIGMA Protocol Paper
+
+Acheson, A., Wijtenburg, S. A., Rowland, L. M., Winkler, A., Mathias, C. W., Hong, L. E., … Dougherty, D. M. (2017). Reproducibility of tract‐based white matter microstructural measures using the ENIGMA‐DTI protocol. Brain and Behavior, 7(2), e00615. http://doi.org/10.1002/brb3.615
+[PMC Full Text](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5318368/) 
+
+Open the atlas in [NeuroVault](http://neurovault.org/collections/264/)
 
 | Integer|Label   |Tract Name                                                                                                 |
 |-------:|:-------|:----------------------------------------------------------------------------------------------------------|
