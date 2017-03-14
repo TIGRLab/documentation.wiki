@@ -20,5 +20,6 @@
 + Methods
     + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
+    + [[ DTIPrep based DTI Processing ]]
     + [[ fMRI Processing ]]
 + [[ Misc ]]
