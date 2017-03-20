@@ -17,7 +17,7 @@
     + [[ Software ]]
     + [[ Coding ]]
     + [[ Database access | Dashboard Database ]]
-    + [[ Dashboard | Dashboard coding ]]
+    + [[ Dashboard coding | Dashboard ]]
 + Methods
     + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
