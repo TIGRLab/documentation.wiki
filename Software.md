@@ -1,3 +1,16 @@
+Office
+======
+
+In the case that you want to use things like microsoft office on your linux machine, you simply need to log into the citrix portal.
+
+Log in with your CAMH credentials (same as the ones you use to log into webmail etc).
+
+Under 'non-clinical', is a folder called microsoft office 2010, which contains all of your beloved productivity softwares.
+
+NB: When you click on any of these programs, a small 'launch.ica' program will be downloaded and launched. If this fails to open it is likely because we need to install 'citrix receiver' on your machine.
+
+http://docs.citrix.com/en-us/receiver/linux/13-1/linux-install.html
+
 Civet
 =====
 A freesurfer alternative.
