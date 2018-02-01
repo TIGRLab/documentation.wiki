@@ -1,3 +1,31 @@
 Welcome to the documentation wiki! See the table of contents to the right.
 
+# Contents
+* [[Home]]
++ Introduction
+    + [[ Computer System | Introduction to TIGRlab Computer System ]]
+    + [[ Lab Calendar ]]
++ Data
+    + [[ Study Setup ]]
+    + [[ Organization | Data Organization]]
+    + [[ Naming | Data Naming ]]
+    + [[ Documentation | Data Documentation ]]
+    + [[ QC - Kimel staff ]]
+    + [[ QC - terminal ]]
+    + [[ QC - dashboard]]
++ Advanced
+    + [[ Remote Access ]]
+    + [[ Compute Clusters ]]
+    + [[ Software ]]
+    + [[ Coding ]]
+    + [[ Tips-for-reproducible-research ]]
+    + [[ Database access | Dashboard Database ]]
+    + [[ Dashboard coding | Dashboard coding ]]
++ Methods
+    + [[ freesurfer ]]
+    + [[ FSL based DTI Processing ]]
+    + [[ DTIPrep based DTI Processing | DTIPrep ]]
+    + [[ fMRI Processing ]]
++ [[ Misc ]]
+
 Also, be sure to check out the [CoBrA lab's documentation wiki](http://github.com/cobralab/documentation/wiki) for more advanced topics.
