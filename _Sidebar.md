@@ -16,6 +16,7 @@
     + [[ Compute Clusters ]]
     + [[ Software ]]
     + [[ Coding ]]
+    + [[ Tips-for-reproducible-research ]]
     + [[ Database access | Dashboard Database ]]
     + [[ Dashboard coding | Dashboard coding ]]
 + Methods
