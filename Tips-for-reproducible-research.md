@@ -23,6 +23,6 @@ One way to cut down on the size of use of hard disk space, and to keep a nicer r
 These papers do an excellent job of explaining the motivation behind these and how to use them.
 
 * Gorgolewski, Krzysztof J., Tibor Auer, Vince D. Calhoun, R. Cameron Craddock, Samir Das, Eugene P. Duff, Guillaume Flandin, et al. 2016. “The Brain Imaging Data Structure, a Format for Organizing and Describing Outputs of Neuroimaging Experiments.” *Scientific Data* 3 (June):160044. [i.e. The BIDS paper](https://www.nature.com/articles/sdata201644)
-* [The BIDS app paper]
+* Gorgolewski, Krzysztof J., Fidel Alfaro-Almagro, Tibor Auer, Pierre Bellec, Mihai Capotă, M. Mallar Chakravarty, Nathan W. Churchill, et al. 2017. “BIDS Apps: Improving Ease of Use, Accessibility, and Reproducibility of Neuroimaging Data Analysis Methods.” *PLoS Computational Biology* 13 (3):e1005209.[The BIDS app paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005209)
 
 For the current versions of the BIDS specification files see [http://bids.neuroimaging.io/].
