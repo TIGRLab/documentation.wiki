@@ -3,6 +3,7 @@
 + Introduction
     + [[ Computer System | Introduction to TIGRlab Computer System ]]
     + [[ Lab Calendar ]]
+    + [[ Laptops ]]
 + Data
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
