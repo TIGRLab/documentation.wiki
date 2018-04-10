@@ -53,8 +53,4 @@ www.ee.surrey.ac.uk/Teaching/Unix/
 
 ### Printing authentication
 
-All printing should be done on `km-bizhub-361`, outside of room 101.
-
-When you print, a dialogue will ask you for your credentials. These will be the credentials you use to log into the CAMH official system, i.e., the windows computers. Your username should start with 'camh\', i.e.:
-
-    camh\joseph_viviano
+All printing should be done on `km-bizhub-368`, outside of room 101. Printing is now automatic, and does not require credentials to be entered at the computer or printer.
