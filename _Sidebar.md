@@ -2,8 +2,8 @@
 * [[Home]]
 + Introduction
     + [[ Lab research ]]
-    + [[ Computer System | Introduction to TIGRlab Computer System ]]
-    + [[ Lab Calendar ]]
+    + [[ Computer system | Introduction to TIGRlab Computer System ]]
+    + [[ Important links ]]
     + [[ Laptops ]]
 + Data
     + [[ Study Setup ]]
