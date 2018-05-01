@@ -1,7 +1,7 @@
 # Contents
 * [[Home]]
 + Introduction
-    + [[ Lab research and current projects ]]
+    + [[ Lab research ]]
     + [[ Computer System | Introduction to TIGRlab Computer System ]]
     + [[ Lab Calendar ]]
     + [[ Laptops ]]
