@@ -3,7 +3,7 @@ Welcome to the documentation wiki! See the table of contents to the right.
 # Contents
 * [[Home]]
 + Introduction
-    + [[ Lab research and current projects ]]
+    + [[ Lab research ]]
     + [[ Computer System | Introduction to TIGRlab Computer System ]]
     + [[ Lab Calendar ]]
     + [[ Laptops ]]
