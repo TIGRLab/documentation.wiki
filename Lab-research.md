@@ -9,6 +9,8 @@ putative risk genes. Genes code for brain structure and function, rather than ps
 The lab is also a lead of multi-centre neuroimaging studies, and uses data-driven methods to disentangle the heterogeneity within and across psychiatric disorders using multiple levels of data.
 
 ### Current projects
+A list with a bit of information about each project in the archive is [here](https://docs.google.com/spreadsheets/d/1dxZLK5twDQ2Yc030DuY3C6DKLPxrI3tI3n_UgP6xZ4A/edit?usp=sharing). Similar and sometimes more detailed information can be reviewed on the Dashboard and in XNAT. 
+
 See our Foundation reports for a summary description of each lab member's projects:
 * [2016](https://drive.google.com/open?id=0B6yB0-2m4D1-WFVNSGRpZHgtN2c)
 * [2017](https://drive.google.com/open?id=1EaTEYZN6cDU6r9B1Tmv6u7gOBU2kP_KJ)
