@@ -5,7 +5,7 @@ Welcome to the documentation wiki! See the table of contents to the right.
 + Introduction
     + [[ Lab research ]]
     + [[ Computer System | Introduction to TIGRlab Computer System ]]
-    + [[ Lab Calendar ]]
+    + [[ Important links ]]
     + [[ Laptops ]]
 + Data
     + [[ Study Setup ]]
