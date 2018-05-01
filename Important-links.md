@@ -29,3 +29,5 @@
 [IMG requests](http://insite.camh.ca/forms/admin_forms/61699_it_telecom_services_request_form2011.html). An IMG request is required for many types of telecommunications/software/hardware requests. Ask a staff member if you're unsure before submitting a request.
 
 [Research portal](http://ishare.camh.ca/sites/rso/Pages/default.aspx). Includes links for room bookings, travel preauths, grant documents, etc.
+
+[CAMH Secure File Transfer (SFT)](filetransfer.camh.ca) allows has strong encryption, automatic receipt notification, and transfer of up to 2GB.
