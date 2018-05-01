@@ -1,33 +1,11 @@
-Setting up your Virtual Private Network (VPN)
----------------------------------------------
+We have secure access to the lab network from outside the hospital. All staff/students/trainees can request access to remote access.
 
-To get into the CAMH network from outside, you will need a 'soft VPN token' from IMG. To get this, fill out this form:
+First, you will need a 'soft VPN token' from IMG. To get this, fill out the form at `/projects/admin/documents/remote-access/vpn-account-request-form.doc` and get it back to staff (it needs to be signed by Dr. Voineskos and ultimately sent to Research IT/IMG). You should made an explicit note on the form that you want access to MobaXTerm (which allows for the opening of external displays via the terminal) as opposed to puTTy, which is the default, and does not. 
 
-    /projects/admin/documents/remote-access/vpn-account-request-form.doc
+Then, someone from IMG will send you a link and credentials to configure the MobilePASS app on your smartphone, which is used for two-factor authentication. Your username will be set for you by IMG, and should be identical to your CAMH username (usally firstname_lastname). You will need to set up your own 4-digit password. 
 
-and get it back to one of the admins. Someone from IMG will get in touch to configure an app on your phone that is linked to your identity.
+If you don't already have [Citrix Receiver](https://www.citrix.com/products/receiver/), you will need to install it.
 
-Next, you will need to install [shrewsoft VPN client](https://www.shrew.net/software) on your personal computer. When it is installed, import the 'camh crypto card' file found here (you might need to change the 'file type' filter to include all files, or `.pcf`, in the bottom right hand corner):
+After you have both Citrix and the MobilePASS app, navigate to [remote.camh.ca](remote.camh.ca) (note: you cannot do this over the CAMH wifi network). Select `VPN Access - CAMH Laptops Only`, enter your CAMH username and password, and the 8-digit code you generate with the MobilePASS app. 
 
-    /projects/admin/documents/remote-access/vpn-camh-cryptocard.pcf
-
-Next, click 'connect' while highlighting your new CAMH connection in shrewsoft. You will be asked for your username and password. This will be your CAMH official username (i.e., joseph_viviano) and the **8-digit one-time password given to you by the app on your phone (e.g., 12345678).** You cannot log into the VPN using your normal CAMH password.
-
-If the VPN client shows 'tunnel enabled' or similar, you are now connected to the CAMH network. To test this, you can shell into your favorite computer like so:
-
-    ssh -X jviviano@nissl.camhres.ca 
-
-Mac (OSX) users
----------------
-
-There isn't a graceful Cisco VPN solution for OSX at the moment. Also, the steps required to set up Shrewsoft VPN is different for each version of OSX.
-
-**For all (known) Macs**
-
-1. Before you install Shrew Soft, install dependency [LGPL Qt]( http://files.linux-addicted.net/qtproject/archive/qt/4.7/qt-mac-opensource-4.7.1.dmg) and [TAP](https://sourceforge.net/projects/tuntaposx/files/tuntap/20150118/tuntap_20150118.tar.gz/download?use_mirror=pilotfiber)
-2. Install Shrew Soft from [here](http://www.shrew.net/download/vpn/vpn-client-install.dmghttp://www.shrew.net/download/vpn/vpn-client-install.dmg)
-3. Instead of sshing to your computer name `ssh -X yourname@computername.camhres.ca`, you may need to identify your computer by IP `ssh -X yourname@XXX.XX.XXX.XX`.
-
-**For OSX 10.11**
-
-http://nubisnovem.com/el-capitan-solution-mac-os-x-10-11-and-shrew-soft-vpn-client/
+On remote.camh.ca, you should now see an `Administration` folder, in addition to the regular `Clinical` and `Non-Clinical` folder. Click `Administration`, and then `Remote Connections` and then `MobaXTerm`. This will launch a new window. Click `New session`. You can now shell into your favorite computer, by entering either its name or IP address in the `Remote host` dialogue box, and your lab username in the `Specify username` box. Once you enter your lab password, a terminal window will open. And, you're in!
