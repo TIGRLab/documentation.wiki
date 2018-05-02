@@ -34,6 +34,7 @@ module load /KIMEL/quarantine/modules/quarantine
 **Up to date pipelines** scripts (currently only `dm_proc_freesurfer.py` and `dm_proc_fs2hcp.py`) use the copy of datman that is stored at `/archive/code/datman`. However, paths on the SCC differ so a different module file must be loaded:
 ```
 module load datman/packages
+source activate
 ``` 
 
 **Older pipelines** scripts require a copy of datman that is 2+ years old and only exists on the SCC. Currently, these 'old' pipelines are every script found in our analysis shell scripts **except** `dm_proc_freesurfer.py` and `dm_proc_fs2hcp.py`. To load this old copy use:
