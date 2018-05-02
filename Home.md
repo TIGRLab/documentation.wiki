@@ -10,6 +10,7 @@ Welcome to the documentation wiki! See the table of contents to the right.
 + Data
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
+    + [[ Nightly Pipelines]]
     + [[ Naming | Data Naming ]]
     + [[ Documentation | Data Documentation ]]
     + [[ QC - Kimel staff ]]
