@@ -104,13 +104,6 @@ This section documents any special things to note if you must run a data managem
 * Human Intervention:  None 
 * Other: None
 
-**parse_qc.py**
-* Prerequisite stages: None
-* Modules: None
-* Environment Variables: None
-* Human Intervention:  None 
-* Other: None
-
 **dm_proc_fmri.py, dm_proc_rest.py, dm_proc_ea.py, dm_proc_imob.py**
 * **NOTE**: These scripts technically are part of the analysis pipeline but are run under management because they're not configured to run on the SCC
 * Prerequisite stages: 
@@ -145,3 +138,53 @@ This section documents any special things to note if you must run a data managem
 
 ## Analysis pipeline
 This section notes any special considerations for running an analysis pipeline stage manually.
+
+**dm-proc-dtifit.py**
+* Prerequisite stages: None
+* Modules: 
+    * FSL/5.0.9 or greater
+* Environment Variables: None
+* Human Intervention:  None 
+* Other: None
+
+**dtifit-qc.py**
+* Prerequisite stages: 
+    * dm-proc-dtifit.py
+* Modules: 
+    * FSL/5.0.9 or greater
+* Environment Variables: None
+* Human Intervention:  None 
+* Other: None
+
+**dm-proc-enigmadti.py**
+* Prerequisite stages:
+    * dm-proc-dtifit.py
+* Modules: 
+    * FSL/5.0.9 
+    * R/3.2.5 
+    * ENIGMA-DTI/2015.01
+* Environment Variables: None
+* Human Intervention:  None 
+* Other: None
+
+**dm_proc_freesurfer.py**
+* Prerequisite stages: None
+* Modules: 
+    * freesurfer
+* Environment Variables: 
+    * SUBJECTS_DIR: must be set to the freesurfer output directory (usually <study>/pipelines/freesurfer)
+* Human Intervention:  
+    * This will not run on a subject until the subject has been signed off on during quality control (i.e. they must have an entry in the study's checklist.csv file in the metadata folder)
+* Other: None
+
+**dm_proc_fs2hcp.py**
+* Prerequisite stages: 
+    * dm_proc_freesurfer.py
+* Modules: 
+    * freesurfer
+    * FSL
+    * connectome-workbench/1.2.3 or greater
+    * hcp-pipelines/3.15.1 or greater
+* Environment Variables: None
+* Human Intervention:  None 
+* Other: None
