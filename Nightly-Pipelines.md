@@ -111,5 +111,37 @@ This section documents any special things to note if you must run a data managem
 * Human Intervention:  None 
 * Other: None
 
+**dm_proc_fmri.py, dm_proc_rest.py, dm_proc_ea.py, dm_proc_imob.py**
+* **NOTE**: These scripts technically are part of the analysis pipeline but are run under management because they're not configured to run on the SCC
+* Prerequisite stages: 
+    * dm_proc_fs2hcp.py
+* Modules: 
+    * matlab/R2014a
+    * AFNI/2014.12.16
+    * FSL/5.0.10
+    * Other requirements may exist, but if so they are included in `/archive/code/packages.module`
+* Environment Variables: None
+* Human Intervention:
+* Other: None
+
+**dm_proc_dtiprep.py**
+* Prerequisite stages: None
+* Modules:
+    * slicer/4.5.0-20160714
+* Environment Variables: None
+* Human Intervention:  None 
+* Other:
+    * The machine that runs this script must have Singularity installed. All machines in our cluster should be configured already.
+
+**dm_proc_tractmap.py**
+* Prerequisite stages: 
+    * dm_proc_dtiprep.py
+* Modules:
+    * slicer/4.5.0-20160714
+* Environment Variables: None
+* Human Intervention:  None 
+* Other:
+    * The machine that runs this script must have Singularity installed. All machines in our cluster should be configured already.
+
 ## Analysis pipeline
 This section notes any special considerations for running an analysis pipeline stage manually.
