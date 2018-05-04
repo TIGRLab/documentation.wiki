@@ -36,7 +36,7 @@ module load datman/latest
 The 'latest' version for this module is a legacy thing that we're unfortunately a bit stuck with at the moment, and this copy is in fact the oldest copy of datman we have lying around. This version of datman does **NOT** use the `<study>_settings.yml` files stored at `/archive/code/config` and as a result the scripts that use this version often require more environment variables to be set. Make sure to copy the giant chunk of 'export' statements at the beginning of the analysis script for the study if you must run one of these pipeline stages.
 
 ## Management pipeline
-This section documents any special things to note if you must run a data management pipeline stage manually on a study that already has a complete `<study>_settings.yml` file (for documentation on setting up a config file see [here](https://github.com/TIGRLab/datman/wiki/Datman-Config)). Modules listed are in addition to the datman module loaded according to [module prerequisites](#module-prerequisites). Study specific stages are not documented here, and all scripts should have their own more detailed documentation viewable with `<scriptname> --help`
+This section documents any special things to note if you must run a data management pipeline stage manually on a study that already has a complete `<study>_settings.yml` file (for documentation on setting up a config file see [here](https://github.com/TIGRLab/datman/wiki/Datman-Config)). Modules listed are in addition to the datman module loaded according to [module prerequisites](#module-prerequisites). Study specific stages are not documented here, and all scripts should have their own more detailed documentation viewable with `<scriptname> --help` if more information is needed.
 
 **dm_blacklist_rm.py**
 * Prerequisite stages: None
@@ -125,6 +125,7 @@ This section documents any special things to note if you must run a data managem
 * Other: None
 
 **dm_proc_dtiprep.py**
+* **NOTE**: This script is technically part of the analysis pipeline, but is not setup to run on the SCC
 * Prerequisite stages: None
 * Modules:
     * slicer/4.5.0-20160714
@@ -134,6 +135,7 @@ This section documents any special things to note if you must run a data managem
     * The machine that runs this script must have Singularity installed. All machines in our cluster should be configured already.
 
 **dm_proc_tractmap.py**
+* **NOTE**: This script is technically part of the analysis pipeline, but is not setup to run on the SCC
 * Prerequisite stages: 
     * dm_proc_dtiprep.py
 * Modules:
