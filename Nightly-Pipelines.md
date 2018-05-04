@@ -88,21 +88,28 @@ This section documents any special things to note if you must run a data managem
 * Modules: None
 * Environment Variables: None
 * Human Intervention:  None 
-* Other: None
+* Other: 
+    * The user running this script must have permission to read the redcap-token file in the study's metadata folder. Clevis should already have permission.
 
 **dm_proc_split_pdt2.py**
 * Prerequisite stages: None
-* Modules: None
+* Modules: 
+    * FSL
 * Environment Variables: None
 * Human Intervention:  None 
 * Other: None
 
 **dm_qc_report.py**
-* Prerequisite stages: None
-* Modules: None
+* Prerequisite stages: 
+    * dm_xnat_extract.py
+* Modules: 
+    * matlab/R2014a 
+    * AFNI/2014.12.16 
+    * FSL/5.0.10
 * Environment Variables: None
 * Human Intervention:  None 
-* Other: None
+* Other: 
+    * If a qc folder already exists for the participant it will need to be removed or the --rewrite flag needs to be used.
 
 **dm_proc_fmri.py, dm_proc_rest.py, dm_proc_ea.py, dm_proc_imob.py**
 * **NOTE**: These scripts technically are part of the analysis pipeline but are run under management because they're not configured to run on the SCC
