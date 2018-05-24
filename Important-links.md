@@ -2,7 +2,7 @@
 
 [Lab website (GitHub)](http://imaging-genetics.camh.ca/). This is the most-used website, that has member profiles, information about projects and tools, etc. It is currently being maintained by Erin.
 
-[Lab website (CAMH)](https://www.camh.ca/en/Science-and-Research/Campbell-Family-Mental-Health-Research-Institute). This is our official but bare-bones website on camh.ca (note: currently under construction). It is currently being updated by Navona.
+[Lab website (CAMH)](https://www.camh.ca/en/science-and-research/institutes-and-centres/campbell-family-mental-health-research-institute/research-focus-campbell-institute/kimel-family-translational-imaging-genetics-lab). This is our official but bare-bones website on camh.ca (note: currently under construction). It is currently being updated by Navona.
 
 [Lab meeting](https://tinyurl.com/tigr-presentation) presentation slides, as well as [lab posters](https://tinyurl.com/tigr-posters), IMS students' [PAC meetings](https://tinyurl.com/tigr-pac), and [talks](https://tinyurl.com/tigr-talks) are archived in google drive.
 
