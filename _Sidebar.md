@@ -18,6 +18,7 @@
     + [[ Remote Access ]]
     + [[ Compute Clusters ]]
     + [[ Software ]]
+    + [[ Lab Code Review Standards ]]
     + [[ Coding ]]
     + [[ Tips-for-reproducible-research ]]
     + [[ Database access | Dashboard Database ]]
