@@ -20,6 +20,7 @@ Welcome to the documentation wiki! See the table of contents to the right.
     + [[ Remote Access ]]
     + [[ Compute Clusters ]]
     + [[ Software ]]
+    + [[ Lab Code Review Standards ]]
     + [[ Coding ]]
     + [[ Tips-for-reproducible-research ]]
     + [[ Database access | Dashboard Database ]]
