@@ -68,7 +68,7 @@ You can overcome this with the `-l` flag and some options (`-l` is used to pass 
 
 If you need your workstation in order to do local, intensive processing you can remove it from the queue so that jobs are scheduled on it: 
 
-    $ qmod -d main.q@computername    (e.g. qmod -d main.q@davinci.kimel.ric)
+    $ qmod -d main.q@computername    (e.g. qmod -d main.q@davinci.camhres.ca)
 
 And enable it like so: 
 
