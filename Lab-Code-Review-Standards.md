@@ -13,7 +13,11 @@ Code reviewers should verify the following before merging a pull request:
      * Code likely to be reused should usually have tests
 
   * Documentation is updated as needed
-    * For datman bin scripts: a doc string (or descriptive comment in the case of bash) exists and is up to date. It should contain an example of usage, a short description of what a script does, references to any papers it implements algorithms from, and a section detailing any configuration, environment variables, and dependencies needed to run
+    * For datman bin scripts: a doc string (or descriptive comment in the case of bash) exists and is up to date. It should contain:
+      * a short description of what the script does
+      * an example of usage
+      * references to any papers it implements algorithms from
+      * A section detailing any configuration, environment variables, and dependencies needed to run
     * Anything that introduces a change to the datman config files should include an update to [this wiki page.](https://github.com/TIGRLab/datman/wiki/Datman-Config)
     * Anything that introduces a change to the nightly pipelines or how they're run (modifying dependencies, environment variables needed, etc.) should include an update to [this page.](https://github.com/TIGRLab/documentation/wiki/Nightly-Pipelines)
 
