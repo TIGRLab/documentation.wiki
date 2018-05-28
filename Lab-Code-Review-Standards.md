@@ -17,18 +17,18 @@ Code reviewers should verify the following before merging a pull request:
     * Anything that introduces a change to the datman config files should include an update to [this wiki page.](https://github.com/TIGRLab/datman/wiki/Datman-Config)
     * Anything that introduces a change to the nightly pipelines or how they're run (modifying dependencies, environment variables needed, etc.) should include an update to [this page.](https://github.com/TIGRLab/documentation/wiki/Nightly-Pipelines)
 
-  * Check for readability
+  * Code is readable
     * Variables and functions use descriptive names. If a single letter variable must be used it should only be needed for a few lines of code around initial assignment, e.g. for very short loops or a list comprehension.
     * Where possible, comments explaining what a block of code is doing should be replaced with a descriptively named function
     * Non-obvious design decisions and complicated expressions (e.g. regexs) should be explained with a comment
     * Old code should be deleted instead of commented out. 
 
-  * Check that new dependencies are necessary and added to requirements
+  * Dependencies are necessary and added to requirements
     * Any changes to the dependencies (removal, addition, updated versions) should come with an update to requirements.txt and the packages.module virtual environment.
     * A new package should not be added just to save on a few lines of code. Make sure the code really needs it before adding something new. 
     * If a pull request is attempting to replace an old dependency with a new, more featureful one, it must update old code and completely strip the old dependency
 
-  * Minimize duplication
+  * Duplication is minimized
     * If a piece of code is used twice or more, it should probably be refactored into a function
     * If a piece of code is used between different scripts it should be moved into an importable library inside the repo or added to utils and imported in
     * If a piece of code duplicates some existing functionality it should be replaced with the existing function/class before merging 
