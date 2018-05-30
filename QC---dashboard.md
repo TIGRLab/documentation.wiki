@@ -1,4 +1,4 @@
-[Intro] (https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#idea-intro)  
+[Intro](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#idea-intro)  
 [Logging in](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#--logging-in)  
 [Navigating the Dashboard](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#computer-navigating-the-dashboard)  
 :white_small_square:[Overview](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#one-overview-)  
