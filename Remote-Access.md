@@ -14,7 +14,7 @@ If everything works, you should now see an `Administration` folder, in addition 
 And, you're in!
 
 ## Jupyterhub Access
-If you have a Kimel lab account (the one used to log into our machines), a CAMH account (the one used to access your email) and an SCC account [requested here](http://info2.camh.net/scc/index.php/Account) you can also get remote access through the jupyterhub. This option only gives you access through a terminal so if you need a GUI for anything you should set up the VPN instead/in addition.
+If you have a Kimel lab account (the one used to log into our machines), a CAMH account (the one used to access your email) and an SCC account [requested here](http://info2.camh.net/scc/index.php/Account) you can get remote access through the jupyterhub. This option only gives you access through a terminal so if you need a GUI for anything you should set up the VPN instead/in addition.
 
 Once you have all three login accounts set up you can access our system remotely by doing the following:
 
