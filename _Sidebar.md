@@ -10,7 +10,7 @@
     + [[ Organization | Data Organization]]
     + [[ Nightly Pipelines]]
     + [[ Naming | Data Naming ]]
-    + [[ Naming | Renaming CAMH Scans with scans.csv ]]
+    + [[ Renaming CAMH Scans with scans.csv ]]
     + [[ Documentation | Data Documentation ]]
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
