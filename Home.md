@@ -12,6 +12,7 @@ Welcome to the documentation wiki! See the table of contents to the right.
     + [[ Organization | Data Organization]]
     + [[ Nightly Pipelines]]
     + [[ Naming | Data Naming ]]
+    + [[ Renaming CAMH Scans with scans.csv ]]
     + [[ Documentation | Data Documentation ]]
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
