@@ -24,5 +24,5 @@ Once you have all three login accounts set up you can access our system remotely
 4. In the Internet Explorer window go to https://jupyter.camh.ca/hub/login
 5. Log in with your SCC account
 6. Once you're in you should see a 'new' button on the top right. If you click this, at the bottom of the menu there is a 'terminal' option. Clicking this will open a terminal on the SCC.
-[[https://github.com/TIGRLab/documentation/blob/master/jupyter_terminal.png]]
+[[https://github.com/TIGRLab/documentation/blob/master/remote_access/jupyter_terminal.png]]
 7. From here you can work on the SCC or you can ssh into your lab computer with `ssh yourkimelusername@yourmachinename`
