@@ -1,4 +1,8 @@
-Welcome to the documentation wiki! See the table of contents to the right.
+Welcome to the documentation wiki! See the table of contents to the right for general lab documentation. 
+
+For TIGRLab admin documentation [see here instead](https://github.com/TIGRLab/admin/wiki)  
+For datman documentation [see here](https://github.com/TIGRLab/datman/wiki/)  
+For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#table-of-contents)
 
 # Contents
 * [[Home]]
