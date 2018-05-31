@@ -181,7 +181,7 @@ This section notes any special considerations for running an analysis pipeline s
 * Modules: 
     * freesurfer
 * Environment Variables: 
-    * SUBJECTS_DIR: must be set to the freesurfer output directory (usually <study>/pipelines/freesurfer)
+    * None. Note that SUBJECTS_DIR does **NOT** need to be set, and will not be checked, because the script uses recon-all's `-sd` option to set the output directory to the 'pipelines/freesurfer' folder. 
 * Human Intervention:  
     * This will not run on a subject until the subject has been signed off on during quality control (i.e. they must have an entry in the study's checklist.csv file in the metadata folder)
 * Other: None
