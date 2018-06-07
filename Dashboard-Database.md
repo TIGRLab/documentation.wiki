@@ -1,3 +1,5 @@
+Parts of this page may be out of date. For up to date documentation see [the dashboard's readme](https://github.com/TIGRLab/dashboard)
+
 # Overview
 
 The dashboard web application is backed by a PostgreSQL SQL database. The database engine is running on a dedicated virtual machine srv-postges (IP: 172.26.216.68). As ansible role `postgres` has been created to configure the server.
