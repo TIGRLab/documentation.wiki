@@ -19,11 +19,13 @@
     + [[ Remote Access ]]
     + [[ Compute Clusters ]]
     + [[ Software ]]
-    + [[ Lab Code Review Standards ]]
-    + [[ Coding ]]
+    + Programming
+      + [[ Lab Code Review Standards ]]
+      + [[ Writing Tests ]]
+      + [[ Coding ]]
+      + [[ Dashboard coding | Dashboard coding ]]
     + [[ Tips-for-reproducible-research ]]
-    + [[ Database access | Dashboard Database ]]
-    + [[ Dashboard coding | Dashboard coding ]]
+    + [[ Database access | Dashboard Database ]]    
 + Methods
     + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
