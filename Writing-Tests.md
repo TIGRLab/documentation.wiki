@@ -1,20 +1,31 @@
 This page describes how to write unit tests, with code examples written in python 2.7. 
 
-## Setting up
-It's good practice to store your tests close to your code, but separated into a 'tests' folder. Where you put this folder in your project is up to you though. In addition, you may want to install a library for mocks and a library for automated test discovery before you begin. In our lab, for Python 2.7, we use 'mock' and 'nose'. Nose is also available for Python 3 and 'mock' is built into unittest for Py3 (i.e. use unittest.mock instead of downloading an extra package). 
+# Contents
+* [Setting up](#setting-up)
+  * [Nose](#nose)
+  * [Mock](#mock)
+* [The Basics](#the-basics)
+  * [Basic Test Structure](#basic-test-structure)
+  * [Edge Cases and Choosing the Input](#edge-cases-and-choosing-the-input)
+  * [Set Up and Tear Down](#set-up-and-tear-down)
+  * [Writing Test Classes versus Test Functions](#writing-test-classes-versus-test-functions)
+* [Good Practices](#good-practices)
+
+## Setting Up
+It's good practice to store your tests close to your code, but separated into a 'tests' folder. Where you put this folder in your project is up to you though. In addition, you may want to install a library for mocks and a library for automated test discovery before you begin. In our lab, for Python 2.7, we use 'mock' and 'nose'. Nose is also available for Python 3 and 'mock' is built into unittest for Py3 (i.e. use unittest.mock instead of downloading an extra package).
 
 ### Nose 
 [Nose](http://nose.readthedocs.io/en/latest/usage.html) is a handy package (available in both Python2 and Python3) that will discover all of your tests, run them, and print a little report about the results. If you want to use it to help you test (we do for datman and the dashboard) there are some naming rules you should follow:
 
   1. Name your test scripts either starting or ending with 'test'. e.g. 'test_myscript.py' or 'myscript_test.py'.
-  2. Name any test cases within the script either or starting or ending with 'test'.
+  2. Name any test cases within the script either or starting or ending with 'test'. Preferably with 'test' at the start of the name, since this is what python's built in unittest library looks for.
 
 These rules are also used by other automated test discovery packages (like pytest) so it's a good naming practice to use regardless of which tools you end up using. Nose will use these two hints to locate scripts that contain tests (in case you mix some non-test scripts in the same directory) and to tell the difference between tests and support functions/methods stored in these scripts.
 
 There are a few ways to run tests with nose, shown below. Examples assume your current working directory is the one that contains your test folder. Otherwise, provide the path to the tests folder.
 
 From the command line:
-```
+```shell
 # Run all tests in the 'tests' folder
 nosetests tests
 
@@ -41,7 +52,7 @@ When writing tests you should aim to show that your code is doing _what_ you exp
 
 To use a simple example to illustrate this principle, imagine you intended to write a function called 'alphabet_sort' to sort a list of strings alphabetically. You expect your function to take a list of strings as input and return a sorted list of those same strings as output. Based on this, without ever having written any code for the function itself, you could write the following test:
 
-```
+```python
 import mypackage
 
 def test_sort_function():
@@ -58,7 +69,7 @@ def test_sort_function():
     assert result == expected    
 ```
 
-The implementation of 'alphabet_sort' could be changed completely (there are tons of different sorting algorithms) without the test needing to be modified at all, because the test successfully captures what you _expect to happen_ rather than implementation details. The better you get at writing your functions in a way that lets them be treated as black boxes (and the better you get at keeping the implementation out of your tests), the easier it gets to write tests and the less time you will spend updating your tests when you update your code. However, sometimes the structure of the code requires your tests to 'know' something about the implementation in order to even write a test at all (e.g. when you must use a mock) making this impossible.
+The implementation of 'alphabet_sort' could be changed completely (there are tons of different sorting algorithms) without the test needing to be modified at all, because the test successfully captures what you _expect to happen_ rather than capturing details about _how_ you accomplish this. The better you get at writing your functions in a way that lets them be treated as black boxes (and the better you get at keeping the implementation out of your tests), the easier it gets to write tests and the less time you will spend updating your tests when you update your code. However, sometimes the structure of the code requires your tests to 'know' something about the implementation in order to even write a test at all (e.g. when you must use a mock) making this impossible.
 
 ### Basic Test Structure
 The simplest functions to test are the ones like 'alphabet_sort' from the example above: they take an input, return an output and are completely self contained. For these types of functions your tests will all have a similar format to the above example:   
@@ -68,18 +79,38 @@ The simplest functions to test are the ones like 'alphabet_sort' from the exampl
 * Call the function to get the real result  
 * Use an 'assert' statement to compare the real result against your expected result. 
 
-Note that you can use your assert statement to assert that your result is NOT like some known bad case. Or anything else really. Assert only requires a boolean expression or a boolean value and will fail when it is given 'False' as a result.
+Note that you can use your assert statement to assert that your result is NOT like some known bad case or anything else really. Assert only requires a boolean expression and will fail when what it is given evaluates to 'False'. In addition to using a plain assert statement unittest has some special convenience assert methods that you can read more about [here for Python2.7](https://docs.python.org/2/library/unittest.html#classes-and-functions) or [here for Python 3](https://docs.python.org/3/library/unittest.html#classes-and-functions). In most cases they just wrap a normal assert statement and give a slightly more descriptive message when the assert fails.
+
+Also note that it's usually best to use only one assert statement per test so that if a test fails you immediately know why instead of having to debug your test itself to find the cause. There are some exceptions to this though, for example in some cases you may want to make an assertion about the environment your code will run in to ensure the environment matches what the test expects and to prevent any false failures or passes. The test below gives an example of this kind of assertion, it expects a file to have been created by the function but to ensure it doesn't pass for the wrong reason it first asserts that the file doesn't exist and if it does it spits out a descriptive error to indicate the environment is the problem, not the code it's testing.
+
+```python
+def test_generate_settings_creates_settings_file():
+    expected_output = "/tmp/test_settings.yml"
+
+    # Check that the output doesn't already exist to prevent the test 
+    # passing for the wrong reasons
+    assert not os.path.exists(expected_output), "Output already exists, test cannot run."
+
+    actual_output = mypackage.generate_settings()
+
+    assert actual_output == expected_output
+```
 
 ### Edge Cases and Choosing the Input
-Most of the skill in testing is figuring out what to use as the input. This is where edge cases come in. Figure out the 'range' of inputs your function might have to deal with and try to see boundary conditions that could trip your code up. For instance, with the alphabet_sort example it takes a list as input. What will the code do if the list is empty? What will the function do if something that is not a string is in the list? What will it do if it's given 'None' instead of a list, or an integer? The code doesn't have to survive all these edge cases, but it will have to have an answer for each, even if the answer is just 'raise an exception' and log the issue. 
+Most of the skill in testing is figuring out what to use as the input. This is where edge cases come in. Figure out the 'range' of inputs your function might have to deal with and try to see boundary conditions that could trip your code up. For instance with the alphabet_sort example, a list is expected as input. What will the code do if the list is empty? What will the function do if something that is not a string is in the list? What will it do if it's given 'None' instead of a list, or an integer? The code doesn't have to survive all these edge cases, but it will have to have an answer for each, even if the answer is just 'raise an exception' and log the issue. 
 
-Deciding where to draw the line for what your code should recover from is an important design decision and your test cases should act as documentation for what you've decided to do under these sorts of unusual circumstances. For alphabet_sort, for example, it may be decided that the code will only handle lists and ONLY lists of strings. In which case, you could ignore these other edge cases or even better write a test showing that your code raises a (hopefully descriptive) exception when they're encountered instead of doing something silly. So for example, the following tests could be added to the test cases for 'alphabet_sort':
+Deciding where to draw the line for what your code should recover from is an important design decision and your test cases should act as documentation for what you've decided to do under these sorts of unusual circumstances. For alphabet_sort, for example, it may be decided that the code will only handle lists and ONLY lists of strings. In which case, you could ignore these other edge cases entirely or even better write a test showing that your code raises a (hopefully descriptive) exception when they're encountered instead of doing something silly. So for example, the following tests could be added to the test cases for 'alphabet_sort':
 
-```
+```python
+# An edge case that the function must handle correctly
 def test_alphabet_sort_handles_empty_list():
     expected = []
     result = mypackage.alphabet_sort([])
     assert result == expected
+
+# Cases that the function can just crash on. These tests document the fact that
+# these inputs are explicitly not accepted and NOT that the programmer just
+# forgot about / didnt think about them
 
 # raises can be imported from nose.tools and will cause a test to pass when it 
 # raises an exception of the type stated. Use 'Exception' to succeed when any exception
@@ -94,7 +125,77 @@ def test_alphabet_sort_raises_exception_when_not_given_list():
     input = None
     result = mypackage.alphabet_sort(input)
 ```
+### Set Up and Tear Down
+Assume we wanted to test a function called 'make_subject_dirs' that takes a list of subject IDs, reads a path from an environment variable, and then makes directories at the given path for each subject ID that matches the expected convention. As a rule, tests shouldn't affect each other and shouldn't leave any permanent changes behind after they've run. They also shouldn't require the person running the tests to manually intervene or remember a series of set up steps. So in order to write good tests in this example there are several problems to be solved:  
 
+  * The function will require an environment variable to be defined, but we can't rely on the user to set this up before tests are run. Nor do we want to risk using any value the user may coincidentally have defined in their environment since this could cause weird and unpredictable behavior for the tests.
+  * Because a base list of subject IDs is defined as a class variable and then changed between tests (for illustration purposes, not because this needs to be the case or is good design) the contents of the list may be modified between tests and cause tests to influence each other.
+  * The tests will potentially leave behind folders, which pollutes the file system and could cause later test runs to pass (or fail) just because the old outputs still exist. Again, we can't and shouldn't rely on the user to clean this up.
+
+All of these problems can be solved with set up and tear down functions as shown in the example below. A few things to note about this example:
+   -  setUp() and tearDown() are the naming convention used in python. If you name your set up and tear down functions anything else (even just changing the capitalization or using snake case) automated packages may not find and run them.
+   - setUp() will run right before _every_ test. Without set up if the `test_make_subject_dirs_ignores_badly_named_subject()` test case ran before the `test_make_subject_dirs_creates_directories_for_specified_subjects()` the second test would fail because the malformed ID would still be in the input list but not in the list of results. The setUp function as written will reset the input list each time, however, making it safer to define a single base list of inputs to reuse everywhere.
+   - tearDown() runs once after _every_ test. However, **BEWARE** that [tearDown() is only called if setUp() succeeds](https://docs.python.org/2/library/unittest.html#unittest.TestCase.tearDown). If there's a possibility that something in your setUp() might raise an exception use a context manager and a with statement inside your test case to make sure things are cleaned up or use a try except statement to prevent it from crashing the whole set up function.
+
+```python
+class TestMakeSubjectDirs(unittest.TestCase):
+
+    def setUp(self):
+        # Creates an empty temporary directory before each test
+        self.path = '/tmp/subject_dirs_test/'
+        os.makedirs(self.path)
+       
+        # Point the environment variable to the temp directory
+        os.environ['SUBJECT_PATH'] = self.path
+
+        # Create the base list of subject IDs to work with
+        self.input = ['S01_CMH_0001_01', 'S01_CMH_9999_02']
+
+    def tearDown(self):
+        # Deletes the temporary directory after each test
+        shutil.rmtree(self.path)
+    
+    def test_make_subject_dirs_ignores_badly_named_subject(self):
+        # Add a malformed subject ID to the list of subjects.
+        bad_id = 'S01_CMH_01'
+        self.input.append(bad_id)
+
+        mypackages.make_subject_dirs(self.input)
+        # List the contents of the output directory to see what the function did
+        result = os.listdir(self.path)
+
+        assert bad_id not in result        
+
+    def test_make_subject_dirs_creates_directories_for_specified_subjects(self):
+        mypackages.make_subject_dirs(self.input)
+        result = os.listdir(self.path)
+
+        for subject_id in self.input:
+            assert subject_id in result      
+
+```
+
+### Writing Test Classes versus Test Functions
+When you're writing your tests you have two main ways you can write each test case: as a standalone function, or as a method on a class that inherits from `unittest.TestCase`.
+
+```python
+# A test case as a standalone function
+def test_my_first_function():
+    ...
+
+# Test cases as methods on a class
+class TestMyFunction(unittest.TestCase):
+
+    def test_my_first_function(self):
+        ...
+
+    def test_my_second_function(self):
+        ...
+```
+
+What's the difference? If you write test functions you may have a difficult time getting automated test discovery packages to run your setUp/tearDown before/after each test. A test class on the other hand will cause these packages to check for them as each test runs, just add them as methods on the classes where they're needed. In addition, using a class means you can easily organize your tests in ways that make it easier on the reader. You can group test cases that all test the same function into a single class or group tests that require the same setUp/tearDown onto one class to reduce code duplication. A test class also makes it easier for you to use more of the unittest library's features, like the [special assert methods](https://docs.python.org/2/library/unittest.html#classes-and-functions) giving you more options for how you write your tests. The only major benefit to a test function over a test class is that the code can be simpler / easier to read if you just have a few isolated tests you want to write. As a result, you will usually want to write your tests as methods on a class. 
+
+## Test Fixtures
 ## Test examples
 ### Testing functions that don't return output
 ### Testing with assertions
@@ -102,3 +203,10 @@ def test_alphabet_sort_raises_exception_when_not_given_list():
 ### Testing functions that read/write to files and other resources
 ### Testing functions with many arguments
 ### Testing functions with global variables
+
+## Good Practices
+1. Use very descriptive / long names for your test functions. Ideally when a test fails you should be able to get a very good idea of what went wrong just from reading the name of the failing test.
+2. Name your tests and scripts according to the naming convention commonly used by automated test discovery packages (see [Nose](#nose) section).
+3. Only use one 'assert' statement per test so that when a test fails there is only one possible problem being captured.
+4. Tests should be completely isolated from each other. If two tests modify some sort of shared environment then use set up and tear down functions to reset the environment after each test.
+5. Control the environment your tests run in completely. If a test reads an environment variable your set up functions should explicitly set it to something expected so that a user who coincidentally has the same environment variable doesn't experience weird and unexpected behavior. If your tested function reads a file, you should either mock the contents of the file or provide a file to test against in a test fixture. If your tests have to communicate with other programs, with databases, or across the internet use mocks to ensure your tests are running under controlled conditions. Your tests should *NOT* fail sporadically because the environment changes, failures should always be because the code changed and a bug has been introduced.
