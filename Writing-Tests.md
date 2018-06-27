@@ -59,7 +59,7 @@ def test_sort_function():
     # An unsorted test input
     input = ["zoo", "carrot", "apple", "frog"]
 
-    # The list you would expect to get for that input if your sort function is working
+    # The list you would expect to get for that input if the function works
     expected = ["apple", "carrot", "frog", "zoo"]
 
     # Call the function you want to test with your test input
@@ -81,7 +81,7 @@ The simplest functions to test are the ones like 'alphabet_sort' from the exampl
 
 Note that you can use your assert statement to assert that your result is NOT like some known bad case or anything else really. Assert only requires a boolean expression and will fail when what it is given evaluates to 'False'. In addition to using a plain assert statement unittest has some special convenience assert methods that you can read more about [here for Python2.7](https://docs.python.org/2/library/unittest.html#classes-and-functions) or [here for Python 3](https://docs.python.org/3/library/unittest.html#classes-and-functions). In most cases they just wrap a normal assert statement and give a slightly more descriptive message when the assert fails.
 
-Also note that it's usually best to use only one assert statement per test so that if a test fails you immediately know why instead of having to debug your test itself to find the cause. There are some exceptions to this though, for example in some cases you may want to make an assertion about the environment your code will run in to ensure the environment matches what the test expects and to prevent any false failures or passes. The test below gives an example of this kind of assertion, it expects a file to have been created by the function but to ensure it doesn't pass for the wrong reason it first asserts that the file doesn't exist and if it does it spits out a descriptive error to indicate the environment is the problem, not the code it's testing.
+Also note that it's usually best to use only one assert statement per test so that if a test fails you immediately know why instead of having to debug your test itself to find the cause. There are some exceptions to this though, for example in some cases you may want to make an assertion about the environment your code will run in to ensure the environment matches what the test expects and to prevent any false failures or passes. The test below gives an example of this kind of assertion: it expects a file to have been created by the function but to ensure it doesn't pass for the wrong reasons it first asserts that the file doesn't exist.
 
 ```python
 def test_generate_settings_creates_settings_file():
@@ -89,7 +89,7 @@ def test_generate_settings_creates_settings_file():
 
     # Check that the output doesn't already exist to prevent the test 
     # passing for the wrong reasons
-    assert not os.path.exists(expected_output), "Output already exists, test cannot run."
+    assert not os.path.exists(expected_output), "Output already exists"
 
     actual_output = mypackage.generate_settings()
 
@@ -97,9 +97,9 @@ def test_generate_settings_creates_settings_file():
 ```
 
 ### Edge Cases and Choosing the Input
-Most of the skill in testing is figuring out what to use as the input. This is where edge cases come in. Figure out the 'range' of inputs your function might have to deal with and try to see boundary conditions that could trip your code up. For instance with the alphabet_sort example, a list is expected as input. What will the code do if the list is empty? What will the function do if something that is not a string is in the list? What will it do if it's given 'None' instead of a list, or an integer? The code doesn't have to survive all these edge cases, but it will have to have an answer for each, even if the answer is just 'raise an exception' and log the issue. 
+A lot of the skill in testing is figuring out what to use as the input and how many inputs to test. This is where edge cases come in. Figure out the 'range' of inputs your function might have to deal with and try to see boundary conditions that could trip your code up. For instance with the alphabet_sort example, a list is expected as input. What will the code do if the list is empty? What will the function do if something that is not a string is in the list? What will it do if it's given 'None' instead of a list, or an integer? The code doesn't have to survive all these cases, but it should have an answer for each, even if the answer is just 'raise an exception'. 
 
-Deciding where to draw the line for what your code should recover from is an important design decision and your test cases should act as documentation for what you've decided to do under these sorts of unusual circumstances. For alphabet_sort, for example, it may be decided that the code will only handle lists and ONLY lists of strings. In which case, you could ignore these other edge cases entirely or even better write a test showing that your code raises a (hopefully descriptive) exception when they're encountered instead of doing something silly. So for example, the following tests could be added to the test cases for 'alphabet_sort':
+Deciding where to draw the line for what your code should recover from is an important design decision and your test cases should act as documentation for what you've decided to do under these sorts of unusual circumstances. For alphabet_sort, for example, it may be decided that the code will only handle lists and ONLY lists of strings. In which case, you could ignore these other edge cases entirely but it would be even better to write a test showing that your code raises a (hopefully descriptive) exception when they're encountered instead of doing something silly. So for example, the following tests could be added to the test cases for 'alphabet_sort':
 
 ```python
 # An edge case that the function must handle correctly
@@ -113,8 +113,8 @@ def test_alphabet_sort_handles_empty_list():
 # forgot about / didnt think about them
 
 # raises can be imported from nose.tools and will cause a test to pass when it 
-# raises an exception of the type stated. Use 'Exception' to succeed when any exception
-# at all is raised
+# raises an exception of the type stated. Use 'Exception' to succeed when 
+# any exception at all is raised
 @raises(Exception)
 def test_alphabet_sort_raises_exception_when_list_of_mixed_types_given():
     input = ["bee", 123, "apple"]
@@ -194,6 +194,92 @@ class TestMyFunction(unittest.TestCase):
 ```
 
 What's the difference? If you write test functions you may have a difficult time getting automated test discovery packages to run your setUp/tearDown before/after each test. A test class on the other hand will cause these packages to check for them as each test runs, just add them as methods on the classes where they're needed. In addition, using a class means you can easily organize your tests in ways that make it easier on the reader. You can group test cases that all test the same function into a single class or group tests that require the same setUp/tearDown onto one class to reduce code duplication. A test class also makes it easier for you to use more of the unittest library's features, like the [special assert methods](https://docs.python.org/2/library/unittest.html#classes-and-functions) giving you more options for how you write your tests. The only major benefit to a test function over a test class is that the code can be simpler / easier to read if you just have a few isolated tests you want to write. As a result, you will usually want to write your tests as methods on a class. 
+
+## Mocks
+Mocks can make otherwise untestable code testable but they also make tests more complex, harder to read, and more fragile. For these reasons, in addition to showing how to use mocks, this section will aim to demonstrate how even if you _have_ to use a mock sometimes very simple changes to your code can make your life much easier and your tests much better. To do this, we'll go over writing a test (with a mock used in each case) for the same function written two slightly different ways.
+
+The example we're going to use will be simple: We're going to test a function called `write_subject_ids` that takes a list of subject IDs and a full path to a file as input, filters out malformed IDs, and writes the results to the given location. Note that while we could technically make do without a mock in this instance this example is used for simplicity. The same ideas and principles apply to situations where we can't easily switch to just interacting with 'the real thing' (e.g. testing code that modifies a database, or communicates over a network).
+
+```python
+def write_subject_ids(subject_ids, destination_file):
+    # Filter out bad subject IDs and construct lines to write (omitted)
+    ...
+    lines = ...
+    
+    # Write results
+    with open(destination_file, 'w') as dest_handle:
+        dest_handle.writelines(lines)    
+```
+
+Because the function is writing to a file there is no output returned to test against, so we have to get and read the contents to compare against what we expected it to be. We _could_ do this by letting the function write to the file system (and using a tearDown() function to delete the file after the test) but this comes with some disadvantages: where do we write to? Different operating systems have different file system layouts, so we may have to make our tests operating system specific. Do we have permissions to write there? What if the location is full and the write fails? In each of these instances our tests could fail for reasons that have nothing to do with what we're testing, which is a sign of a bad test. Using a mock addresses each of these issues. 
+
+Mocks can pose as any python object and capture any interaction so assertions can be made about what was done. A mock can also be 'patched' in to replace module imports and functions that are used inside the function you're testing, without ever having to modify that function. This can be a bit hard to fully grasp without seeing a few examples so consider the example test below. Here we use a mock to capture the attempt to open and write the contents of the file (more explanation provided below the code). 
+
+```python
+from mock import patch, mock_open
+
+def test_write_subject_ids_writes_expected_contents():
+    # Inputs for the function - The path can be anything
+    # because the mock prevents any real files from being opened
+    subjects = ['STUDY01_CMH_0001_01', 'STUD01_CMH_9999_01']
+    dest_path = "/some/path/somewhere"
+
+    # Create the mock and patch the 'open' function
+    dest_file_mock = mock_open()
+    with patch("__builtin__.open", dest_file_mock):
+        # Note: the function call is the same as it
+        # would be without a mock!
+        mypackage.write_subject_ids(subjects, dest_path)
+
+    expected_contents = "\n".join(subjects)
+    assert dest_file_mock().writelines.assert_called_once_with(expected_contents)
+```
+Let's break this down a bit. `dest_file_mock = mock_open()` creates a special kind of mock used for mocking python's `open()` function. Mock_open is about the same as a normal `Mock()` or `MagicMock()` object except that it accounts for the fact that when you mock an 'open' you need to also mock the file handle that is returned and the set of operations that are performed only on open files. As a result, if you call `mock_open()()` (note the double parentheses) it spits out a mock file handle with methods like 'writelines' and 'readlines'.
+
+The line `with patch("__builtin__.open", dest_file_mock):` is where the mock is actually applied. 'patch' makes sure that any reference to the `__builtin__.open` (i.e. any attempt to call python's built in 'open()' function) by any code inside the 'with' block will instead get 'dest_file_mock' given to it. This means that if we call the function inside the with statement it gets the mock but if we called it outside it would run as normal.
+
+To see this we could change the contents of `write_subject_ids` to print the returned file handle. And change our test to fail (so that output is printed in the test report) and to call the function twice, once inside patch and once outside, as shown below.
+```python
+# Inside 'mypackage.py
+def write_subject_ids(subject_ids, destination_file):
+    ...
+    with open(destination_file, 'w') as dest_handle:
+        print(dest_handle)
+
+# Inside test_mypackage.py
+def test_write_subject_ids_writes_expected_contents():
+    ...
+    # Contents unchanged
+    ...
+    dest_file_mock = mock_open()
+    with patch("__builtin__.open", dest_file_mock):
+        # Note: the function call is the same as it
+        # would be without a mock!
+        mypackage.write_subject_ids(subjects, dest_path)
+
+    # This one gets a real path so the open doesn't fail
+    mypackage.write_subject_ids(subjects, "/tmp/test_file")
+    assert False
+```
+If the test were run after these updates you would get output ending with something like the following from nose (the 'id' in the first line and the memory address in the second line obviously will differ):
+```shell
+-------------------- >> begin captured stdout << ---------------------
+<MagicMock name='open()' spec='file' id='139697228016400'>
+<open file '/tmp/test_file', mode 'w' at 0x7f0dcc41db70>
+
+--------------------- >> end captured stdout << ----------------------
+```
+You can clearly see that the first time `write_subject_ids` runs from inside the `with patch(...)` block `print(dest_handle)` receives a 'MagicMock' object, and the second time outside of the block it receives a normal file handle. It's a good idea to use print statements like this to verify that your patches are correctly being applied and your mocks are doing what you think.
+
+### The Same Example with a Small Refactor
+
+### Patches
+
+### Useful Mock Features
+
+### Mock 'Create' Attribute
+
+### Summing Up
 
 ## Test Fixtures
 ## Test examples
