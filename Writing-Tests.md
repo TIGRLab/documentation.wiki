@@ -9,6 +9,10 @@ This page describes how to write unit tests, with code examples written in pytho
   * [Edge Cases and Choosing the Input](#edge-cases-and-choosing-the-input)
   * [Set Up and Tear Down](#set-up-and-tear-down)
   * [Writing Test Classes versus Test Functions](#writing-test-classes-versus-test-functions)
+* [Mocks](#mocks)
+  * [The Same Example with a Small Refactor](#the-same-example-with-a-small-refactor)
+  * [Patches](#patches)
+  * [side_effect and return_value](#side_effect-and-return_value)
 * [Good Practices](#good-practices)
 
 ## Setting Up
@@ -377,7 +381,7 @@ def test_write_subject_ids_writes_expected_contents():
 
     ...
 ```
-Now our test can mock all three dependencies as easily as we feed in our 'subjects' test input and it's much clearer what we're doing with our mocks. 
+Now our test can mock all three dependencies about as easily as any other arguments we pass in and it's much clearer what we're doing with our mocks. 
 
 ### Patches
 
@@ -390,6 +394,7 @@ Now our test can mock all three dependencies as easily as we feed in our 'subjec
 ### Summing Up
 
 ## Test Fixtures
+
 ## Test examples
 ### Testing functions that don't return output
 ### Testing with assertions
