@@ -343,9 +343,9 @@ def test_write_subject_ids_writes_expected_contents():
     expected_contents = "\n".join(subjects)
     dest_file_mock.writelines.assert_called_once_with(expected_contents)
 ``` 
-No more patch needed, and we dropped the weird parentheses from `dest_file_mock().writelines...`, which are surprisingly easy to forget and would have completely changed the meaning of our test from the previous section. 
+No more patch needed, and we dropped the weird parentheses from `dest_file_mock().writelines...`, which are surprisingly easy to forget and could have completely changed the meaning of our original test had we forgotten them. 
 
-In this case this change may not seem like a huge improvement but imagine making some small changes to our original function. Imagine it takes a path from a 'config' object that reads a settings file (like datman's dm_config for example) to check whether subjects have a folder in a certain directory and that it reads some value from the user's shell environment to determine which naming convention to check for. In this scenario, we now have two more things to patch out in order to write a working test: the config object and os.environ. In order to write the same simple test case that we had before, we now have three nested patches, as shown below.
+In this case this change may not seem like a huge improvement but imagine making some small changes to our original function. Imagine it takes a path from a 'config' object that reads a settings file (like datman's dm_config for example) to check whether subjects have a folder at that path and that it reads some value from the user's shell environment to determine which naming convention to check for. In this scenario, we now have two more things to patch out in order to write a working test: the config object and os.environ. In order to write the same simple test case that we had before, we now have three nested patches, as shown below.
 ```python
 def test_write_subject_ids_writes_expected_contents():
     ...
