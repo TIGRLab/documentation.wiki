@@ -196,9 +196,9 @@ class TestMyFunction(unittest.TestCase):
 What's the difference? If you write test functions you may have a difficult time getting automated test discovery packages to run your setUp/tearDown before/after each test. A test class on the other hand will cause these packages to check for them as each test runs, just add them as methods on the classes where they're needed. In addition, using a class means you can easily organize your tests in ways that make it easier on the reader. You can group test cases that all test the same function into a single class or group tests that require the same setUp/tearDown onto one class to reduce code duplication. A test class also makes it easier for you to use more of the unittest library's features, like the [special assert methods](https://docs.python.org/2/library/unittest.html#classes-and-functions) giving you more options for how you write your tests. The only major benefit to a test function over a test class is that the code can be simpler / easier to read if you just have a few isolated tests you want to write. As a result, you will usually want to write your tests as methods on a class. 
 
 ## Mocks
-Mocks can make otherwise untestable code testable but they also make tests more complex, harder to read, and more fragile. For these reasons, in addition to showing how to use mocks, this section will aim to demonstrate how even if you _have_ to use a mock sometimes very simple changes to your code can make your life much easier and your tests much better. To do this, we'll go over writing a test (with a mock used in each case) for the same function written two slightly different ways.
+Mocks can make otherwise untestable code testable but they also make tests more complex, harder to read, and more fragile. For these reasons, in addition to showing how to use mocks, this section will aim to demonstrate how even if you _have_ to use a mock sometimes very simple changes to your code can make your life much easier and your tests much better. To do this, we'll go over writing a test for the same function written two slightly different ways.
 
-The example we're going to use will be simple: We're going to test a function called `write_subject_ids` that takes a list of subject IDs and a full path to a file as input, filters out malformed IDs, and writes the results to the given location. Note that while we could technically make do without a mock in this instance this example is used for simplicity. The same ideas and principles apply to situations where we can't easily switch to just interacting with 'the real thing' (e.g. testing code that modifies a database, or communicates over a network).
+The example we're going to use will be simple: We're going to test a function called `write_subject_ids` that takes a list of subject IDs and a full path to a file as input, filters out malformed IDs, and writes the results to the given location. 
 
 ```python
 def write_subject_ids(subject_ids, destination_file):
@@ -213,7 +213,7 @@ def write_subject_ids(subject_ids, destination_file):
 
 Because the function is writing to a file there is no output returned to test against, so we have to get and read the contents to compare against what we expected it to be. We _could_ do this by letting the function write to the file system (and using a tearDown() function to delete the file after the test) but this comes with some disadvantages: where do we write to? Different operating systems have different file system layouts, so we may have to make our tests operating system specific. Do we have permissions to write there? What if the location is full and the write fails? In each of these instances our tests could fail for reasons that have nothing to do with what we're testing, which is a sign of a bad test. Using a mock addresses each of these issues. 
 
-Mocks can pose as any python object and capture any interaction so assertions can be made about what was done. A mock can also be 'patched' in to replace module imports and functions that are used inside the function you're testing, without ever having to modify that function. This can be a bit hard to fully grasp without seeing a few examples so consider the example test below. Here we use a mock to capture the attempt to open and write the contents of the file (more explanation provided below the code). 
+Mocks can pose as any python object and capture any interaction so that we can make assertions about what was done. A mock can also be 'patched' in to replace module imports and functions that are used inside the function you're testing, without ever having to modify the function you're testing. This can be a bit hard to fully grasp without seeing a few examples so consider the example test below. Here we use a mock to capture `write_subject_ids` attempt to open and write our list of subject IDs (more explanation provided below the code). 
 
 ```python
 from mock import patch, mock_open
@@ -232,13 +232,13 @@ def test_write_subject_ids_writes_expected_contents():
         mypackage.write_subject_ids(subjects, dest_path)
 
     expected_contents = "\n".join(subjects)
-    assert dest_file_mock().writelines.assert_called_once_with(expected_contents)
+    dest_file_mock().writelines.assert_called_once_with(expected_contents)
 ```
-Let's break this down a bit. `dest_file_mock = mock_open()` creates a special kind of mock used for mocking python's `open()` function. Mock_open is about the same as a normal `Mock()` or `MagicMock()` object except that it accounts for the fact that when you mock an 'open' you need to also mock the file handle that is returned and the set of operations that are performed only on open files. As a result, if you call `mock_open()()` (note the double parentheses) it spits out a mock file handle with methods like 'writelines' and 'readlines'.
+Let's break this down a bit. `dest_file_mock = mock_open()` creates a special kind of mock used for mocking python's `open()` function. Mock_open is about the same as a normal `Mock()` or `MagicMock()` object except that it accounts for the fact that when you mock a call to 'open' you also need to mock the file handle it returns. As a result, if you call `mock_open()()` (note the double parentheses) it spits out a mock file handle with methods like 'writelines' and 'readlines' like a real python file handle.
 
-The line `with patch("__builtin__.open", dest_file_mock):` is where the mock is actually applied. 'patch' makes sure that any reference to the `__builtin__.open` (i.e. any attempt to call python's built in 'open()' function) by any code inside the 'with' block will instead get 'dest_file_mock' given to it. This means that if we call the function inside the with statement it gets the mock but if we called it outside it would run as normal.
+The line `with patch("__builtin__.open", dest_file_mock):` is where the mock is actually applied. 'patch' makes sure that any reference to the `__builtin__.open` (i.e. any attempt to call python's built in 'open()' function) by any code inside the 'with' block will instead get 'dest_file_mock' given to it. This means that if we call `write_subject_ids` inside the 'with' block it would find our mock 'open' but if we called it outside it would find python's normal built in 'open' function.
 
-To see this we could change the contents of `write_subject_ids` to print the returned file handle. And change our test to fail (so that output is printed in the test report) and to call the function twice, once inside patch and once outside, as shown below.
+To see this we could change the contents of `write_subject_ids` to print the returned file handle. We also change our test to fail (so that output is printed in the test report) and to call the function twice, once inside patch and once outside, as shown below.
 ```python
 # Inside 'mypackage.py
 def write_subject_ids(subject_ids, destination_file):
@@ -271,13 +271,121 @@ If the test were run after these updates you would get output ending with someth
 ```
 You can clearly see that the first time `write_subject_ids` runs from inside the `with patch(...)` block `print(dest_handle)` receives a 'MagicMock' object, and the second time outside of the block it receives a normal file handle. It's a good idea to use print statements like this to verify that your patches are correctly being applied and your mocks are doing what you think.
 
+Finally lets break down the last line from the original example: 
+```python
+dest_file_mock().writelines.assert_called_once_with(expected_contents)
+```
+The `dest_file_mock()` part gives you a reference to the same mock that got stored in 'dest_handle' inside our `write_subject_ids` function when it tried to use 'open()'. Using `dest_file_mock().writelines` allows you to retrieve information about how (if at all) the writelines method was used on 'dest_handle' inside `write_subject_ids`. We're then using MagicMock's built in 'assert_called_once_with()' to make an assertion about what argument 'writelines' was called with. Like all the other MagicMock/Mock methods that contain the word 'assert' that built in method is a wrapper for an assert statement and therefore our last line doesn't need to explicitly use the assert keyword.
+
+You can see exactly what was called on most types of mocks using the 'call_args' attribute, and can see exactly which arguments were used for a method with the 'method_args' attribute. If we modify the end of our original test to print these attributes we can see exactly what `write_subject_ids` did with our mock (and would have done with a real file). Again, we end the test with 'assert False' so we actually get a report of the output.
+
+```python
+def test_write_subject_ids_writes_expected_contents():
+    # Inputs for the function - The path can be anything
+    # because the mock prevents any real files from being opened
+    subjects = ['STUDY01_CMH_0001_01', 'STUD01_CMH_9999_01']
+    dest_path = "/some/path/somewhere"
+
+    # Create the mock and patch the 'open' function
+    dest_file_mock = mock_open()
+    with patch("__builtin__.open", dest_file_mock):
+        # Note: the function call is the same as it
+        # would be without a mock!
+        mypackage.write_subject_ids(subjects, dest_path)
+
+    expected_contents = "\n".join(subjects)
+
+    print("Open's call args: {}".format(dest_file_mock.call_args))
+    print("File handle's call args: {}".format(dest_file_mock().method_calls))
+    assert False
+```
+
+When we run this with nose we get the following output:
+```shell
+-------------------- >> begin captured stdout << ---------------------
+Open's call args: call('/some/path/somewhere', 'w')
+File handle's call args: [call.writelines('STUDY01_CMH_0001_01\nSTUD01_CMH_9999_01')]
+--------------------- >> end captured stdout << ----------------------
+```
+Hopefully, it is clear what this mock was doing in this case. This example could be simplified a bit, as I'll show in the next section. 
+
 ### The Same Example with a Small Refactor
+The example from the previous section could have been made a bit easier if we had made use of a design principle known as 'dependency injection'. Despite the fancy name, dependency injection really just means that instead of creating objects inside your functions you pass in a reference to an object that was created elsewhere. This makes testing far easier, because you can use mocks without using patches (it's _surprisingly_ easy to patch the wrong thing sometimes), and makes your code more reusable because you don't have objects hard coded into them (i.e. you can make use of object oriented programming techniques like sub-classing!).
+
+So for our example from the last section this would just mean writing `write_subject_ids` as shown below.
+```python
+def write_subject_ids(subject_ids, dest_handle):
+    # Filter out bad subject IDs and construct lines to write (omitted)
+    ...
+    lines = ...
+    
+    # Write results
+    dest_handle.writelines(lines)
+``` 
+Instead of opening the file itself it now gets the file handle as an argument from whatever function calls it. It does exactly the same thing as before but as a result, we can now rewrite our earlier test as:
+```python
+from mock import MagicMock
+
+def test_write_subject_ids_writes_expected_contents():
+    # Inputs for the function - The path can be anything
+    # because the mock prevents any real files from being opened
+    subjects = ['STUDY01_CMH_0001_01', 'STUD01_CMH_9999_01']
+    dest_path = "/some/path/somewhere"
+
+    # Create the mock as a fake file and give it as the file handle
+    dest_file_mock = MagicMock(spec=file)
+    mypackage.write_subject_ids(subjects, dest_file_mock)
+
+    expected_contents = "\n".join(subjects)
+    dest_file_mock.writelines.assert_called_once_with(expected_contents)
+``` 
+No more patch needed, and we dropped the weird parentheses from `dest_file_mock().writelines...`, which are surprisingly easy to forget and would have completely changed the meaning of our test from the previous section. 
+
+In this case this change may not seem like a huge improvement but imagine making some small changes to our original function. Imagine it takes a path from a 'config' object that reads a settings file (like datman's dm_config for example) to check whether subjects have a folder in a certain directory and that it reads some value from the user's shell environment to determine which naming convention to check for. In this scenario, we now have two more things to patch out in order to write a working test: the config object and os.environ. In order to write the same simple test case that we had before, we now have three nested patches, as shown below.
+```python
+def test_write_subject_ids_writes_expected_contents():
+    ...
+    dest_file_mock = mock_open()
+    # Create the two new mocks that are needed
+    env_mock = MagicMock()
+    config_mock = MagicMock()
+
+    # env_mock and config_mock set up is omitted here
+    # see the 'side_effect and return_value' section 
+
+    with patch("__builtin__.open", dest_file_mock):
+        with patch("os.environ", env_mock):
+            with patch("datman.config", config_mock):
+                mypackage.write_subject_ids(subjects, dest_path)
+
+    ...
+```
+We could improve things slightly by using the patch decorator (discussed in the [Patches section](#patches)) but this still leads to some pretty deeply nested, confusing, and fragile code. Try the same test with dependency injection instead, where the config object and environment variable get passed into the function we're testing:
+
+```python
+def test_write_subject_ids_writes_expected_contents():
+    ...
+    dest_file_mock = MagicMock(spec=file)
+    # Create the two new mocks that are needed
+    env_mock = MagicMock()
+    config_mock = MagicMock()
+
+    # Mock set up is omitted here, see the 'side_effect and 
+    # return_value' section for more info
+
+    mypackage.write_subject_ids(subjects, dest_file_mock, env_mock, config_mock)
+
+    ...
+```
+Now our test can mock all three dependencies as easily as we feed in our 'subjects' test input and it's much clearer what we're doing with our mocks. 
 
 ### Patches
 
+### side_effect and return_value
+
 ### Useful Mock Features
 
-### Mock 'Create' Attribute
+### Mock 'spec' and 'create'
 
 ### Summing Up
 
