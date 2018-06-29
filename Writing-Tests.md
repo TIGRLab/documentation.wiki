@@ -9,10 +9,13 @@ This page describes how to write unit tests, with code examples written in pytho
   * [Edge Cases and Choosing the Input](#edge-cases-and-choosing-the-input)
   * [Set Up and Tear Down](#set-up-and-tear-down)
   * [Writing Test Classes versus Test Functions](#writing-test-classes-versus-test-functions)
+  * [Test Fixtures](#test-fixtures)
 * [Mocks](#mocks)
   * [The Same Example with a Small Refactor](#the-same-example-with-a-small-refactor)
   * [Patches](#patches)
-  * [side_effect and return_value](#side_effect-and-return_value)
+    * [Patch Decorator Pitfalls](#patch-decorator-pitfalls)
+  * [Mocks that Return Something](#mocks-that-return-something)
+  * [Mock 'spec'](#mock-spec)
 * [Good Practices](#good-practices)
 
 ## Setting Up
@@ -198,6 +201,13 @@ class TestMyFunction(unittest.TestCase):
 ```
 
 What's the difference? If you write test functions you may have a difficult time getting automated test discovery packages to run your setUp/tearDown before/after each test. A test class on the other hand will cause these packages to check for them as each test runs, just add them as methods on the classes where they're needed. In addition, using a class means you can easily organize your tests in ways that make it easier on the reader. You can group test cases that all test the same function into a single class or group tests that require the same setUp/tearDown onto one class to reduce code duplication. A test class also makes it easier for you to use more of the unittest library's features, like the [special assert methods](https://docs.python.org/2/library/unittest.html#classes-and-functions) giving you more options for how you write your tests. The only major benefit to a test function over a test class is that the code can be simpler / easier to read if you just have a few isolated tests you want to write. As a result, you will usually want to write your tests as methods on a class. 
+
+### Test Fixtures
+If you don't want to, or can't, use a mock you can sometimes create a test fixture. This is just a file (or folder of files) that gets stored alongside the tests. The directory should be named in a way that indicates which test script the fixtures belong to so they can be more easily updated or deleted when no longer needed. When a new user installs the code the fixtures get neatly bundled up with them so your tests still work on other systems. Every reference to a fixture in your test code should therefore use a relative path to ensure file system layout changes don't break your tests.
+
+A couple of things to note, though:  
+  - **Fixtures should be read only.** All users that run your tests should get the same results, because your tests should report on the code correctness and not other factors. If your fixtures are not read only two different users running your tests on the same system could get different test results just because they don't have the same write permissions.
+  - **Fixtures should be kept relatively small and free of any private information.** Because the fixtures need to be shared alongside the code your fixtures may end up on github (which has file size limits) and may be seen by many people.
 
 ## Mocks
 Mocks can make otherwise untestable code testable but they also make tests more complex, harder to read, and more fragile. For these reasons, in addition to showing how to use mocks, this section will aim to demonstrate how even if you _have_ to use a mock sometimes very simple changes to your code can make your life much easier and your tests much better. To do this, we'll go over writing a test for the same function written two slightly different ways.
@@ -426,7 +436,7 @@ To be really sure that your patch is working you can always use a print statemen
 def test_myfunction(mock_arg_here, ...):
     ...
 ```
-If you use the decorator on an entire class, every method will require an argument like this even if it doesn't actually need to the patch.
+If you use the decorator on an entire class, every method will require an argument like this even if it doesn't actually need the patch.
 ```python
 @patch(...)
 class TestMyFunction(unittest.TestCase):
@@ -435,7 +445,7 @@ class TestMyFunction(unittest.TestCase):
     def test_two(mock_arg, ...):
         ...
 ```
-**2. The mocks from multiple patch decorators are fed in from bottom to top.** If you mistakenly mix up the order when naming your arguments your tests can end up very, very wrong. If you're not certain, it's a good idea to stop and print your test cases' arguments because each mock, when printed, will show the name of the function/library that it represents.
+**2. The mocks from multiple patch decorators are fed in from bottom to top.** If you mistakenly mix up the order when naming your arguments your tests can end up very, very wrong. If you're not certain, it's a good idea to stop and print your test cases' arguments because each mock, when printed, will show the name of what it is  a substitute for.
 ```python
 @patch('function_three')
 @patch('function_two')
@@ -449,31 +459,97 @@ def test_example(mock_one, mock_two, mock_three):
 @patch('function_b')
 class TestExampleClass(unittest.TestCase):
     
-    @patch('function_one', 'function_two', 'function_three')
+    @patch('function_three')
+    @patch('function_two')
+    @patch('function_one')
     def test_example_method(mock_one, mock_two, mock_three, mock_b, mock_a):
-                                                          # ^ note a and b are out of order
-                                                          # because 'function_b' is found first
+                   # note a and b are out of order          ^   
+                   # because 'function_b' is found first    
         ...
 ```
 ### Mocks that Return Something
+Often your mocks need to return something in order for your tests to work. For instance, if a function you're testing calls 'os.path.exists' it's not enough to just stop your code from checking the real file system the mock also needs to return either 'True' or 'False' for the rest of your code to run as it would under real conditions. This is where two MagicMock attributes, 'return_value' and 'side_effect', come in. 
 
-### Mock 'spec' and Patch 'create'
+'return_value' will always spit out the value that you give it no matter what the function is called with.
+```python
+@patch('os.path.join')
+@patch('os.path.exists')
+def test_example(mock_exists, mock_join):
+    # This will make it look like every file/folder that gets checked exists
+    mock_exists.return_value = True
 
-### Summing Up
+    # This will cause every attempt to join a path to return 
+    # "/tmp/mocked/path" regardless of the arguments given
+    mock_join.return_value = "/tmp/mocked/path"
+```
 
-## Test Fixtures
+'side_effect' allows you to return different things under different circumstances. You give it a function (a lambda usually works) and the function will get called with the arguments that the mock is given when it is used. 
+```python
+@patch('mypackage.get_path')
+@patch('os.path.exists')
+def test_example(mock_exists, mock_get_path):
+    # Only paths ending in 'my_folder' exist
+    mock_exists.side_effect = lambda x: x.endswith('my_folder')
 
-## Test examples
-### Testing functions that don't return output
-### Testing with assertions
-### Testing functions that call lots of other functions / resources
-### Testing functions that read/write to files and other resources
-### Testing functions with many arguments
-### Testing functions with global variables
+    # Return a specific path if an expected key is found. 
+    # Otherwise raise a KeyError
+    mock_get_path.side_effect = lambda x: {'nii': '/tmp/nii',
+                                         'home': '/some/path/somewhere'}[x]
+```
+These attributes are relatively straight forward unless your mock is for a class instead of a function. To set side_effect or return_value for a class you have to do the following: 
+```python
+@patch('mypackage.MyClass')
+def test_example(mock_myclass):
+    mock_myclass.return_value.mymethod.return_value = 'some value'
+```
+
+The first part, `mock_myclass.return_value`, is equivalent to creating an instance of a class (except in this case it is a MagicMock returning another MagicMock). To use a familiar example, if it were mocking datman's config class this would return a MagicMock that is supposed to stand in for the created 'config' object with methods like 'get_path', 'set_study', etc. The second part, `mymethod.return_value`, lets you set the return value (or side effect) for a specific method/attribute. For a mock of datman's config this would allow you to set a return value for 'get_path' or one of its other methods.
+
+### Mock 'spec'
+By default a mock will accept any attempt to interact with it. What this means is that if you patch, for instance, 'os.path' and then use the mock to call a function with a typo or a made up function your tests could still pass! Instead of raising an exception, as your code would when run normally, the MagicMock will just quietly add the function or variable to its list of available methods/attributes.
+```python
+# Inside mypackage.py
+def my_function():
+    ...
+    # Note the typo: 'exit' instead of 'exists'
+    os.path.exit(...)
+    ...
+
+# Inside test_mypackage.py
+@patch('os.path')
+def test_example(mock_paths):
+    # This will not crash, even though running the function 
+    # normally will.
+    my_function()
+
+    # Printing dir() will show 'exit' has been added to the list of
+    # methods and attribute on our mock.
+    print(dir(mock_paths))
+```
+This happens because by default each Mock is a completely blank slate. Even when you patch, the mock created has no idea what it is pretending to be. It just intercepts calls and records what was done with it. 
+
+To make your tests more robust you can use the 'spec' attribute. This will cause the mock to create an interface that matches the real object and to raise an exception when someone uses something that doesn't exist on the real object. Note that if your mock was created by a patch, you can set the spec by using 'spec=True'.
+```python
+mock_paths = MagicMock(spec='os.path')
+# This typo will raise an AttributeError now, just like it would if you were 
+# using the real thing
+mock_paths.exit(...)
+
+# With a patch, you set it with spec=True
+@patch('os.path', spec=True)
+def test_example(mock_paths):
+    # This test will now fail with an exception.
+    my_function()
+```
 
 ## Good Practices
-1. Use very descriptive / long names for your test functions. Ideally when a test fails you should be able to get a very good idea of what went wrong just from reading the name of the failing test.
-2. Name your tests and scripts according to the naming convention commonly used by automated test discovery packages (see [Nose](#nose) section).
-3. Only use one 'assert' statement per test so that when a test fails there is only one possible problem being captured.
-4. Tests should be completely isolated from each other. If two tests modify some sort of shared environment then use set up and tear down functions to reset the environment after each test.
-5. Control the environment your tests run in completely. If a test reads an environment variable your set up functions should explicitly set it to something expected so that a user who coincidentally has the same environment variable doesn't experience weird and unexpected behavior. If your tested function reads a file, you should either mock the contents of the file or provide a file to test against in a test fixture. If your tests have to communicate with other programs, with databases, or across the internet use mocks to ensure your tests are running under controlled conditions. Your tests should *NOT* fail sporadically because the environment changes, failures should always be because the code changed and a bug has been introduced.
+- Use very descriptive / long names for your test functions. Ideally when a test fails you should be able to get a very good idea of what went wrong just from reading the name of the failing test.
+- Name your tests and scripts according to the naming convention commonly used by automated test discovery packages (see [Nose](#nose) section).
+- Usually, you should only use one 'assert' statement per test so that when a test fails there is only one possible problem being captured. (There are some good exceptions to this that you'll work out as you get experience, but it's a good rule of thumb)
+- Tests should be completely isolated from each other. If two tests modify some sort of shared environment then use set up and tear down functions to reset the environment after each test.
+- Control the environment your tests run in completely. If a test reads an environment variable your set up functions should explicitly set it to something expected so that a user who coincidentally has the same environment variable doesn't experience weird and unexpected behavior. If your tested function reads a file, you should either mock the contents of the file or provide a file to test against in a test fixture. If your tests have to communicate with other programs, with databases, or across the internet use mocks to ensure your tests are running under controlled conditions. 
+- Unit tests are meant to run very quickly, so the user can run them repeatedly while they're modifying code. If your tests for a single script take more than a few minutes to run perhaps consider moving the slowest of them into your integration tests which can be run much less frequently.
+- Unit tests shouldn't leave any permanent changes behind. It should be as if they were never run.
+- Tests shouldn't require manual set up or input from the user. `nosetests $path_to_test_folder` or `pytest $path_to_test_folder` should be all the user needs to do for your tests to run to completion and do so every time.
+
+**REMEMBER:** Your tests should *NOT* fail because the environment or order of the tests changes. Test failures should always be because the code changed and incorrect behavior has been introduced.
