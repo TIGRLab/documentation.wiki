@@ -381,15 +381,83 @@ def test_write_subject_ids_writes_expected_contents():
 
     ...
 ```
-Now our test can mock all three dependencies about as easily as any other arguments we pass in and it's much clearer what we're doing with our mocks. 
+Now our test can provide all three dependencies about as easily as any other arguments we pass in and it's much clearer what we're doing with our mocks. 
 
 ### Patches
+A patch will temporarily hide all references to some real code (whether a whole package, a class, or a function) and instead supply a mock when something tries to use that code. There are two ways to use a patch when writing tests: As a decorator or as part of a 'with' statement. If you use the decorator you can apply it to a function, a method, or an entire class. The decorator can make your code more readable but there are a couple of things to be aware of while using it. These pitfalls will be discussed further below.
 
-### side_effect and return_value
+When using a patch you should be _certain_ that you're patching what you think you are. This is not always as straight forward as you would expect. To help demonstrate this, imagine you have the following code to test, and a test script with the import statements shown:
+```python
+# Inside a script called 'utils.py'
+import os.path as paths
 
-### Useful Mock Features
+def get_path(...):
+    ...
+    if paths.exists(...):
+        ...
+    ...
 
-### Mock 'spec' and 'create'
+# Inside the test script where you want to add a test for 'utils.get_path'
+import utils as my_utils
+
+@patch('??????')
+def test_get_path(mock_exists):
+    ...
+```
+You want to test the code inside `utils.get_path`'s 'if' statement, but you don't want to make an actual file/directory every time the test runs just to get that code to execute so you must use a patch. But what do you patch here?
+  - `@patch('paths.exists')` **does NOT work** because that nickname for 'os.path' doesn't mean anything to code written outside 'utils.py' causing your test to raise an error: `TypeError: Need a valid target to patch. You supplied: 'paths'`
+  - `@patch('my_utils.paths.exists')` **does NOT work** because even though your test script imported 'utils.py' as 'my_utils' that name doesn't mean anything to patch causing it raise an error: `ImportError: No module named my_utils`
+  - Using `@patch('os.path')` to patch the entire 'os.path' library **will APPEAR to work** but utils.py is accessing the contents of the library indirectly using it's 'paths' nickname, allowing it to quietly circumvent the patch and continue to access the real function.
+  - `@patch('utils.paths.exists')` **WILL work** because it intercepts utils.py's only way to reference 'os.path.exists', while code that references this function under another nickname (or through 'os.path.exists' directly) will still find the real function.
+  - `@patch('os.path.exists')` **WILL work** because it will patch any reference to this function under any name. 
+
+To be really sure that your patch is working you can always use a print statement inside the function you're testing to print what it will run. For our earlier example, adding a `print(paths.exists)` (Note there are no parentheses after 'exists', we're not running the function we're just printing what it points to) before the if statement inside 'utils.get_path' and then running our test would give us one of these two outputs depending on whether our patch worked:
+```
+# If the patch is NOT correct it returns a function 
+<function exists at 0x7f2b8d9c72a8>
+
+# If the patch is correct it returns a MagicMock
+<MagicMock name='exists' id='140403773388880'>
+```
+#### Patch Decorator Pitfalls
+**1. Decorated functions need an argument to hold the mock that is produced.** If you forget this you'll get an error about the number of arguments not matching what was expected.
+```python
+@patch(...)
+def test_myfunction(mock_arg_here, ...):
+    ...
+```
+If you use the decorator on an entire class, every method will require an argument like this even if it doesn't actually need to the patch.
+```python
+@patch(...)
+class TestMyFunction(unittest.TestCase):
+    def test_one(mock_arg, ...):
+        ...
+    def test_two(mock_arg, ...):
+        ...
+```
+**2. The mocks from multiple patch decorators are fed in from bottom to top.** If you mistakenly mix up the order when naming your arguments your tests can end up very, very wrong. If you're not certain, it's a good idea to stop and print your test cases' arguments because each mock, when printed, will show the name of the function/library that it represents.
+```python
+@patch('function_three')
+@patch('function_two')
+@patch('function_one')
+def test_example(mock_one, mock_two, mock_three):
+    ...
+```
+**3. Mocks from decorators on a method are fed in before mocks from decorators on the whole class.** The bottom up order is still respected but all of the method decorators get put in first.
+```python
+@patch('function_a')
+@patch('function_b')
+class TestExampleClass(unittest.TestCase):
+    
+    @patch('function_one', 'function_two', 'function_three')
+    def test_example_method(mock_one, mock_two, mock_three, mock_b, mock_a):
+                                                          # ^ note a and b are out of order
+                                                          # because 'function_b' is found first
+        ...
+```
+### Mocks that Return Something
+
+### Mock 'spec' and Patch 'create'
 
 ### Summing Up
 
