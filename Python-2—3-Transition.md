@@ -3,4 +3,4 @@ On January 1st 2020, Python will stop maintaining Python 2. [(If you want to fee
 # titley thing
 
   * first layer bullet
-     *another bullet
+     * another bullet
