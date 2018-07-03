@@ -11,7 +11,7 @@ This page describes how to write unit tests, with code examples written in pytho
   * [Set Up and Tear Down](#set-up-and-tear-down)
   * [Test Fixtures](#test-fixtures)
 * [Mocks](#mocks)
-  * [The Same Example with a Small Refactor](#the-same-example-with-a-small-refactor)
+  * [Mocks and Dependency Injection](#mocks-and-dependency-injection)
   * [Patches](#patches)
     * [Patch Decorator Pitfalls](#patch-decorator-pitfalls)
   * [Mocks that Return Something](#mocks-that-return-something)
@@ -325,7 +325,7 @@ File handle's call args: [call.writelines('STUDY01_CMH_0001_01\nSTUD01_CMH_9999_
 ```
 Hopefully, it is clear what this mock was doing in this case. This example could be simplified a bit, as I'll show in the next section. 
 
-### The Same Example with a Small Refactor
+### Mocks and Dependency Injection
 The example from the previous section could have been made a bit easier if we had made use of a design principle known as 'dependency injection'. Despite the fancy name, dependency injection really just means that instead of creating objects inside your functions you pass in a reference to an object that was created elsewhere. This makes testing far easier, because you can use mocks without using patches (it's _surprisingly_ easy to patch the wrong thing sometimes), and makes your code more reusable because you don't have objects hard coded into them (i.e. you can make use of object oriented programming techniques like sub-classing!).
 
 So for our example from the last section this would just mean writing `write_subject_ids` as shown below.
@@ -367,7 +367,7 @@ def test_write_subject_ids_writes_expected_contents():
     config_mock = MagicMock()
 
     # env_mock and config_mock set up is omitted here
-    # see the 'side_effect and return_value' section 
+    # see the 'mocks that return something' section
 
     with patch("__builtin__.open", dest_file_mock):
         with patch("os.environ", env_mock):
@@ -386,8 +386,8 @@ def test_write_subject_ids_writes_expected_contents():
     env_mock = MagicMock()
     config_mock = MagicMock()
 
-    # Mock set up is omitted here, see the 'side_effect and 
-    # return_value' section for more info
+    # Mock set up is omitted here, see the 'mocks that return
+    # something' section for more info
 
     mypackage.write_subject_ids(subjects, dest_file_mock, env_mock, config_mock)
 
@@ -528,7 +528,7 @@ def test_example(mock_paths):
     # methods and attribute on our mock.
     print(dir(mock_paths))
 ```
-This happens because by default each Mock is a completely blank slate. Even when you patch, the mock created has no idea what it is pretending to be. It just intercepts calls and records what was done with it. 
+This happens because by default each Mock is a completely blank slate. Even when you patch the mock created has no idea what it is pretending to be, it just intercepts calls and records what was done to it. 
 
 To make your tests more robust you can use the 'spec' attribute. This will cause the mock to create an interface that matches the real object and to raise an exception when someone uses something that doesn't exist on the real object. Note that if your mock was created by a patch, you can set the spec by using 'spec=True'.
 ```python
