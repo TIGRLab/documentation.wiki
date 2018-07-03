@@ -86,7 +86,7 @@ The simplest functions to test are the ones like 'alphabet_sort' from the exampl
 * Call the function to get the real result  
 * Use an 'assert' statement to compare the real result against your expected result. 
 
-Note that you can use your assert statement to assert that your result is NOT like some known bad case or anything else really. Assert only requires a boolean expression and will fail when what it is given evaluates to 'False'. In addition to using a plain assert statement unittest has some special convenience assert methods that you can read more about [here for Python2.7](https://docs.python.org/2/library/unittest.html#classes-and-functions) or [here for Python 3](https://docs.python.org/3/library/unittest.html#classes-and-functions). In most cases they just wrap a normal assert statement and give a slightly more descriptive message when the assert fails.
+Note that you can use your assert statement to assert that your result is NOT like some known bad case or anything else really. Assert only requires a boolean expression and will fail when what it is given evaluates to 'False'. In addition to using a plain assert statement unittest has some special convenience assert methods that you can read more about [here for Python 2.7](https://docs.python.org/2/library/unittest.html#classes-and-functions) or [here for Python 3](https://docs.python.org/3/library/unittest.html#classes-and-functions). In most cases they just wrap a normal assert statement and give a slightly more descriptive message when the assert fails.
 
 Also note that it's usually best to use only one assert statement per test so that if a test fails you immediately know why instead of having to debug your test itself to find the cause. There are some exceptions to this though, for example in some cases you may want to make an assertion about the environment your code will run in to ensure the environment matches what the test expects and to prevent any false failures or passes. The test below gives an example of this kind of assertion: it expects a file to have been created by the function but to ensure it doesn't pass for the wrong reasons it first asserts that the file doesn't exist.
 
@@ -139,10 +139,7 @@ Assume we wanted to test a function called 'make_subject_dirs' that takes a list
   * Because a base list of subject IDs is defined as a class variable and then changed between tests (for illustration purposes, not because this needs to be the case or is good design) the contents of the list may be modified between tests and cause tests to influence each other.
   * The tests will potentially leave behind folders, which pollutes the file system and could cause later test runs to pass (or fail) just because the old outputs still exist. Again, we can't and shouldn't rely on the user to clean this up.
 
-All of these problems can be solved with set up and tear down functions as shown in the example below. A few things to note about this example:
-   -  setUp() and tearDown() are the naming convention used in python. If you name your set up and tear down functions anything else (even just changing the capitalization or using snake case) automated packages may not find and run them.
-   - setUp() will run right before _every_ test. Without set up if the `test_make_subject_dirs_ignores_badly_named_subject()` test case ran before the `test_make_subject_dirs_creates_directories_for_specified_subjects()` the second test would fail because the malformed ID would still be in the input list but not in the list of results. The setUp function as written will reset the input list each time, however, making it safer to define a single base list of inputs to reuse everywhere.
-   - tearDown() runs once after _every_ test. However, **BEWARE** that [tearDown() is only called if setUp() succeeds](https://docs.python.org/2/library/unittest.html#unittest.TestCase.tearDown). If there's a possibility that something in your setUp() might raise an exception use a context manager and a with statement inside your test case to make sure things are cleaned up or use a try except statement to prevent it from crashing the whole set up function.
+All of these problems can be solved with set up and tear down functions as shown in the example below. 
 
 ```python
 class TestMakeSubjectDirs(unittest.TestCase):
@@ -181,6 +178,10 @@ class TestMakeSubjectDirs(unittest.TestCase):
             assert subject_id in result      
 
 ```
+A few things to note about this example:
+   -  setUp() and tearDown() are the naming convention used in python. If you name your set up and tear down functions anything else (even just changing the capitalization or using snake case) automated packages may not find and run them.
+   - setUp() will run right before _every_ test. Without set up if the `test_make_subject_dirs_ignores_badly_named_subject()` test case ran before the `test_make_subject_dirs_creates_directories_for_specified_subjects()` the second test would fail because the malformed ID would still be in the input list but not in the list of results. The setUp function as written will reset the input list each time, however, making it safer to define a single base list of inputs to reuse everywhere.
+   - tearDown() runs once after _every_ test. However, **BEWARE** that [tearDown() is only called if setUp() succeeds](https://docs.python.org/2/library/unittest.html#unittest.TestCase.tearDown). If there's a possibility that something in your setUp() might raise an exception use a context manager and a with statement inside your test case to make sure things are cleaned up or use a try except statement to prevent it from crashing the whole set up function.
 
 ### Writing Test Classes versus Test Functions
 When you're writing your tests you have two main ways you can write each test case: as a standalone function, or as a method on a class that inherits from `unittest.TestCase`.
