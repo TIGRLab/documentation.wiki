@@ -7,8 +7,8 @@ This page describes how to write unit tests, with code examples written in pytho
 * [The Basics](#the-basics)
   * [Basic Test Structure](#basic-test-structure)
   * [Edge Cases and Choosing the Input](#edge-cases-and-choosing-the-input)
-  * [Set Up and Tear Down](#set-up-and-tear-down)
   * [Writing Test Classes versus Test Functions](#writing-test-classes-versus-test-functions)
+  * [Set Up and Tear Down](#set-up-and-tear-down)
   * [Test Fixtures](#test-fixtures)
 * [Mocks](#mocks)
   * [The Same Example with a Small Refactor](#the-same-example-with-a-small-refactor)
@@ -132,6 +132,27 @@ def test_alphabet_sort_raises_exception_when_not_given_list():
     input = None
     result = mypackage.alphabet_sort(input)
 ```
+
+### Writing Test Classes versus Test Functions
+When you're writing your tests you have two main ways you can write each test case: as a standalone function, or as a method on a class that inherits from `unittest.TestCase`.
+
+```python
+# A test case as a standalone function
+def test_my_first_function():
+    ...
+
+# Test cases as methods on a class
+class TestMyFunction(unittest.TestCase):
+
+    def test_my_first_function(self):
+        ...
+
+    def test_my_second_function(self):
+        ...
+```
+
+What's the difference? If you write test functions you may have a difficult time getting automated test discovery packages to run your setUp/tearDown before/after each test. A test class on the other hand will cause these packages to check for them as each test runs, just add them as methods on the classes where they're needed. In addition, using a class means you can easily organize your tests in ways that make it easier on the reader. You can group test cases that all test the same function into a single class or group tests that require the same setUp/tearDown onto one class to reduce code duplication. A test class also makes it easier for you to use more of the unittest library's features, like the [special assert methods](https://docs.python.org/2/library/unittest.html#classes-and-functions) giving you more options for how you write your tests. The only major benefit to a test function over a test class is that the code can be simpler / easier to read if you just have a few isolated tests you want to write. As a result, you will usually want to write your tests as methods on a class. 
+
 ### Set Up and Tear Down
 Assume we wanted to test a function called 'make_subject_dirs' that takes a list of subject IDs, reads a path from an environment variable, and then makes directories at the given path for each subject ID that matches the expected convention. As a rule, tests shouldn't affect each other and shouldn't leave any permanent changes behind after they've run. They also shouldn't require the person running the tests to manually intervene or remember a series of set up steps. So in order to write good tests in this example there are several problems to be solved:  
 
@@ -182,26 +203,6 @@ A few things to note about this example:
    -  setUp() and tearDown() are the naming convention used in python. If you name your set up and tear down functions anything else (even just changing the capitalization or using snake case) automated packages may not find and run them.
    - setUp() will run right before _every_ test. Without set up if the `test_make_subject_dirs_ignores_badly_named_subject()` test case ran before the `test_make_subject_dirs_creates_directories_for_specified_subjects()` the second test would fail because the malformed ID would still be in the input list but not in the list of results. The setUp function as written will reset the input list each time, however, making it safer to define a single base list of inputs to reuse everywhere.
    - tearDown() runs once after _every_ test. However, **BEWARE** that [tearDown() is only called if setUp() succeeds](https://docs.python.org/2/library/unittest.html#unittest.TestCase.tearDown). If there's a possibility that something in your setUp() might raise an exception use a context manager and a with statement inside your test case to make sure things are cleaned up or use a try except statement to prevent it from crashing the whole set up function.
-
-### Writing Test Classes versus Test Functions
-When you're writing your tests you have two main ways you can write each test case: as a standalone function, or as a method on a class that inherits from `unittest.TestCase`.
-
-```python
-# A test case as a standalone function
-def test_my_first_function():
-    ...
-
-# Test cases as methods on a class
-class TestMyFunction(unittest.TestCase):
-
-    def test_my_first_function(self):
-        ...
-
-    def test_my_second_function(self):
-        ...
-```
-
-What's the difference? If you write test functions you may have a difficult time getting automated test discovery packages to run your setUp/tearDown before/after each test. A test class on the other hand will cause these packages to check for them as each test runs, just add them as methods on the classes where they're needed. In addition, using a class means you can easily organize your tests in ways that make it easier on the reader. You can group test cases that all test the same function into a single class or group tests that require the same setUp/tearDown onto one class to reduce code duplication. A test class also makes it easier for you to use more of the unittest library's features, like the [special assert methods](https://docs.python.org/2/library/unittest.html#classes-and-functions) giving you more options for how you write your tests. The only major benefit to a test function over a test class is that the code can be simpler / easier to read if you just have a few isolated tests you want to write. As a result, you will usually want to write your tests as methods on a class. 
 
 ### Test Fixtures
 If you don't want to, or can't, use a mock you can sometimes create a test fixture. This is just a file (or folder of files) that gets stored alongside the tests. The directory should be named in a way that indicates which test script the fixtures belong to so they can be more easily updated or deleted when no longer needed. When a new user installs the code the fixtures get neatly bundled up with them so your tests still work on other systems. Every reference to a fixture in your test code should therefore use a relative path to ensure file system layout changes don't break your tests.
