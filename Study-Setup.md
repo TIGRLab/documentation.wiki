@@ -1,8 +1,42 @@
-* Get study documentation from MRI Centre / PI / RA
-  * A list of expected scan types is needed, which will be added to the project settings file
-  * The FTP username and password is needed, as well as the name of the folder associated with the project on the MR FTP server
-  * If the naming convention of the scans on the MR server differs from the lab's, you will need to obtain a mapping
-  	* You can check how scans are named by running datman's `archive-manifest.py` on a scan, and seeing if the `PatientName` follows the proper convention, if not, request a mapping (or generate one; see "Configuration")
+Brace yourself, this will be a lot. We need to make this easier in the future... :( 
+
+**NOTE:** make sure the study folder and everything in it is owned by clevis and the group kimel_data!
+
+## 1. Add project folders and a README file
+  - Add a folder in `/archive/data/` with the acronym of the new study
+  - Inside this create the following subfolders: `bin`, `data`, `docs`, `logs`, `metadata`, `pipelines`, and `qc`  
+  - Add a `README.md` file directly inside the study folder describing the study, who the PI is and any other relevant / useful info.
+
+## 2. Set up XNAT
+  - Add any new accounts for the PI and any research assistants/collaborators they're known to have (this can be skipped till later) 
+  - Create a new project
+    - go to https://xnat.imaging-genetics.camh.ca and under 'New' on the menu bar select 'Project'
+    - Make sure to note the Project ID you use, since you'll need it for the settings file later (this should usually be the same as the study acronym / archive folder name).
+    - Set the correct investigator, creating a new entry for the PI if they're not present already.
+  - Set the correct permissions
+    - Default project permission should be 'private'
+    - Add 'clevis', the PI, and any employees in the lab who will help manage the study as 'owners'
+    - Add any RAs from other sites as 'Members' (they can update and add but can't delete data)
+
+## 3. (CAMH only) Update REDCap's scan completed survey 
+   - Go to https://edc.camhx.ca/redcap/
+   - For the 'Scan Completed' survey add the new study to the options for study and add any research assistants to the list
+
+## 4. Create the project settings file  
+  - To fill in this file you will need the following:  
+    - A list of expected scan types for each site in the study
+    - Knowledge of what will be in the actual SeriesDescription fields for the dicoms received
+    - (CAMH/TONI only) an FTP username and password as well as the name of the folder(s) associated with the project on the MR FTP server.
+  - In `/archive/code/config` add a file named `$YOURSTUDY_settings.yml`
+  - For detailed info on filling this file [see here](https://github.com/TIGRLab/datman/wiki/Study-Config). See the example at the bottom of that page for a template (or copy one from another study) to make life easier.
+
+## 5. Add your study to the site config file  
+  - Inside `/archive/code/config/tigrlab_config.yml` in the 'Projects' section add your study to the list.
+
+
+
+### Old instructions start here
+  * You can check how scans are named by running datman's `archive-manifest.py` on a scan, and seeing if the `PatientName` follows the proper convention, if not, request a mapping (or generate one; see "Configuration")
 
 * Configuration
  * Add a key-value pair under `Projects` in `/archive/code/config/tigrlab_config.yaml` with this format: `<project>: <project>_settings.yml`
