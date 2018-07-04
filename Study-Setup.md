@@ -11,7 +11,7 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
   - If you have any study protocol files, make a `protocols` folder and add them there
   - If you have contact info for other sites, make a `contacts` folder and add a file for each site following a `contacts-$SITE-$DATE` naming convention. The date should reflect the most recent update of the info.
   - If you have any REB documentation for any study sites make a folder that follows the naming convention `$SITE_REB` and add it there
-  - If you have any files documenting standard operating procedure for different sites add them to a folder named 'SOPs'
+  - If you have any files documenting standard operating procedure for different sites add them to a folder named `SOPs`
 
 ## 3. Set up XNAT
   - Add any new accounts for the PI and any research assistants/collaborators they're known to have (this can be skipped till later) 
@@ -30,7 +30,7 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
 
 ## 5. Add the expected files to the study's metadata folder
   - Add a file named `blacklist.csv` with two _space or tab separated_ columns named series and reason. Many pipeline scripts try to read this file, and the dashboard may try to write to it on behalf of users, so it needs to exist even if nothing has been blacklisted yet.
-  - Add a 'scans.csv' file to hold name mappings for zip files that don't have the correct scan names in the 'PatientName' dicom field. This file should have the following _space separated_ column headers (case sensitive!): source_name, target_name, PatientName, and StudyID.
+  - Add a 'scans.csv' file to hold name mappings for zip files that don't have the correct scan names in the 'PatientName' dicom field. This file should have the following _space or tab separated_ column headers (case sensitive!): source_name, target_name, PatientName, and StudyID.
   - If you have any study design related files (e.g. event timing files), add a folder called 'design' and save them there for later reference.
   - (only if REDCAP used) Add the redcap token in a file named 'redcap-token'. If the study has more than one redcap server to access (e.g. other sites have their own external server) each additional token can be added in its own file under whatever name you like, just be sure to provide the file name with the 'REDCAP_TOKEN' setting in each site's configuration ([see here](https://github.com/TIGRLab/datman/wiki/Study-Config#redcap-settings) for more info).
   - (Only if SFTP server used) Add the FTP server password in a text file. For CAMH scans this is expected in a file named 'mrftppass.txt'. For TONI or any other site you can set whatever name you like but you must provide your file name in the project settings file using the 'MRFTPPASS' setting ([see here](https://github.com/TIGRLab/datman/wiki/Study-Config#unique-site-sftp-server))
