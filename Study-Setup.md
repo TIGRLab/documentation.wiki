@@ -5,10 +5,10 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
 ## 1. Add project folders and a README file
   - Add a folder in `/archive/data/` with the acronym/short form name of the new study
   - Inside this new folder create the following subfolders: `bin`, `data`, `docs`, `logs`, `metadata`, `pipelines`, and `qc`  
-  - Add a `README.md` file directly inside the study folder describing the study, who the PI is and any other relevant / useful info.
+  - Add a `README.md` file directly inside the study folder describing the study, who the PI is and any other relevant / useful info. This README is the same one that is editable from the dashboard and can later be updated from there as well once your study has been added.
 
 ## 2. Fill in the 'docs' folder
-  - If you have any study protocol files, make a `protocols` folder and add them there
+  - Get study protocols for each site, make a `protocols` folder and add them there.
   - If you have contact info for other sites, make a `contacts` folder and add a file for each site following a `contacts-$SITE-$DATE` naming convention. The date should reflect the most recent update of the info.
   - If you have any REB documentation for any study sites make a folder that follows the naming convention `$SITE_REB` and add it there
   - If you have any files documenting standard operating procedure for different sites add them to a folder named `SOPs`
@@ -26,13 +26,13 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
 
 ## 4. (CAMH only) Update REDCap's scan completed survey 
    - Go to https://edc.camhx.ca/redcap/
-   - For the 'Scan Completed' survey add the new study to the options for study and add any research assistants to the list
+   - For the 'Scan Completed' survey add the new study to the options for study and add any research assistants to the list. If you don't have REDCap access to do this yet ask another staff member.
 
 ## 5. Add the expected files to the study's metadata folder
-  - Add a file named `blacklist.csv` with two _space or tab separated_ columns named series and reason. Many pipeline scripts try to read this file, and the dashboard may try to write to it on behalf of users, so it needs to exist even if nothing has been blacklisted yet.
+  - Add a file named `blacklist.csv` with two _space or tab separated_ columns named 'series' and 'reason'. Many pipeline scripts try to read this file, and the dashboard may try to write to it on behalf of users, so it needs to exist even if nothing has been blacklisted yet.
   - Add a 'scans.csv' file to hold name mappings for zip files that don't have the correct scan names in the 'PatientName' dicom field. This file should have the following _space or tab separated_ column headers (case sensitive!): source_name, target_name, PatientName, and StudyID.
   - If you have any study design related files (e.g. event timing files), add a folder called 'design' and save them there for later reference.
-  - (only if REDCAP used) Add the redcap token in a file named 'redcap-token'. If the study has more than one redcap server to access (e.g. other sites have their own external server) each additional token can be added in its own file under whatever name you like, just be sure to provide the file name with the 'REDCAP_TOKEN' setting in each site's configuration ([see here](https://github.com/TIGRLab/datman/wiki/Study-Config#redcap-settings) for more info).
+  - (only if REDCAP scan completed/ID sharing used) Add the redcap token in a file named 'redcap-token'. If the study has more than one redcap server to access (e.g. other sites have their own external server) each additional token can be added in its own file under whatever name you like, just be sure to provide the file name with the 'REDCAP_TOKEN' setting in each site's configuration ([see here](https://github.com/TIGRLab/datman/wiki/Study-Config#redcap-settings) for more info).
   - (Only if SFTP server used) Add the FTP server password in a text file. For CAMH scans this is expected in a file named 'mrftppass.txt'. For TONI or any other site you can set whatever name you like but you must provide your file name in the project settings file using the 'MRFTPPASS' setting ([see here](https://github.com/TIGRLab/datman/wiki/Study-Config#unique-site-sftp-server))
 
 ## 6. Create the project settings file  
@@ -49,7 +49,7 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
   - For detailed info on filling this file [see here](https://github.com/TIGRLab/datman/wiki/Study-Config). See the example at the bottom of that page for a template (or copy one from another study) to make life easier.
 
 ## 7. Add your study's settings to the site config file  
-  - Inside `/archive/code/config/tigrlab_config.yml` in the 'Projects' section add your study and it's settings file name to the list.
+  - Inside `/archive/code/config/tigrlab_config.yml` in the 'Projects' section add your study and its settings file name to the list.
   - Check that your file is being found and is free of syntax errors by loading it into datman:
 ```shell
 # In your terminal
@@ -80,12 +80,13 @@ config = datman.config.config(study="YOURSTUDYNAMEHERE")
 
 ## 9. Set up the run script(s)
   - Add a script named `$YOURSTUDY_management.sh` to `/archive/code/config/` to turn on datman's core data management scripts ([see here](https://github.com/TIGRLab/documentation/wiki/Nightly-Pipelines#management-pipeline) for more info on each step). Copy another study's script to make your life easier :)
+  - NOTE: If your study has data shared from another study (i.e. scan sessions shared across studies under multiple names) you'll need to make sure the 'dm_link_shared_ids.py' script is in your run script, and have set up redcap (step 4) for the study for links to the data to be made.
   - (Optional) Add a `$YOURSTUDY_analysis.sh` script to `/archive/code/config` to make use of the minimally preprocessed pipelines. [See here](https://github.com/TIGRLab/documentation/wiki/Nightly-Pipelines#analysis-pipeline) for more info on the scripts available.
   - Make sure the management and/or analysis scripts are executable!
   - Make a link in the study's bin folder named `run_data_kimel.sh` that points to the management script in `/archive/code/config/`. If you also have an 'analysis' script, make a _relative_ link (so the link doesnt break on the SCC) named `run_pipelines_scc.sh` pointing to your script.
   - Get your management script (and/or analysis script) to run nightly by updating `/archive/code/bin/run.sh` (or for analysis: `/archive/code/bin/runall_pipelines_scc.sh`). **NOTE:** make sure to add the new study both to the list of variables at the beginning of the script and also the list in 'all_projects' that appears right after.
 
-## 10. (Optional) Set up QC Gold Standards
+## 10. Set up QC Gold Standards
 After the nightly pipelines have run once and you have some data you can set up gold standards for each site in your study. These are used by dm_qc_report.py to detect changes in the scan parameters from the headers. Currently, our gold standards files are just copied from the `data/dcm` folder. We copy one dicom per series from the first good scan that has correct parameters from each site. These should be added to a `standards` folder inside the study's `metadata` folder.
 
 After setting up a new study, be sure to check back a few days in a row to make sure there are no errors. All study run script logs will be found in the logs at `/archive/logs`. The management script logs are named like `YYYY-MM-DD-run.log` and analysis script logs are named like `YYYY-MM-DD-run_scc.log`
