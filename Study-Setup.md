@@ -50,6 +50,7 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
 
 ## 7. Add your study's settings to the site config file  
   - Inside `/archive/code/config/tigrlab_config.yml` in the 'Projects' section add your study and its settings file name to the list.
+  - If you created any new scan tags (i.e. a tag that has never been used by any study before) add an entry for each new tag to the 'ExportSettings' section in `tigrlab_config.yml`
   - Check that your file is being found and is free of syntax errors by loading it into datman:
 ```shell
 # In your terminal
