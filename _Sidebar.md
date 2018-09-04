@@ -5,6 +5,12 @@
     + [[ Computer system | Introduction to TIGRlab Computer System ]]
     + [[ Important links ]]
     + [[ Laptops ]]
++ Programming
+    + [[ Introduction to Coding ]]    
+    + [[ Writing Tests ]]
+    + [[ Lab Code Review Standards ]]    
+    + [[ Dashboard coding ]]    
+    + [[ Database access | Dashboard Database ]]    
 + Data
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
@@ -23,12 +29,6 @@
     + [[ Tips-for-reproducible-research ]]
     + [[ Affiliations ]]
     + [[ SOP Tracking Documents ]]
-+ Programming
-    + [[ Introduction to Coding ]]    
-    + [[ Writing Tests ]]
-    + [[ Lab Code Review Standards ]]    
-    + [[ Dashboard coding ]]    
-    + [[ Database access | Dashboard Database ]]    
 + Methods
     + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
