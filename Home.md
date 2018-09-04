@@ -5,12 +5,18 @@ For datman documentation [see here](https://github.com/TIGRLab/datman/wiki/)
 For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#table-of-contents)
 
 # Contents
-* [[Home]]
++ [[Home]]
 + Introduction
     + [[ Lab research ]]
     + [[ Computer system | Introduction to TIGRlab Computer System ]]
     + [[ Important links ]]
     + [[ Laptops ]]
++ Programming
+    + [[ Introduction to Coding ]]    
+    + [[ Writing Tests ]]
+    + [[ Lab Code Review Standards ]]    
+    + [[ Dashboard coding ]]    
+    + [[ Database access | Dashboard Database ]]    
 + Data
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
@@ -21,22 +27,18 @@ For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#tabl
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
     + [[ QC - dashboard]]
-+ Advanced
++ Resources
     + [[ Remote Access ]]
+    + [[ Transferring Large Datasets ]]
     + [[ Compute Clusters ]]
     + [[ Software ]]
-    + Programming
-      + [[ Lab Code Review Standards ]]
-      + [[ Writing Tests ]]
-      + [[ Coding ]]
-      + [[ Dashboard coding | Dashboard coding ]]
     + [[ Tips-for-reproducible-research ]]
-    + [[ Database access | Dashboard Database ]]    
+    + [[ Affiliations ]]
+    + [[ SOP Tracking Documents ]]
 + Methods
     + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
     + [[ DTIPrep based DTI Processing | DTIPrep ]]
     + [[ fMRI Processing ]]
-+ [[ Misc ]]
 
 Also, be sure to check out the [CoBrA lab's documentation wiki](http://github.com/cobralab/documentation/wiki) for more advanced topics.
