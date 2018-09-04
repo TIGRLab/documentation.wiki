@@ -3,7 +3,7 @@ This page describes some of tools and practices you can use when writing any kin
 Certainly checkout the [Software Carpentry Lessons](https://software-carpentry.org/lessons) for more advice and options.
 
 ## Version Control
-You need to track your changes as you hack, keep a record of what you did and why, and share your code with others. You need a version control system. I recommend you learn [Git](https://git-scm.com) or [Mecurial](https://mercurial-scm.org), and learn how to use [github](https://github.com) to host your code repository online. 
+You need to track your changes as you hack, keep a record of what you did and why, and share your code with others. You need a version control system. I recommend you learn [Git](https://git-scm.com) and learn how to use [github](https://github.com) to host your code repository online. 
 
 **Note**: Git sucks. It's difficult to use, hard to understand, and easy to get lost in. It's also very popular and there is lots of help online on how to use it and get out of sticky situations you inevitably will get yourself in.
 
@@ -20,5 +20,6 @@ Learning a fully-featured editor or development environment can be daunting, but
 - [Advanced Bash Scripting Guide](http://www.tldp.org/LDP/abs/html/)
 
 ## R
+- [Cheatsheets for common R packages](https://www.rstudio.com/resources/cheatsheets/)
 
 ## Python
