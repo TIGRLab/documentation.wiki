@@ -1,5 +1,3 @@
-# Transferring Large Datasets
-
 Transfer files via the SCC. The RIC network (our home network) should only be used to transfer 100-200 GB a day max. For example, to copy data to SciNet via the SCC:
 
 ```sh
