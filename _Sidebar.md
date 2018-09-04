@@ -1,5 +1,5 @@
 # Contents
-* [[Home]]
++ [[Home]]
 + Introduction
     + [[ Lab research ]]
     + [[ Computer system | Introduction to TIGRlab Computer System ]]
@@ -15,20 +15,22 @@
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
     + [[ QC - dashboard]]
-+ Advanced
++ Resources
     + [[ Remote Access ]]
+    + [[ Transferring Large Datasets ]]
     + [[ Compute Clusters ]]
     + [[ Software ]]
-    + Programming
-      + [[ Lab Code Review Standards ]]
-      + [[ Writing Tests ]]
-      + [[ Coding ]]
-      + [[ Dashboard coding | Dashboard coding ]]
     + [[ Tips-for-reproducible-research ]]
+    + [[ Affiliations ]]
+    + [[ SOP Tracking Documents ]]
++ Programming
+    + [[ Introduction to Coding ]]    
+    + [[ Writing Tests ]]
+    + [[ Lab Code Review Standards ]]    
+    + [[ Dashboard coding ]]    
     + [[ Database access | Dashboard Database ]]    
 + Methods
     + [[ freesurfer ]]
     + [[ FSL based DTI Processing ]]
     + [[ DTIPrep based DTI Processing | DTIPrep ]]
     + [[ fMRI Processing ]]
-+ [[ Misc ]]
