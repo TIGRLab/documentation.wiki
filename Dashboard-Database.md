@@ -1,3 +1,7 @@
+# Who this is for
+  - Those who plan to contribute code to the lab's QC dashboard
+  - Those who want to set up their own test instance of a QC dashboard
+
 Parts of this page may be out of date. For up to date documentation see [the dashboard's readme](https://github.com/TIGRLab/dashboard)
 
 # Overview
