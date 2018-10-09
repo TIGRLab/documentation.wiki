@@ -6,7 +6,7 @@ Here are a few introductory notes for new members to the lab.
 - [ ] **Create a [github account](http://github.com) and send your username to tigrlab@camh.ca.** This account will be needed to gain access to our QC dashboard (if you end up doing quality control for any of our managed studies) and is used to add tickets to our [issue tracker](#issue-tracker).
 - [ ] **Get access to our slack channel**. Talk to a lab member and ask for an invite! We use our slack to organize lab outings and just generally chat / ask each other questions.
 - [ ] **Check out our PDF of resources and tips**. We've compiled a bunch of up-to-date and useful info as a reference and left it at `/projects/kimel_resources_and_tips.pdf`
-- [ ] **Read through the rest of this page and this wiki!** Once you have your github account, you may add/edit pages (please do!). Also please let us know if you see room for improvement in our wiki as you read through it.
+- [ ] **Browse through the rest of this page and this wiki!** Once you have your github account, you may add/edit pages (please do!). Also please let us know if you see room for improvement in our wiki as you read through it.
 
 ## Issue Tracker
 
@@ -61,6 +61,6 @@ www.ee.surrey.ac.uk/Teaching/Unix/
 4. `which`: Shows the full path of shell commands. E.g. `which ls` 
 5. `<command> --help`: Provides a description of the usage and function of a command. E.g. `ls --help`
 
-### Printing authentication
+### Printing
 
 All printing should be done on `km-bizhub-368`, outside of room 101. Printing is now automatic, and does not require credentials to be entered at the computer or printer.
