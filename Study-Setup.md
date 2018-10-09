@@ -1,3 +1,7 @@
+# Who this is for:
+  - Lab members who need to set up a new study in the archive
+  - Those who want to learn more about how we set up our studies
+
 Brace yourself, this will be a lot. We need to make this easier in the future... :( Some steps can be returned to later or done out of order, but for a fully set up study everything in this list should be checked off!
 
 **NOTE:** make sure the study folder and everything in it is owned by clevis and the group kimel_data!
