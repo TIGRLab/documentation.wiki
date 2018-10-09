@@ -1,3 +1,7 @@
+## Who this page is for:
+    - Lab members about to start writing code for themselves of the lab
+    - New and new-ish programmers
+
 This page describes some of tools and practices you can use when writing any kind of code. 
 
 Certainly checkout the [Software Carpentry Lessons](https://software-carpentry.org/lessons) for more advice and options.
@@ -23,3 +27,4 @@ Learning a fully-featured editor or development environment can be daunting, but
 - [Cheatsheets for common R packages](https://www.rstudio.com/resources/cheatsheets/)
 
 ## Python
+- [Software Carpentry's introduction to python](http://swcarpentry.github.io/python-novice-inflammation/)
