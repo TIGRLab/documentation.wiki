@@ -1,4 +1,7 @@
+## Who this is for
+   - Anyone who helps curate the data in `/archive`
 
+## Overview
 You should first delete the misnamed files from XNAT and the file system. In the file system, delete the participant's files at the highest level, /archive/data/studyname. In XNAT, first delete the participant's MR data THEN delete the participant (make sure you delete their MR data first!). 
 
 scans.csv is a file that can direct a participant's data to a new target name and folder. It has four columns that require filling in (the descriptions are included below):
