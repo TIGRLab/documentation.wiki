@@ -1,5 +1,5 @@
 ## Who this page is for:
-    - Lab members about to start writing code for themselves of the lab
+    - Lab members about to start writing code for themselves or the lab
     - New and new-ish programmers
 
 This page describes some of tools and practices you can use when writing any kind of code. 
