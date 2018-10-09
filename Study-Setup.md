@@ -1,4 +1,4 @@
-# Who this is for:
+## Who this is for:
   - Lab members who need to set up a new study in the archive
   - Those who want to learn more about how we set up our studies
 
