@@ -16,9 +16,9 @@
     + [[ Data Naming ]]
     + [[ Data Documentation ]]
   + Intermediate
+    + [[ QC - dashboard]]
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
-    + [[ QC - dashboard]]
   + Advanced / Admin only
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
