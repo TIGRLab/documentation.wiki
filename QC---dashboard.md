@@ -1,3 +1,7 @@
+## Who this is for
+   - Anyone doing quality control for the lab
+
+## Contents
 [Intro](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#idea-intro)  
 [Logging in](https://github.com/TIGRLab/documentation/wiki/QC---dashboard/_edit#--logging-in)  
 [Navigating the Dashboard](https://github.com/TIGRLab/documentation/wiki/QC---dashboard#computer-navigating-the-dashboard)  
