@@ -14,7 +14,7 @@
 + Data
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
-    + [[ Nightly Pipelines]]
+    + [[ Archive Pipelines]]
     + [[ Naming | Data Naming ]]
     + [[ Renaming CAMH Scans with scans.csv ]]
     + [[ Documentation | Data Documentation ]]
