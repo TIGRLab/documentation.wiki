@@ -1,4 +1,10 @@
-The nightly pipelines scripts are stored in `/archive/code/config`. There are usually two scripts per study: `<study>_management.sh` and `<study>_analysis.sh`.
+## Who this is for
+   - Lab members who help curate the `archive` data
+   - Lab members interested in knowing more about what scripts are run on the data in `/archive`
+   - Lab members who help manage datman (If you don't know what datman is, you don't need this page yet!)
+
+## Intro
+This page describes the scripts that manage all of the data stored in `/archive`. These scripts run every night and are the first place to look if new data management steps need to be added, old steps need to be removed / replaced, or something goes wrong. The scripts are stored in `/archive/code/config`. There are usually two scripts per study: `<study>_management.sh` and `<study>_analysis.sh`.
 
 **The management scripts** run on our local cluster and handle the main data management steps for each study. 
 
