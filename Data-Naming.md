@@ -1,3 +1,7 @@
+# Who is this for?
+  - Anyone who will access the data stored in `/archive`
+  - Anyone who will help curate the data stored in `/archive`
+
 This document describes a naming protocol for our data files that explicitly indicates who, what, when, and where the data was acquired. The naming protocol is inspired by the  [OBI naming scheme](https://github.com/TIGRLab/spins/raw/master/docs/guides/spred-upload-tutorial-v1.5.pdf). 
 
 # Data Naming Protocol 
