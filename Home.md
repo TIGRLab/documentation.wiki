@@ -3,18 +3,17 @@ Welcome to the documentation wiki! See the table of contents to the right for ge
 For TIGRLab admin documentation [see here instead](https://github.com/TIGRLab/admin/wiki)  
 For datman documentation [see here](https://github.com/TIGRLab/datman/wiki/)  
 For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#table-of-contents)
-
 # Contents
 + [[Home]]
 + Introduction
+    + [[ Start Here | Introduction to TIGRlab Computer System ]]
     + [[ Lab research ]]
-    + [[ Computer system | Introduction to TIGRlab Computer System ]]
-    + [[ Important links ]]
-    + [[ Laptops ]]   
+    + [[ Important links ]]  
 + Resources
     + [[ Software ]]
     + [[ Compute Clusters ]]
     + [[ Tips-for-reproducible-research ]]
+    + [[ Laptops ]] 
     + [[ Remote Access ]]
     + [[ Affiliations ]]
     + [[ SOP Tracking Documents ]]
