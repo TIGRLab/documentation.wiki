@@ -1,3 +1,7 @@
+# Who this is for
+   - Those who plan to contribute code to the datman or dashboard repositories
+
+# Intro
 Code merged into our major repositories (datman and the dashboard currently) should undergo a code review before being merged in. This page describes the standards that pull requests should try to adhere to and things that reviewers should look out for when performing a code review.
 
 # Code Review Checklist
