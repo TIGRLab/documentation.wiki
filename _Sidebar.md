@@ -12,15 +12,18 @@
     + [[ Dashboard coding ]]    
     + [[ Database access | Dashboard Database ]]    
 + Data
-    + [[ Study Setup ]]
-    + [[ Organization | Data Organization]]
-    + [[ Archive Pipelines]]
+  + Intro
     + [[ Naming | Data Naming ]]
-    + [[ Renaming CAMH Scans with scans.csv ]]
     + [[ Documentation | Data Documentation ]]
+  + Intermediate
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
     + [[ QC - dashboard]]
+  + Advanced / Admin only
+    + [[ Study Setup ]]
+    + [[ Organization | Data Organization]]
+    + [[ Archive Pipelines]]
+    + [[ Renaming CAMH Scans with scans.csv ]]
 + Resources
     + [[ Remote Access ]]
     + [[ Transferring Large Datasets ]]
