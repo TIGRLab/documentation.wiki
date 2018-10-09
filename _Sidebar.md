@@ -10,9 +10,9 @@
     + [[ Tips-for-reproducible-research ]]
     + [[ Laptops ]] 
     + [[ Remote Access ]]
+    + [[ Archiving emails ]]
     + [[ Affiliations ]]
     + [[ SOP Tracking Documents ]]
-    + [[ Archiving CAMH emails ]]
 + Methods
     + [[ FreeSurfer ]]
     + [[ FSL based DTI Processing ]]
