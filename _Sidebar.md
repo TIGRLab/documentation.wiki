@@ -4,13 +4,19 @@
     + [[ Lab research ]]
     + [[ Computer system | Introduction to TIGRlab Computer System ]]
     + [[ Important links ]]
-    + [[ Laptops ]]
-+ Programming
-    + [[ Introduction to Coding ]]    
-    + [[ Writing Tests ]]
-    + [[ Lab Code Review Standards ]]    
-    + [[ Dashboard coding ]]    
-    + [[ Database access | Dashboard Database ]]    
+    + [[ Laptops ]]   
++ Resources
+    + [[ Software ]]
+    + [[ Compute Clusters ]]
+    + [[ Tips-for-reproducible-research ]]
+    + [[ Remote Access ]]
+    + [[ Affiliations ]]
+    + [[ SOP Tracking Documents ]]
++ Methods
+    + [[ FreeSurfer ]]
+    + [[ FSL based DTI Processing ]]
+    + [[ DTIPrep based DTI Processing | DTIPrep ]]
+    + [[ fMRI Processing ]]
 + Data
   + Intro
     + [[ Data Naming ]]
@@ -24,16 +30,9 @@
     + [[ Organization | Data Organization]]
     + [[ Archive Pipelines]]
     + [[ Renaming CAMH Scans with scans.csv ]]
-+ Resources
-    + [[ Remote Access ]]
-    + [[ Transferring Large Datasets ]]
-    + [[ Compute Clusters ]]
-    + [[ Software ]]
-    + [[ Tips-for-reproducible-research ]]
-    + [[ Affiliations ]]
-    + [[ SOP Tracking Documents ]]
-+ Methods
-    + [[ freesurfer ]]
-    + [[ FSL based DTI Processing ]]
-    + [[ DTIPrep based DTI Processing | DTIPrep ]]
-    + [[ fMRI Processing ]]
++ Programming
+    + [[ Introduction to Coding ]]    
+    + [[ Writing Tests ]]
+    + [[ Lab Code Review Standards ]]    
+    + [[ Dashboard coding ]]    
+    + [[ Database access | Dashboard Database ]] 
