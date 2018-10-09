@@ -13,8 +13,8 @@
     + [[ Database access | Dashboard Database ]]    
 + Data
   + Intro
-    + [[ Naming | Data Naming ]]
-    + [[ Documentation | Data Documentation ]]
+    + [[ Data Naming ]]
+    + [[ Data Documentation ]]
   + Intermediate
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
