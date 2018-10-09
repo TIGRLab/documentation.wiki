@@ -10,38 +10,37 @@ For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#tabl
     + [[ Lab research ]]
     + [[ Computer system | Introduction to TIGRlab Computer System ]]
     + [[ Important links ]]
-    + [[ Laptops ]]
-+ Programming
-    + [[ Introduction to Coding ]]    
-    + [[ Writing Tests ]]
-    + [[ Lab Code Review Standards ]]    
-    + [[ Dashboard coding ]]    
-    + [[ Database access | Dashboard Database ]]    
+    + [[ Laptops ]]   
++ Resources
+    + [[ Software ]]
+    + [[ Compute Clusters ]]
+    + [[ Tips-for-reproducible-research ]]
+    + [[ Remote Access ]]
+    + [[ Affiliations ]]
+    + [[ SOP Tracking Documents ]]
++ Methods
+    + [[ FreeSurfer ]]
+    + [[ FSL based DTI Processing ]]
+    + [[ DTIPrep based DTI Processing | DTIPrep ]]
+    + [[ fMRI Processing ]]
 + Data
   + Intro
-    + [[ Naming | Data Naming ]]
-    + [[ Documentation | Data Documentation ]]
+    + [[ Data Naming ]]
+    + [[ Data Documentation ]]
   + Intermediate
+    + [[ QC - dashboard]]
     + [[ QC - Kimel staff ]]
     + [[ QC - terminal ]]
-    + [[ QC - dashboard]]
   + Advanced / Admin only
     + [[ Study Setup ]]
     + [[ Organization | Data Organization]]
     + [[ Archive Pipelines]]
     + [[ Renaming CAMH Scans with scans.csv ]]
-+ Resources
-    + [[ Remote Access ]]
-    + [[ Transferring Large Datasets ]]
-    + [[ Compute Clusters ]]
-    + [[ Software ]]
-    + [[ Tips-for-reproducible-research ]]
-    + [[ Affiliations ]]
-    + [[ SOP Tracking Documents ]]
-+ Methods
-    + [[ freesurfer ]]
-    + [[ FSL based DTI Processing ]]
-    + [[ DTIPrep based DTI Processing | DTIPrep ]]
-    + [[ fMRI Processing ]]
++ Programming
+    + [[ Introduction to Coding ]]    
+    + [[ Writing Tests ]]
+    + [[ Lab Code Review Standards ]]    
+    + [[ Dashboard coding ]]    
+    + [[ Database access | Dashboard Database ]] 
 
 Also, be sure to check out the [CoBrA lab's documentation wiki](http://github.com/cobralab/documentation/wiki) for more advanced topics.
