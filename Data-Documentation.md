@@ -1,9 +1,17 @@
-## We also recommend that back-up in `/archive/publications` includes:
-1. a bin or scripts folder containing all code needed to replicate your project.
+## Who is this for?
+   - Anyone who wants to create work that is sharable / properly archivable!
+   - Anyone who is going through the process of adding a study to `/archive`
+
+## Best practices
+We strongly recommend that you document your research in a standardized way. Below are some recommendations for how to go about that. We try to adhere to this ourselves where possible. Following this makes it easy for us to archive your data if you should leave the lab and makes it easier for other lab members to access and interpret your work.
+
+Ideally each project you work on should have its own folder. This folder should contain:
+1. a folder named `bin` or `scripts` containing all code needed to replicate your project.
 2. Final spreadsheets or csvs of concatenated (“cleaned”) variables. (i.e. the thing you actually used to do the stats and make the figures)
 3. A README.md  file that will provide future trainees with the information they need. For more information of the contents of a README file see the “README.md Contents “ section below.
 
-## Data stored in `/archive/data-2.0/` and `/archive/publications` should be accompanied by a `README.md` file containing the following information:
+## README file format
+Data should be accompanied by a `README.md` file containing the following information:
 
 ### Date Collected:
 ### Date Processed:
@@ -40,5 +48,5 @@
 * Link to the QC file
 
 ### Specific Notes: 
-Anything else you think a future lab member should know about this analysis before calculating new values?
+Anything else you think a future lab member should know about this analysis before calculating new values
 
