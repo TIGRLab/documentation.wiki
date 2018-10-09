@@ -2,11 +2,11 @@ Here are a few introductory notes for new members to the lab.
 
 ## Getting started TODO list: 
 - [ ] **Get a lab account:** Talk to an admin (Dawn) and get a lab account set up so you can use all of our workstations.
-- [ ] **Request access to the kimel-lab mailing list:** send an email to kimel-lab-join@info2.camh.net. We use this mailing list to send important lab notices and to share interesting papers, upcoming deadlines, etc. Everyone in the lab should have access.
+- [ ] **Request access to the kimel-lab mailing list:** send an email to kimel-lab-join@info2.camh.net to be automatically enrolled. We use this mailing list to send important lab notices and to share interesting papers, upcoming deadlines, etc. Everyone in the lab should have access.
 - [ ] **Create a [github account](http://github.com) and send your username to tigrlab@camh.ca.** This account will be needed to gain access to our QC dashboard (if you end up doing quality control for any of our managed studies) and is used to add tickets to our [issue tracker](#issue-tracker).
-- [ ] **Get access to our slack channel**. Talk to a lab member and ask for an invite! We use our slack to organize lab outings and just generally chat / ask each other questions.
+- [ ] **Get access to our slack channel**. Talk to a lab member and ask for an invite! This one is optional, but we use our slack to organize lab outings and just generally chat / ask each other questions so you'll be a bit out of the loop without it.
 - [ ] **Check out our PDF of resources and tips**. We've compiled a bunch of up-to-date and useful info as a reference and left it at `/projects/kimel_resources_and_tips.pdf`
-- [ ] **Browse through the rest of this page and this wiki!** Once you have your github account, you may add/edit pages (please do!). Also please let us know if you see room for improvement in our wiki as you read through it.
+- [ ] **Browse through the rest of this page and this wiki!** Not all pages on the wiki are relevant to everyone, or relevant right when you start, but there is a lot scattered throughout its pages that will help acclimate you to the lab. Once you have your github account, you may add/edit pages (please do!). Also please let us know if you see room for improvement in our wiki as you read through it.
 
 ## Issue Tracker
 
