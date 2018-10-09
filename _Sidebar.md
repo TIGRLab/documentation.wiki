@@ -1,14 +1,14 @@
 # Contents
 + [[Home]]
 + Introduction
+    + [[ Start Here | Introduction to TIGRlab Computer System ]]
     + [[ Lab research ]]
-    + [[ Computer system | Introduction to TIGRlab Computer System ]]
-    + [[ Important links ]]
-    + [[ Laptops ]]   
+    + [[ Important links ]]  
 + Resources
     + [[ Software ]]
     + [[ Compute Clusters ]]
     + [[ Tips-for-reproducible-research ]]
+    + [[ Laptops ]] 
     + [[ Remote Access ]]
     + [[ Affiliations ]]
     + [[ SOP Tracking Documents ]]
