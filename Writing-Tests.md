@@ -1,3 +1,7 @@
+## Who this is for
+   - Lab members who are already a bit comfortable with programming and want to improve their skills
+   - Those who want to contribute code to our Datman or Dashboard github repositories
+
 This page describes how to write unit tests, with code examples written in python 2.7. 
 
 # Contents
