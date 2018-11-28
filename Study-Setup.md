@@ -24,7 +24,7 @@ Brace yourself, this will be a lot. We need to make this easier in the future...
     - go to https://xnat.imaging-genetics.camh.ca and under 'New' on the menu bar select 'Project'
     - Make sure to note the Project ID you use, since you'll need it for the settings file later (this should usually be the same as the study acronym / archive folder name).
     - Set the correct investigator, creating a new entry for the PI if they're not present already.
-  - Set the correct permissions
+  - After creating the study go to the 'access' tab and set the correct permissions
     - Default project permission should be 'private'
     - Add 'clevis', the PI, and any employees in the lab who will help manage the study as 'owners'
     - Add any RAs from other sites as 'Members' (they can update and add but can't delete data)
@@ -67,9 +67,10 @@ ipython
 import datman.config
 config = datman.config.config(study="YOURSTUDYNAMEHERE")
 ```
+If the last command ran without errors, you're set!
 
 ## 8. Add the study to the dashboard
-  - As clevis run the dashboard's add_study_info.py script to add the new study's info to the dashboard (this reads the configuration files from the previous two steps)  
+  - **As clevis** run the dashboard's add_study_info.py script to add the new study's info to the dashboard (this reads the configuration files from the previous two steps)  
 
     ```shell
      module load /archive/code/packages.module
