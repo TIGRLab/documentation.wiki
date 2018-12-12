@@ -18,7 +18,7 @@ scans.csv is a file that can direct a participant's data to a new target name an
 
 Numbers 3 and 4 require values from the dicom preamble. Navigate to the zips folder. Type in:
 
-`module load /archive/code/datman.module`
+`module load /archive/code/packages.module`
 
 `source activate`
 
