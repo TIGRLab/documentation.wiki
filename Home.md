@@ -37,8 +37,7 @@ For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#tabl
     + [[ Renaming CAMH Scans with scans.csv ]]
 + Programming
     + [[ Introduction to Coding ]]    
-    + [[ Writing Tests ]]
-    + [[ Lab Code Review Standards ]]    
+    + [[ Writing Tests ]]  
     + [[ Dashboard coding ]]    
     + [[ Database access | Dashboard Database ]] 
 
