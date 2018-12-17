@@ -34,6 +34,5 @@
 + Programming
     + [[ Introduction to Coding ]]    
     + [[ Writing Tests ]]
-    + [[ Lab Code Review Standards ]]    
     + [[ Dashboard coding ]]    
     + [[ Database access | Dashboard Database ]] 
