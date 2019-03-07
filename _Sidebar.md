@@ -18,6 +18,7 @@
     + [[ FSL based DTI Processing ]]
     + [[ DTIPrep based DTI Processing | DTIPrep ]]
     + [[ fMRI Processing ]]
+    + [[ dwi preprocessing ]]
 + Data
   + Intro
     + [[ Data Naming ]]
