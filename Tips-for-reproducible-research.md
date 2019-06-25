@@ -5,8 +5,9 @@
 ## here are some links to useful tutorial sites on the topic
 
 ### Using Git
+We have a very basic overview of how to [use git here](https://github.com/TIGRLab/documentation/wiki/Using-Git).
 
-Jenny Bryan's Happy Git with R book is a super comprehensive book (still in draft more) that details how to use git for an R analysis project using the helper tools in rstudio. ([find it here](http://happygitwithr.com/))
+Jenny Bryan's Happy Git with R book is a super comprehensive book (still in draft form) that details how to use git for an R analysis project using the helper tools in rstudio. ([find it here](http://happygitwithr.com/))
 
 For organising a python based analysis project. Check out this repo for tips (https://github.com/uwescience/shablona)
 
