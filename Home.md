@@ -12,8 +12,8 @@ For dashboard documentation [see here](https://github.com/TIGRLab/dashboard#tabl
 + Resources
     + [[ Software ]]
     + [[ Compute Clusters ]]
-    + [[ Tips-for-reproducible-research ]]
-    + [[ Using-Git ]]
+    + [[ Tips for reproducible research ]]
+    + [[ Using Git ]]
     + [[ Laptops ]] 
     + [[ Remote Access ]]
     + [[ Affiliations ]]
