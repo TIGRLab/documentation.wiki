@@ -7,8 +7,8 @@
 + Resources
     + [[ Software ]]
     + [[ Compute Clusters ]]
-    + [[ Tips-for-reproducible-research ]]
-    + [[ Using-Git]]
+    + [[ Tips for reproducible research ]]
+    + [[ Using Git]]
     + [[ Laptops ]] 
     + [[ Remote Access ]]
     + [[ Archiving emails ]]
