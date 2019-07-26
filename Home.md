@@ -4,7 +4,6 @@ Welcome to the TIGRLab documentation wiki! This hopes to provide information tha
 
 
 + Onboarding
-  + 
 
 + Technical Skills
    + Using the queue
