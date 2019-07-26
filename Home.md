@@ -27,6 +27,7 @@ Welcome to the TIGRLab documentation wiki! This hopes to provide information tha
    + More lab documentation 
    + technical skills
    + Science stuff
+   + [[ NEW QC Dashboard ]]
 
 
 See the table of contents to the right for general lab documentation. 
