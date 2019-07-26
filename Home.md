@@ -4,13 +4,28 @@ Welcome to the TIGRLab documentation wiki! This hopes to provide information tha
 
 
 + Onboarding
+  + Our file system & organization
+  + Lab research
+  + Where to go for help (issues)
+  + Getting started to do list
+      + github acct
+      + slack acct
+      + lab calendar
+      + lab mailing list
+  + Lab Code of Conduct (coming soon!)
+  + stuff from dawn's pdf
 
 + Technical Skills
+   + Using linux
    + Using the queue
    + Using git
+   + Reproducible research tips
 
 + Links to Other Resources
 
++ Extra stuff you may want 
+  + getting remote access
+  
 
 See the table of contents to the right for general lab documentation. 
 
