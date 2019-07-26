@@ -19,13 +19,15 @@ Welcome to the TIGRLab documentation wiki! This hopes to provide information tha
    + Using linux
    + Using the queue
    + Using git
+   + Intro to coding
+   + Intro to writing tests
    + Reproducible research tips
 
-+ Links to Other Resources
++ Resources
+   + More lab documentation 
+   + technical skills
+   + Science stuff
 
-+ Extra stuff you may want 
-  + getting remote access
-  
 
 See the table of contents to the right for general lab documentation. 
 
