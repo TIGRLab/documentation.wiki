@@ -30,3 +30,5 @@ Anyone with a lab account can get access to CAMH's Specialised Computing Cluster
 
 ## Scinet
 To get access to scinet you have to register at compute canada and then apply for scinet access. Their website has [complete instructions here](https://www.computecanada.ca/research-portal/account-management/apply-for-an-account/). You will need to ask a lab member with access for the correct RAC to use to get access to our allocation. Scinet is the largest of all three clusters, but is widely (and heavily) used so you're more likely to have to wait. You'll also have to be more careful about how you structure your jobs and what resources you request because they're more strict.
+
+Once you have an account you can login with `ssh <scinet username>@niagara.scinet.utoronto.ca`
