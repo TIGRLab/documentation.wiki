@@ -1,4 +1,14 @@
-Welcome to the documentation wiki! See the table of contents to the right for general lab documentation. 
+Welcome to the TIGRLab documentation wiki! This hopes to provide information that our TIGR CUBs (Computational User Base) may need. 
+
+
++ Onboarding
+
++ Software Skills
+
++ Links to Other Resources
+
+
+See the table of contents to the right for general lab documentation. 
 
 For TIGRLab admin documentation [see here instead](https://github.com/TIGRLab/admin/wiki)  
 For datman documentation [see here](https://github.com/TIGRLab/datman/wiki/)  
