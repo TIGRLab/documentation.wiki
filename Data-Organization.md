@@ -3,13 +3,13 @@
    - Anyone interested in how we manage the data in `/archive`
 
 ## Overview
-The data on the TIGRlab system lives in `/archive/data-2.0`. 
+The data on the TIGRlab system lives in `/archive/data` (this is identical to `/archive/data/data-2.0`). 
 
-Briefly, MRI data is uploaded to our [XNAT database](http://da55.pet.utoronto.ca:5004), downloaded into `/archive/data-2.0` by [`datman`](https://github.com/TIGRLab/datman), and then further inspected and pre-processed by various pipelines managed by `datman`. All important metadata is also stored here regarding data quality and organization.
+Briefly, MRI data is uploaded to our [XNAT database](http://da55.pet.utoronto.ca:5004), downloaded into `/archive/data` by [`datman`](https://github.com/TIGRLab/datman), and then further inspected and pre-processed by various pipelines managed by `datman`. All important metadata is also stored here regarding data quality and organization.
 
 The folder structure for a typical project will look like this:
 ```
-/archive/data-2.0/SPINS
+/archive/data/SPINS
     bin/
     data/
     docs/
@@ -46,6 +46,7 @@ The `filetype/` name tells you a little about what kind of data you should expec
 + `mnc/`: DICOM-to-MINC converted data.
 + `nii/`: DICOM-to-NIFTI converted data.
 + `nrrd/`: DICOM-to-nrrd converted data.
++ `bids/`: NIFTI-to-BIDS converted data.
 + `RESOURCES`: all 'other' (non dicom) data extracted from the XNAT server for a given subject. This could be things like the raw behavioural data from a subject, or the tech notes from the MR unit.
 
 Accompanying these files are outputs from some of our analytic pipelines:
