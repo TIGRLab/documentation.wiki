@@ -1,9 +1,14 @@
+NEW DRAFT:
+
 Welcome to the TIGRLab documentation wiki! This hopes to provide information that our TIGR CUBs (Computational User Base) may need. 
 
 
 + Onboarding
+  + 
 
-+ Software Skills
++ Technical Skills
+   + Using the queue
+   + Using git
 
 + Links to Other Resources
 
