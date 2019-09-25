@@ -1,15 +1,22 @@
 There are two approved methods for remote access. Everyone can request remote access - and you should do so if you're planning to work remotely, want to access data at conferences, or check on jobs in the evening/weekend!
 
 ## VPN Access
-First, you will need a 'soft VPN token' from IMG. To get this, fill out the form at `/projects/admin/vpn-account-request-form.doc` and get it back to staff (it needs to be signed by Dr. Voineskos and ultimately sent to Research IT/IMG). You should made an explicit note on the form that you want access to MobaXTerm (which allows for the opening of external displays via the terminal) as opposed to puTTy, which is the default, and does not. 
+### 1. Getting MobilePass access
+First, you will need a 'soft VPN token' from IMG. To get this, fill out the form at `/projects/admin/vpn-account-request-form.doc` and get it back to staff (it needs to be signed by Dr. Voineskos and ultimately sent to Research IT/IMG). 
 
-Then, someone from IMG will send you a link and credentials to configure the MobilePASS app on your smartphone, which is used for two-factor authentication. Your username will be set for you by IMG, and should be identical to your CAMH username (usally firstname_lastname). You will need to set up your own 4-digit password. 
+Then someone from IMG will send you a link and credentials to configure the MobilePASS app on your smartphone, which is used for two-factor authentication. Your username will be set for you by IMG, and should be identical to your CAMH username (usally firstname_lastname). You will need to set up your own 4-digit password. 
 
 If you don't already have [Citrix Receiver](https://www.citrix.com/products/receiver/), you will need to install it. You simply need to download and agree to the license agreement (i.e., install), and can stop before entering the server and domain information it requests at latter stages).
 
-After you have both Citrix and the MobilePASS app, navigate to [remote.camh.ca](remote.camh.ca). Select `VPN Access - CAMH Laptops Only`, enter your CAMH username and password, and the 8-digit code you generate with the MobilePASS app. 
+### 2. Getting MobaXTerm Access
+Once you have completed the first step go to insite.camh.net (if you're outside of camh while setting this up, you can log in to 'Basic Access' at remote.camh.ca to open insite). On the left side bar there is an 'IMG request form' link. Fill out the form with your info, selecting 'Myself' in the 'Who is this request for?' field and 'New non-clinical accounts' in the 'What are you requesting?' field. Ensure that your info is in the 'You' and 'Recipient' columns of the form as well. The 'approver' should be set to your manager, which for Kimel is Dielle Miranda. 
 
-If everything works, you should now see an `Administration` folder, in addition to the regular 'Clinical' and 'Non-Clinical' folders. Click `Administration`, and then `Remote Connections` and then `MobaXTerm`. This will launch a new window. Click `New session`. You can now shell into your favorite computer, by entering either its name or IP address in the `Remote host` dialogue box, and your lab username in the `Specify username` box. Once you enter your lab password, a terminal window will open. 
+On the next page select 'User account' in the 'Non-clinical' field and select 'Other accounts and special requests' and enter 'Requesting access to MobaXTerm'. And then click send. Your request needs to be approved by both your manager and David Rotenberg (and they should both be notified automatically once the form is sent). If there are any delays you may need to follow up with them.
+
+### 3. Logging in remotely
+After you have MobilePASS and approval to use MobaXTerm and have Citrix set up on your machine navigate to [remote.camh.ca](remote.camh.ca). Select `VPN Access - CAMH Laptops Only`, enter your CAMH username and password, and the 8-digit code you generate with the MobilePASS app. 
+
+If everything works, you should now see an `Administration` folder, in addition to the regular 'Clinical' and 'Non-Clinical' folders. Click `Administration`, and then `Remote Connections` and then `MobaXTerm`. This will launch a new window. Click `New session`. You can now shell into your favorite computer by entering either its name or IP address in the `Remote host` dialogue box, and your lab username in the `Specify username` box. Once you enter your lab password, a terminal window will open. 
 
 And, you're in!
 
