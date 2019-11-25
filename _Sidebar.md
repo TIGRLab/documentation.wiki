@@ -1,23 +1,31 @@
 # Contents
 + [[Home]]
-+ Introduction
-    + [[ Start Here | New TIGRLab Member To-Do List ]]
-    + [[ Filesystem organization ]]
-    + [[ Getting Help ]]    
-    + [[ Lab websites ]]
-    + [[ CAMH resources ]]  
-    + [[ Lab Calendar ]]
-    + [[ Lab research ]]
++ Onboarding / Introduction
+  + [[ Start Here | New TIGRLab Member To-Do List ]]
+  + [[ Filesystem organization ]]
+  + [[ Getting Help ]]   
+  + [[ Lab Calendar ]]
+  + [[ Lab research ]]
 + Resources
-    + [[ Software ]]
-    + [[ Compute Clusters ]]
-    + [[ Tips for reproducible research ]]
-    + [[ Using Git]]
-    + [[ Laptops ]] 
-    + [[ Remote Access ]]
-    + [[ Archiving emails ]]
-    + [[ Affiliations ]]
-    + [[ SOP Tracking Documents ]]
+  + [[ Remote Access ]]
+  + [[ Compute Clusters ]]  
+  + [[ Laptops ]]
+  + [[ Tips for reproducible research ]]
+  + [[ Lab websites ]]
+  + [[ CAMH websites ]]
+  + [[ Software ]]    
+  + [[ Affiliations ]]
+  + [[ SOP Tracking Documents ]]
++ Technical Skills
+  + Intro
+    + [[ Using Git ]]
+    + [[ Introduction to Coding ]]    
+  + Advanced
+    + [[ Writing Tests ]]
+    + [[ Dashboard coding ]]    
+    + [[ Database access | Dashboard Database ]] 
++ Offboarding
+  + [[ Archiving emails ]]
 + Methods
     + [[ FreeSurfer ]]
     + [[ FSL based DTI Processing ]]
@@ -37,8 +45,3 @@
     + [[ Organization | Data Organization]]
     + [[ Archive Pipelines]]
     + [[ Renaming CAMH Scans with scans.csv ]]
-+ Programming
-    + [[ Introduction to Coding ]]    
-    + [[ Writing Tests ]]
-    + [[ Dashboard coding ]]    
-    + [[ Database access | Dashboard Database ]] 
