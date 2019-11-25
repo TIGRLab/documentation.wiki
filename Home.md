@@ -1,35 +1,3 @@
-NEW DRAFT:
-
-Welcome to the TIGRLab documentation wiki! This hopes to provide information that our TIGR CUBs (Computational User Base) may need. 
-
-
-+ Onboarding
-  + Our file system & organization
-  + Lab research
-  + Where to go for help (issues)
-  + Getting started to do list
-      + github acct
-      + slack acct
-      + lab calendar
-      + lab mailing list
-  + Lab Code of Conduct (coming soon!)
-  + stuff from dawn's pdf
-
-+ Technical Skills
-   + Using linux
-   + Using the queue
-   + Using git
-   + Intro to coding
-   + Intro to writing tests
-   + Reproducible research tips
-
-+ Resources
-   + More lab documentation 
-   + technical skills
-   + Science stuff
-   + [[ NEW QC Dashboard ]]
-
-
 See the table of contents to the right for general lab documentation. 
 
 For TIGRLab admin documentation [see here instead](https://github.com/TIGRLab/admin/wiki)  
