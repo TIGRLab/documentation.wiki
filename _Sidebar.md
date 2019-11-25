@@ -3,26 +3,30 @@
 + Onboarding / Introduction
   + [[ Start Here | New TIGRLab Member To-Do List ]]
   + [[ Filesystem organization ]]
+  + [[ Modules ]]
   + [[ Getting Help ]]   
   + [[ Lab Calendar ]]
   + [[ Lab research ]]
 + Resources
   + [[ Remote Access ]]
   + [[ Compute Clusters ]] 
-  + [[ Modules ]]
-  + [[ bashrc ]]
+  + [[ Private Modules ]]
   + [[ Laptops ]]
   + [[ Lab websites ]]
   + [[ CAMH websites | CAMH resources ]]
 + Other
-  + [[ Tips for reproducible research ]]
   + [[ Software ]]    
   + [[ Affiliations ]]
   + [[ SOP Tracking Documents ]]
 + Technical Skills
   + Intro
+    + [[ Using Linux ]]
+    + [[ Using the Terminal ]]
     + [[ Using Git ]]
-    + [[ Introduction to Coding ]]    
+    + [[ Using the Queue ]]
+    + [[ The bashrc file ]]
+    + [[ Introduction to Coding ]]  
+    + [[ Tips for reproducible research ]]  
   + Advanced
     + [[ Writing Tests ]]
     + [[ Dashboard coding ]]    
