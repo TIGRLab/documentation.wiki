@@ -8,7 +8,10 @@
   + [[ Lab research ]]
 + Resources
   + [[ Remote Access ]]
-  + [[ Compute Clusters ]]  
+  + [[ Compute Clusters ]]
+    + [[ Our Queue ]]
+    + [[ The SCC ]]
+    + [[ SciNet ]]  
   + [[ Laptops ]]
   + [[ Tips for reproducible research ]]
   + [[ Lab websites ]]
