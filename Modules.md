@@ -9,3 +9,6 @@ Modules are a neat way to allow multiple (possibly conflicting) versions of the 
 
 ## Private Modules
 Private modules are like regular modules but they're available only to the user that makes them. This means that users who are not system admins can install _some_ software of their own and load it as they need it. If you think you might need this, you can learn more at [Private Modules](https://github.com/TIGRLab/documentation/wiki/Private-Modules)
+
+## Additional Info
+Knowing more isnt necessary to use the modules effectively, but if you're curious you can learn more about modules from [lmod's documentation](https://lmod.readthedocs.io/en/latest/). The module files we use are stored at `/opt/quarantine/modules/` if you want to see them. They can be written in [TCL](https://en.wikibooks.org/wiki/Tcl_Programming/Introduction) or [Lua](https://en.wikipedia.org/wiki/Lua_(programming_language)).
