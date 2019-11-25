@@ -12,7 +12,7 @@
   + [[ Laptops ]]
   + [[ Tips for reproducible research ]]
   + [[ Lab websites ]]
-  + [[ CAMH websites ]]
+  + [[ CAMH websites | CAMH resources ]]
   + [[ Software ]]    
   + [[ Affiliations ]]
   + [[ SOP Tracking Documents ]]
