@@ -10,3 +10,6 @@ This page will tell you how our file system is organized and where to find some 
 
 ## Our modules
 Most people will not need this part but if you want to see our module files or see examples of module files (for instance if you're trying to make a private module) you can find them at `/opt/quarantine/modules/`. Our SCC modules can be found at `/KIMEL/quarantine/modules/`
+
+## Printing
+Our printer is outside room 101 (Colin / Erin's office). Its name is km-bizhub-368. All our workstations are automatically configured to print here without requiring your CAMH credentials. If you print from a CAMH computer, however, you may need to find this printer in the list of available ones and log in with your CAMH account (NOT your tigrlab account)
