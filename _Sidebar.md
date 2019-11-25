@@ -3,6 +3,7 @@
 + Introduction
     + [[ Start Here | New TIGRLab Member To-Do List ]]
     + [[ Lab Calendar ]]
+    + [[ Getting Help ]]
     + [[ Lab research ]]
     + [[ Important links ]]  
 + Resources
