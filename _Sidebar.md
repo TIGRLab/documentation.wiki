@@ -9,10 +9,13 @@
 + Resources
   + [[ Remote Access ]]
   + [[ Compute Clusters ]] 
+  + [[ Modules ]]
+  + [[ bashrc ]]
   + [[ Laptops ]]
-  + [[ Tips for reproducible research ]]
   + [[ Lab websites ]]
   + [[ CAMH websites | CAMH resources ]]
++ Other
+  + [[ Tips for reproducible research ]]
   + [[ Software ]]    
   + [[ Affiliations ]]
   + [[ SOP Tracking Documents ]]
