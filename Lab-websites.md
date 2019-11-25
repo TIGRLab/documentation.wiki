@@ -1,8 +1,10 @@
-### Kimel TIGRlab - general
+This page lists links to our various servers, paid subscriptions and passpack (where we keep all our login credentials for lab members to use).
+
+## TIGRlab - general
 
 [Lab website (GitHub)](http://imaging-genetics.camh.ca/). This is the most-used website, that has member profiles, information about projects and tools, etc. It is currently being maintained by Erin.
 
-[Lab website (CAMH)](https://www.camh.ca/en/science-and-research/institutes-and-centres/campbell-family-mental-health-research-institute/research-focus-campbell-institute/kimel-family-translational-imaging-genetics-lab). This is our official but bare-bones website on camh.ca (note: currently under construction). It is currently being updated by Navona.
+[Lab website (CAMH)](https://www.camh.ca/en/science-and-research/institutes-and-centres/campbell-family-mental-health-research-institute/research-focus-campbell-institute/kimel-family-translational-imaging-genetics-lab). This is our official but bare-bones website on camh.ca (note: currently under construction).
 
 [Lab meeting](https://tinyurl.com/tigr-presentation) presentation slides, as well as [lab posters](https://tinyurl.com/tigr-posters), IMS students' [PAC meetings](https://tinyurl.com/tigr-pac), and [talks](https://tinyurl.com/tigr-talks) are archived in google drive.
 
@@ -12,22 +14,10 @@
 
 [PassPack](https://www.passpack.com/online/). This is our password manager, and has an always-current collection of links, usernames, and passwords to a number of platforms that are useful to lab members, including common email addresses (including the lab listserv kimel-lab@info2.camh.net, and our tigrlab@camh.ca and tigrlab@gmail.com email addresses), software (GoToMeeting, Adobe Illustrator, PaperPile), journal submission websites, and data repositories. Please add and edit passwords as required. Ask a staff member for up-to-date login credentials.
 
-### Kimel TIGRlab - data management
+## TIGRlab - data management
 
 [QC Dashboard](srv-dashboard.camhres.ca). The Dashbaord was developed in the lab to facilitate QA and QC of imaging data. The Dashboard requires GitHub authentication.
 
 [XNAT](https://xnat.imaging-genetics.camh.ca/app/template/Login.vm). XNAT is our imaging database. All of the imaging data that we manage is stored in XNAT, in addition to our file system.  
 
 [REDCap](https://edc.camhx.ca/redcap/). We are increasingly using REDCap for non-imaging data management. You can request an account via an IMG request. Please note that the SPINS study is hosted by [AHRC at St. Mikes](https://redcap.smh.ca/redcap/), and [regulated clinical trials](https://redcap.camhx.ca/redcap/index.php?action=myprojects) also have their own instance at CAMH. 
-
-### CAMH general
-
-**IT HelpDesk: ext 6011.** Call to report IT issues related to CAMH infrastructure, such as expired credentials, wifi connectivity, etc.
-
-**Maintenance: ext 30000.** Call to request assistance with cleaning, garbage removal, repairs, etc.
-
-[IMG requests](http://insite.camh.ca/forms/admin_forms/61699_it_telecom_services_request_form2011.html). An IMG request is required for many types of telecommunications/software/hardware requests. Ask a staff member if you're unsure before submitting a request.
-
-[Research portal](http://ishare.camh.ca/sites/rso/Pages/default.aspx). Includes links for room bookings, travel preauths, grant documents, etc.
-
-[CAMH Secure File Transfer (SFT)](filetransfer.camh.ca) allows has strong encryption, automatic receipt notification, and transfer of up to 2GB.
