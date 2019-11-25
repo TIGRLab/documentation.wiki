@@ -5,7 +5,7 @@
     + [[ Filesystem organization ]]
     + [[ Getting Help ]]    
     + [[ Lab websites ]]
-    + [[ CAMH websites ]]  
+    + [[ CAMH resources ]]  
     + [[ Lab Calendar ]]
     + [[ Lab research ]]
 + Resources
