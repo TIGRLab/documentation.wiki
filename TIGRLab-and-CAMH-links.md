@@ -24,7 +24,7 @@
 
 **IT HelpDesk: ext 6011.** Call to report IT issues related to CAMH infrastructure, such as expired credentials, wifi connectivity, etc.
 
-**Maintenance: ext 3000.** Call to request assistance with cleaning, garbage removal, repairs, etc.
+**Maintenance: ext 30000.** Call to request assistance with cleaning, garbage removal, repairs, etc.
 
 [IMG requests](http://insite.camh.ca/forms/admin_forms/61699_it_telecom_services_request_form2011.html). An IMG request is required for many types of telecommunications/software/hardware requests. Ask a staff member if you're unsure before submitting a request.
 
