@@ -2,11 +2,11 @@
 + [[Home]]
 + Introduction
     + [[ Start Here | New TIGRLab Member To-Do List ]]
-    + [[ Where to Find Things ]]
     + [[ Lab Calendar ]]
     + [[ Getting Help ]]
+    + [[ Where to Find Things ]]
+    + [[ TIGRLab and CAMH links ]]  
     + [[ Lab research ]]
-    + [[ Important links ]]  
 + Resources
     + [[ Software ]]
     + [[ Compute Clusters ]]
