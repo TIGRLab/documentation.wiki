@@ -1,7 +1,7 @@
 # Contents
 + [[Home]]
 + Introduction
-    + [[ Start Here | Introduction to TIGRlab Computer System ]]
+    + [[ Start Here | New TIGRLab Member To-Do List ]]
     + [[ Lab research ]]
     + [[ Important links ]]  
 + Resources
