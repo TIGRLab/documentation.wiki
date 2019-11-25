@@ -2,9 +2,10 @@
 + [[Home]]
 + Introduction
     + [[ Start Here | New TIGRLab Member To-Do List ]]
-    + [[ Getting Help ]]
-    + [[ Where to Find Things ]]
-    + [[ TIGRLab and CAMH links ]]  
+    + [[ Filesystem organization ]]
+    + [[ Getting Help ]]    
+    + [[ Lab websites ]]
+    + [[ CAMH websites ]]  
     + [[ Lab Calendar ]]
     + [[ Lab research ]]
 + Resources
