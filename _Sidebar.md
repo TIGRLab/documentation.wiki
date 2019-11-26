@@ -17,7 +17,6 @@
   + [[ Affiliations ]]
 + Technical Skills
   + Intro
-    + [[ Using Linux ]]
     + [[ Using the Terminal ]]
     + [[ Using Git ]]
     + [[ Using the Queue ]]
