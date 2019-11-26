@@ -1,0 +1,2 @@
+Kevin's user documentation for slurm can be [found here](https://github.com/TIGRLab/TIGRSlurm-Docs/blob/master/slurm-front.d/slurm-users.org) and [here](https://github.com/TIGRLab/TIGRSlurm-Docs/blob/master/slurm-front.d/slurm-users.org)
+With some additional documentation on how to use SciNet's queue [effectively here](https://github.com/TIGRLab/TIGRSlurm-Docs/blob/master/SciNet.md)
