@@ -14,10 +14,7 @@
   + [[ Laptops ]]
   + [[ Lab websites ]]
   + [[ CAMH websites | CAMH resources ]]
-+ Other
-  + [[ Software ]]    
   + [[ Affiliations ]]
-  + [[ SOP Tracking Documents ]]
 + Technical Skills
   + Intro
     + [[ Using Linux ]]
@@ -33,6 +30,9 @@
     + [[ Database access | Dashboard Database ]] 
 + Offboarding
   + [[ Archiving emails ]]
++ Other
+  + [[ Software ]]    
+  + [[ SOP Tracking Documents ]]
 + Methods
     + [[ FreeSurfer ]]
     + [[ FSL based DTI Processing ]]
