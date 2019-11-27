@@ -13,7 +13,6 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
   + Intro
     + [[ Using the Terminal ]]
     + [[ Using Git ]]
-    + [[ Using the Queue ]]
     + [[ The bashrc file ]]
     + [[ Introduction to Coding ]]  
     + [[ Tips for reproducible research ]]  
