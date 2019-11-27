@@ -6,7 +6,6 @@
   + [[ Modules ]]
   + [[ Queue basics ]]
   + [[ Getting Help ]]   
-  + [[ Lab Calendar ]]
   + [[ Lab research ]]
 + Technical Skills
   + Intro
@@ -23,6 +22,7 @@
   + [[ Compute Clusters ]] 
   + [[ Private Modules ]]
   + [[ Laptops ]]
+  + [[ Lab Calendar ]]
   + [[ Lab websites ]]
   + [[ CAMH websites | CAMH resources ]]
   + [[ Affiliations ]]
