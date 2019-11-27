@@ -4,7 +4,7 @@
   + [[ Start Here | New TIGRLab Member To-Do List ]]
   + [[ Filesystem organization ]]
   + [[ Modules ]]
-  + [[ 'Queue' basics ]]
+  + [[ Queue basics ]]
   + [[ Getting Help ]]   
   + [[ Lab Calendar ]]
   + [[ Lab research ]]
