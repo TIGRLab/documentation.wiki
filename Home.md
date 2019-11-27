@@ -6,8 +6,8 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
   + [[ Start Here | New TIGRLab Member To-Do List ]]
   + [[ Filesystem organization ]]
   + [[ Modules ]]
+  + [[ Queue basics ]]
   + [[ Getting Help ]]   
-  + [[ Lab Calendar ]]
   + [[ Lab research ]]
 + Technical Skills
   + Intro
@@ -17,13 +17,14 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
     + [[ Introduction to Coding ]]  
     + [[ Tips for reproducible research ]]  
   + Advanced
-    + [[ Writing Tests ]]
+    + [[ Writing Tests ]]   
     + [[ Database access | Dashboard Database ]] 
 + Resources
   + [[ Remote Access ]]
   + [[ Compute Clusters ]] 
   + [[ Private Modules ]]
   + [[ Laptops ]]
+  + [[ Lab Calendar ]]
   + [[ Lab websites ]]
   + [[ CAMH websites | CAMH resources ]]
   + [[ Affiliations ]]
