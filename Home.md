@@ -18,7 +18,6 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
     + [[ Tips for reproducible research ]]  
   + Advanced
     + [[ Writing Tests ]]
-    + [[ Dashboard coding ]]    
     + [[ Database access | Dashboard Database ]] 
 + Resources
   + [[ Remote Access ]]
