@@ -13,7 +13,7 @@ If you follow that link it will take you to page that looks like below. Click th
 
 After you've clicked the button it should bring up a list of issue templates you can choose from, or you can choose to open a blank issue if your problem does not fit into these categories. The templates, if one is relevant to your problem, will help guide you to write a more informative issue and help make it easier for us to resolve your problem.
 
-[[ https://github.com/TIGRLab/documentation/blob/master/imgs/open_blank_issue.png ]]
+[[ https://github.com/TIGRLab/documentation/blob/master/imgs/blank_issue.png ]]
 
 Some additional tips for writing a good issue (and making it easier for us to fix your problem):
 - Try to use a descriptive title
