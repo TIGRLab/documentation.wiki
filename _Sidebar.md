@@ -31,6 +31,8 @@
   + [ Dashboard Docs ](https://github.com/TIGRLab/dashboard#table-of-contents)
   + [ Admin Docs ](https://github.com/TIGRLab/admin/wiki)
   + [ Queue Docs ](https://github.com/TIGRLab/TIGRSlurm-Docs)
++ Offboarding
+  + [[ Archiving emails ]]
 + Data
   + Intro
     + [[ Data Naming ]]
@@ -44,8 +46,6 @@
     + [[ Organization | Data Organization]]
     + [[ Archive Pipelines]]
     + [[ Renaming CAMH Scans with scans.csv ]]
-+ Offboarding
-  + [[ Archiving emails ]]
 + Other
   + [[ Software ]]    
   + [[ SOP Tracking Documents ]]
