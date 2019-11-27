@@ -11,21 +11,9 @@ If you follow that link it will take you to page that looks like below. Click th
 
 [[ https://github.com/TIGRLab/documentation/blob/master/imgs/how_to_make_issue.png ]]
 
-After you've clicked the button it should bring up a list of issue templates you can choose from, or you can choose to open a blank issue if your problem does not fit into these categories. The templates, if one is relevant to your problem, will help guide you to write a more informative issue and help make it easier for us to resolve your problem.
+After you've clicked the button it should bring up a list of issue templates you can choose from or you can choose to open a blank issue if your problem does not fit into these categories. The templates, if one is relevant to your problem, will help guide you to write a more informative issue and help make it easier for us to resolve your problem.
 
 [[ https://github.com/TIGRLab/documentation/blob/master/imgs/blank_issue.png ]]
-
-Some additional tips for writing a good issue (and making it easier for us to fix your problem):
-- Try to use a descriptive title
-- Provide as much detail as possible in the body. 
-  - If you're having a problem with archive or external data try to include relevant subject IDs and file system paths along with your explanation of the problem so we can locate the data easily.
-  - If it's a software error try to include the error message or a screenshot of the issue. 
-  - If you're asking for new software to be installed please provide a link to the software
-  - If it's a problem with a specific workstation remember to give the name of workstation (The name should always be on the sticker on the top of the tower and after the '@' on your command line prompt) 
-  - If your queue jobs are failing try to include any relevant logs you have, point us to the script you submitted, and show the command you used to submit your jobs. If your jobs are failing only on specific machines please provide the names of those machines.
-- Assign your issue to someone (preferably a relevant person but don't worry too much, we'll reassign it if there's someone better equipped to handle your problem):
-  - If your issue is **technical** (systems/queue/software) then you should assign Dawn (DESm1th) and/or Kevin (kimjetwav)
-  - If it's **data / study / pipelines** related you should assign one (or more) of: Erin (edickie), Jerry (jerdra), Michael (josephmje), Jovanka (jskocic) or Gabi (gabiherman).
 
 ## Help with CAMH Problems
 CAMH has a website for general IT help [available here](http://scotty.camh.ca/) (including info on [how to reset your CAMH password](http://scotty.camh.ca/how-to/reset-your-password)). Generally anything you need can be found by searching on insite.camh.net if you're using a computer on the camh network.
