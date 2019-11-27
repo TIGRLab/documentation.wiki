@@ -15,8 +15,7 @@
     + [[ Introduction to Coding ]]  
     + [[ Tips for reproducible research ]]  
   + Advanced
-    + [[ Writing Tests ]]
-    + [[ Dashboard coding ]]    
+    + [[ Writing Tests ]]   
     + [[ Database access | Dashboard Database ]] 
 + Resources
   + [[ Remote Access ]]
