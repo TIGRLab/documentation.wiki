@@ -6,15 +6,15 @@ We have three clusters available to us:
 
 All three clusters use Slurm. A quick overview of slurm commands can be [found here](https://www.rc.fas.harvard.edu/resources/documentation/convenient-slurm-commands/). Their official documentation [is here](https://slurm.schedmd.com/)
 
-# Submitting jobs
+## Submitting jobs
 Commands available:
   - sbatch. Built in to slurm and available on all three clusters. Docs: `man sbatch` or the official [docs here](https://slurm.schedmd.com/sbatch.html). 
   - qbatch. A python package installed on our cluster and the SCC. Makes it a bit easier to submit jobs by automatically setting certain settings. Docs: Official [docs here](https://github.com/pipitone/qbatch)
 
-# Checking on your jobs
+## Checking on your jobs
 `sacct`. Without any options it will show a list of your submitted jobs only. If you use `sacct -a` it will show you all jobs currently submitted so you can get an overview of how busy the queue is.
 
-# Cancelling jobs
+## Cancelling jobs
 Cancel a specific job:
 `scancel <job id>`
 Cancel all of your jobs:
