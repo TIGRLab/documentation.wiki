@@ -20,6 +20,7 @@
     + [[ Using the Terminal ]]
     + [[ Using Git ]]
     + [[ Using the Queue ]]
+    + [ TIGR-PURR ](https://tigrlab-nextflow-personal.readthedocs.io/en/latest/)
     + [[ The bashrc file ]]
     + [[ Introduction to Coding ]]  
     + [[ Tips for reproducible research ]]  
@@ -27,6 +28,19 @@
     + [[ Writing Tests ]]
     + [[ Dashboard coding ]]    
     + [[ Database access | Dashboard Database ]] 
++ Data
+  + Intro
+    + [[ Data Naming ]]
+    + [[ Data Documentation ]]
+  + Intermediate
+    + [[ QC - dashboard]]
+    + [[ QC - Kimel staff ]]
+    + [[ QC - terminal ]]
+  + Advanced
+    + [[ Study Setup ]]
+    + [[ Organization | Data Organization]]
+    + [[ Archive Pipelines]]
+    + [[ Renaming CAMH Scans with scans.csv ]]
 + Offboarding
   + [[ Archiving emails ]]
 + Other
@@ -37,17 +51,3 @@
     + [[ FSL based DTI Processing ]]
     + [[ DTIPrep based DTI Processing | DTIPrep ]]
     + [[ fMRI Processing ]]
-    + [[ dwi preprocessing ]]
-+ Data
-  + Intro
-    + [[ Data Naming ]]
-    + [[ Data Documentation ]]
-  + Intermediate
-    + [[ QC - dashboard]]
-    + [[ QC - Kimel staff ]]
-    + [[ QC - terminal ]]
-  + Advanced / Admin only
-    + [[ Study Setup ]]
-    + [[ Organization | Data Organization]]
-    + [[ Archive Pipelines]]
-    + [[ Renaming CAMH Scans with scans.csv ]]
