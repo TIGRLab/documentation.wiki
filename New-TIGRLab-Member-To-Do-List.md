@@ -8,6 +8,4 @@ As a new lab member here are the first things you should do to get settled in to
 
 - [ ] **Get access to our slack channel**. Talk to a lab member and ask for an invite! This one is optional, but we use our slack to organize lab outings and just generally chat / ask each other questions so you'll be out of the loop without it.
 
-- [ ] **Check out our PDF of resources and tips**. We've compiled a bunch of up-to-date and useful info as a reference and left it at `/projects/kimel_resources_and_tips.pdf`
-
 - [ ] **Browse through the rest of this wiki!** Not all pages on the wiki are relevant to everyone, or relevant right when you start, but there is a lot scattered throughout its pages that will help acclimate you to the lab. Once you have your GitHub account, you may add/edit pages (please do!). Also please let us know if you see room for improvement in our wiki as you read through it.
