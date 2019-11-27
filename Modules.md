@@ -7,6 +7,11 @@ Modules are a neat way to allow multiple (possibly conflicting) versions of the 
 - `module unload <modulename>`: Lets you unload software once you're done with it
 - `module swap <modulename>`: Lets you change module versions. E.g. `module swap FSL/5.0.11` when you have 6.0.0 loaded will switch to the older version without you first having to unload 6.0.0. 
 
+There are also other commands available and various options you can set. You can see the full list of options by running `module help`
+
+## Accessing our SCC modules
+Our lab's modules aren't available by default on the SCC. To add them to the `module avail` list them you first need to run `module load /KIMEL/quarantine/modules/quarantine`
+
 ## Private Modules
 Private modules are like regular modules but they're available only to the user that makes them. This means that users who are not system admins can install _some_ software of their own and load it as they need it. If you think you might need this, you can learn more at [Private Modules](https://github.com/TIGRLab/documentation/wiki/Private-Modules)
 
