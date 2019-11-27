@@ -7,6 +7,18 @@
   + [[ Getting Help ]]   
   + [[ Lab Calendar ]]
   + [[ Lab research ]]
++ Technical Skills
+  + Intro
+    + [[ Using the Terminal ]]
+    + [[ Using Git ]]
+    + [[ Using the Queue ]]
+    + [[ The bashrc file ]]
+    + [[ Introduction to Coding ]]  
+    + [[ Tips for reproducible research ]]  
+  + Advanced
+    + [[ Writing Tests ]]
+    + [[ Dashboard coding ]]    
+    + [[ Database access | Dashboard Database ]] 
 + Resources
   + [[ Remote Access ]]
   + [[ Compute Clusters ]] 
@@ -15,19 +27,11 @@
   + [[ Lab websites ]]
   + [[ CAMH websites | CAMH resources ]]
   + [[ Affiliations ]]
-+ Technical Skills
-  + Intro
-    + [[ Using the Terminal ]]
-    + [[ Using Git ]]
-    + [[ Using the Queue ]]
-    + [ TIGR-PURR ](https://tigrlab-nextflow-personal.readthedocs.io/en/latest/)
-    + [[ The bashrc file ]]
-    + [[ Introduction to Coding ]]  
-    + [[ Tips for reproducible research ]]  
-  + Advanced
-    + [[ Writing Tests ]]
-    + [[ Dashboard coding ]]    
-    + [[ Database access | Dashboard Database ]] 
+  + [ TIGR-PURR ](https://tigrlab-nextflow-personal.readthedocs.io/en/latest/)
+  + [ Datman Docs ](https://github.com/TIGRLab/datman/wiki)
+  + [ Dashboard Docs ](https://github.com/TIGRLab/dashboard#table-of-contents)
+  + [ Admin Docs ](https://github.com/TIGRLab/admin/wiki)
+  + [ Queue Docs ](https://github.com/TIGRLab/TIGRSlurm-Docs)
 + Data
   + Intro
     + [[ Data Naming ]]
