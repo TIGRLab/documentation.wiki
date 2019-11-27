@@ -1,8 +1,8 @@
 # Tips for Reproducible Research
 
-[Go to Erin's Lab meeting slide for on this topic](https://docs.google.com/presentation/d/1XhfGayWVvSP9IfOl-6UOyYEhznlx286NkwuP1sxTjBU/edit?usp=sharing)
+[Go to Erin's Lab meeting slides on this topic](https://docs.google.com/presentation/d/1XhfGayWVvSP9IfOl-6UOyYEhznlx286NkwuP1sxTjBU/edit?usp=sharing)
 
-## here are some links to useful tutorial sites on the topic
+## Here are some links to useful tutorial sites on the topic
 
 ### Using Git
 We have a very basic overview of how to [use git here](https://github.com/TIGRLab/documentation/wiki/Using-Git).
@@ -27,3 +27,6 @@ These papers do an excellent job of explaining the motivation behind these and h
 * Gorgolewski, Krzysztof J., Fidel Alfaro-Almagro, Tibor Auer, Pierre Bellec, Mihai Capotă, M. Mallar Chakravarty, Nathan W. Churchill, et al. 2017. “BIDS Apps: Improving Ease of Use, Accessibility, and Reproducibility of Neuroimaging Data Analysis Methods.” *PLoS Computational Biology* 13 (3):e1005209.(http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005209)
 
 For the current versions of the BIDS specification files see (http://bids.neuroimaging.io/).
+
+## Bookdown and R markdown for R
+Erin highly recommends using R markdown and using the tool [bookdown](https://bookdown.org/yihui/bookdown/) for R projects.
