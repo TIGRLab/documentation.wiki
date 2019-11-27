@@ -1,3 +1,0 @@
-The Quality Control (QC) Dashboard was developed in the Kimel Lab and released in December 2016 in an effort to better conduct MRI QC. It provides a unified interface for examining individual participant data, tracking longitudinal trends, and communicating issues with others.
-
-If you have been assigned to QC scanner outputs, the manual can be found [here](placeholder.placeholder.ca). Depending on the study you are QC-ing, you may also require training from a staff member or graduate student about what to expect from your specific study.
