@@ -1,3 +1,5 @@
+New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entirety! In general, though, this wiki is a reference. Read it as you need it :) 
+
 # Contents
 + [[Home]]
 + Onboarding / Introduction
