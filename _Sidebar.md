@@ -13,7 +13,8 @@
     + [[ Using Git ]]
     + [[ The bashrc file ]]
     + [[ Introduction to Coding ]]  
-    + [[ Tips for reproducible research ]]  
+    + [[ Tips for reproducible research ]]
+    + [[ Using virtual environments ]]  
   + Advanced
     + [[ Writing Python Tests | Writing Tests]]
 + Resources
