@@ -14,7 +14,7 @@
     + [[ The bashrc file ]]
     + [[ Introduction to Coding ]]  
     + [[ Tips for reproducible research ]]
-    + [[ Using virtual environments ]]  
+    + [[ Using Python virtual environments ]]  
   + Advanced
     + [[ Writing Python Tests | Writing Tests]]
 + Resources
