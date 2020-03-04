@@ -39,6 +39,7 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
   + Intro
     + [[ Data Naming ]]
     + [[ Data Documentation ]]
+    + [[ Datalad ]]
   + Intermediate
     + [[ QC - dashboard]]
     + [[ QC - Kimel staff ]]
