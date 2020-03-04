@@ -37,6 +37,7 @@
   + Intro
     + [[ Data Naming ]]
     + [[ Data Documentation ]]
+    + [[ Datalad ]]
   + Intermediate
     + [[ QC - dashboard]]
     + [[ QC - Kimel staff ]]
