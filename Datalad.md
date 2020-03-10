@@ -69,7 +69,7 @@ drwxr-xr-x 1 [yourusername] kimel  284 Mar 10 15:31 T1w
 
 The top file, `cifti_recon_all.log`, is a text file and was, in fact, copied over from the `/archive`. Because text files are generally very small and extremely sparse compared to neuroscience imaging files and similar, our DataLad configuration ensures that they are *always* fetched whenever you install a dataset.
 
-This also serves to make installed datasets more human-approachable; text files often contain metadata themselves, and can serve to allow you to read, in plain text, about the contents of the dataset you have just installed, or logs describing the success or failure of recent pipelines run over this dataset, allowing you to more easily determine how worthwhile it is to pull specific, large binary data files. Let’s investigate some of those binaries now. Here are some `T1w`s:
+This also serves to make installed datasets more human-approachable; text files often contain metadata themselves, and can serve to allow you to read about the contents of the dataset you have just installed via a `README` file, or peruse log files to learn about the success or failure of recent pipelines run over this dataset, allowing you to more easily determine how worthwhile it is to pull specific, large binary data files. Let’s investigate some of those binaries now. Here are some `T1w`s:
 
 ```sh
 ls -lh sub-CMHAEF011/T1w/T1w*
