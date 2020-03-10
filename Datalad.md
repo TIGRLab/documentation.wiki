@@ -122,8 +122,7 @@ get(ok): /projects/[yourusername]/ciftify/sub-CMHAEF015/T1w (directory)
 action summary:
   get (ok: 19)
 ```
-
-The ‘`**`’ pattern (known, incidentally, as a ‘globstar’), tells `datalad` to recursively find all files and directories whose names begin with ‘`T1w`’ in the current dataset, and fetch them. As a general rule, any form of wildcard expansion or pattern matching which is available *from the bash shell* for matching filenames will work with `datalad`, making it extremely convenient and economical to fetch *all and only* the files you want to work with. Having fetched our `T1w`s, our local installation of the dataset still only contains 972MB of data.
+The ‘`**`’ pattern (known, incidentally, as a ‘globstar’), tells `datalad` to recursively find everything below the current working directory, and the regular glob pattern ‘`*`’ after the ‘`T1w`’ tells `datalad` to limit its fetches to files with names beginning with `T1w`. As a general rule, any form of wildcard expansion or pattern matching which is available *from the bash shell* for matching filenames will work with `datalad`, making it extremely convenient and economical to fetch *all and only* the files you want to work with. Having fetched our `T1w`s, our local installation of the dataset still only contains 972MB of data.
 
 ## Working with dataset data
 
