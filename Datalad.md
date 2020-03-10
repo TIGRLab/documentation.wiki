@@ -80,7 +80,7 @@ lrwxrwxrwx 1 [yourusername] kimel 210 Mar 10 15:31 sub-CMHAEF011/T1w/T1w_brain.n
 lrwxrwxrwx 1 [yourusername] kimel 210 Mar 10 15:31 sub-CMHAEF011/T1w/T1w.nii.gz -> ../../.git/annex/objects/FW/gv/SHA256E-s3394192--6529db94d85ae8fc408b25889711ef9a9d53010a9c3f4b90f3bb2049ece2444e.nii.gz/SHA256E-s3394192--6529db94d85ae8fc408b25889711ef9a9d53010a9c3f4b90f3bb2049ece2444e.nii.gz
 ```
 
-These rather imposing looking files are the links. DataLad uses them to track precise references to the original data, including its location and content. If you wanted to work with these files, however, you wouldn’t be able to - they don’t exist in this copy of the dataset yet. Let’s get them!
+These rather imposing looking files are the links. DataLad uses them to track precise references to the original data, including its location and content. If you wanted to work with these data, however, you wouldn’t be able to - they don’t exist in this copy of the dataset yet, we only have the links that tell `datalad` how to acquire them. Let’s get them now!
 
 ```sh
 datalad get sub-CMHAEF011/T1w/T1w*
