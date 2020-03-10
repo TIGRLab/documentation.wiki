@@ -49,7 +49,7 @@ You should now have a directory in your `/projects` by the name of `ciftify`; th
 
 The original `/archive/data/ASDD/pipelines/bids_apps/ciftify` directory contains just over 7GB of data, while your newly installed ‘mirror’ dataset of ciftify contains only about 950MB of data! Why? By default, `datalad` always avoids *actually moving data* whenever possible. Instead, it mirrors the original dataset’s directory and file structure, and *only* stores the corresponding metadata and links that point to the real original location of the data - this way, you can have the data *available to you*, without actually having to fetch all 7GB of it.
 
-For such a small dataset as ASDD-ciftify, this hardly makes a difference, but for large datasets, the ability to lazily fetch only what data you really want becomes invaluable. Because of this purposeful laziness, `datalad install` is generally an extremely fast command, even when installing enormous datasets: all it actually copies is the metadata indicating where to fetch the data.
+For such a small dataset as ASDD-ciftify, this hardly makes a difference, but for large datasets, the ability to lazily fetch only those data you really want becomes invaluable. Because of this intelligent laziness, `datalad install` is generally an extremely fast command, even when installing enormous datasets: all it actually copies is the metadata indicating where to fetch the data.
 
 ## What have we actually got?
 
