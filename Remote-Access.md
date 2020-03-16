@@ -42,6 +42,6 @@ EXAMPLE COMMAND COMING VERY SOON
 
 Follow steps 1 through 3 above. Go to http://srv-dashboard.camhres.ca/. Congrats, you're in! You do not need an SCC account to access this.
 
-##RStudio Access
+## RStudio Access
 
 Follow steps 1 through 3 above. Then navigate to rstudio.camh.ca.
