@@ -34,9 +34,13 @@ Once you have both accounts and SCC access set up you can access our system remo
 [[https://github.com/TIGRLab/documentation/blob/master/remote_access/jupyter_terminal.png]]
 7. From here you can work on the SCC or you can ssh into your lab computer with `ssh yourkimelusername@yourmachinename`
 
-NOTE: If you ever need to view files graphically (eg. html files), you can navigate to your home directory and symlink them there. 
-
-EXAMPLE COMMAND COMING VERY SOON
+NOTE: If you ever need to view files graphically (eg. html files from a QC pipeline's output), you can navigate to your home directory and symlink them there. 
+Eg. 
+```
+cd . #(without being SSH-ed into a kimel lab computer) 
+ln -s /KIMEL/tigrlab/scratch/kimel_user/copied_folder . 
+```
+Now you will be able to view the files in your home directory on the jupyter hub sidebar. You can now open them in a new browser tab to look at them. 
 
 ## Dashboard Access 
 
@@ -44,4 +48,6 @@ Follow steps 1 through 3 above. Go to http://srv-dashboard.camhres.ca/. Congrats
 
 ## RStudio Access
 
-Follow steps 1 through 3 above. Then navigate to rstudio.camh.ca.
+Follow steps 1 through 3 above. Then navigate to rstudio.camh.ca. 
+
+NOTE: You can follow the same symlinking procedure as in the Jupyterhub access through the "terminal" tab on rstudio to copy your files over to the current directory so you can work on them. 
