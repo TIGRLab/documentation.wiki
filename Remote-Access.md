@@ -1,4 +1,4 @@
-There are two approved methods for remote access. Everyone can request remote access - and you should do so if you're planning to work remotely, want to access data at conferences, or check on jobs in the evening/weekend!
+There are two approved methods for remote access. Everyone can request remote access - and you should do so if you're planning to work remotely, want to access data at conferences, or check on jobs in the evening/weekend! If you don't have a VPN and have not spoken with a staff member about requesting one, please skip lower down to see instructions about accessing Jupyterhub, Rstudio, and the QC dashboard remotely. 
 
 ## VPN Access
 ### 1. Getting MobilePass access
@@ -21,7 +21,7 @@ If everything works, you should now see an `Administration` folder, in addition 
 And, you're in!
 
 ## Jupyterhub Access
-If you have a Kimel lab account (the one used to log into our machines), a CAMH account (the one used to access your email) and permission to access the SCC with your kimel account [requested here](http://info2.camh.net/scc/index.php/Account) you can get remote access through the jupyterhub. This option only gives you access through a terminal so if you need a GUI for anything you should set up the VPN instead/in addition.
+If you have a Kimel lab account (the one used to log into our machines), a CAMH account (the one used to access your email) **and permission to access the SCC with your kimel account** [requested here](http://info2.camh.net/scc/index.php/Account) you can get remote access through the jupyterhub. This option only gives you access through a terminal so if you need a GUI for anything you should set up the VPN instead/in addition.
 
 Once you have both accounts and SCC access set up you can access our system remotely by doing the following:
 
@@ -33,3 +33,15 @@ Once you have both accounts and SCC access set up you can access our system remo
 6. Once you're in you should see a 'new' button on the top right. If you click this, at the bottom of the menu there is a 'terminal' option. Clicking this will open a terminal on the SCC.
 [[https://github.com/TIGRLab/documentation/blob/master/remote_access/jupyter_terminal.png]]
 7. From here you can work on the SCC or you can ssh into your lab computer with `ssh yourkimelusername@yourmachinename`
+
+NOTE: If you ever need to view files graphically (eg. html files), you can navigate to your home directory and symlink them there. 
+
+EXAMPLE COMMAND COMING VERY SOON
+
+## Dashboard Access 
+
+Follow steps 1 through 3 above. Go to http://srv-dashboard.camhres.ca/. Congrats, you're in! You do not need an SCC account to access this.
+
+##RStudio Access
+
+Follow steps 1 through 3 above. Then navigate to rstudio.camh.ca.
