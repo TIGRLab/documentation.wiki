@@ -21,6 +21,7 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
     + [[ Writing Python Tests | Writing Tests ]]
 + Resources
   + [[ Remote Access ]]
+  + [[ SciNet ]]
   + [[ Compute Clusters ]] 
   + [[ Private Modules ]]
   + [[ Laptops ]]
