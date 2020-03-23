@@ -1,0 +1,1 @@
+Our full instructions for accessing and using SciNet are [stored here](https://github.com/TIGRLab/admin/wiki/SciNet) on our private wiki to protect sensitive info (e.g. IP addresses that shouldn't be public). You'll need to sign in to GitHub to see it. If you sign in and still can't access the page it means you need to ask a staff member to invite you to join TIGRLab.
