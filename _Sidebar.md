@@ -19,6 +19,7 @@
     + [[ Writing Python Tests | Writing Tests]]
 + Resources
   + [[ Remote Access ]]
+  + [[ SciNet ]]
   + [[ Compute Clusters ]] 
   + [[ Private Modules ]]
   + [[ Laptops ]]
