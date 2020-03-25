@@ -2,5 +2,4 @@ Our full instructions for accessing and using SciNet are [stored here](https://g
 
 # SciNet: What, why, how?
 
-As part of our work with publically available neuroscience datasets, Kimel Lab has a Resource Allocation (RAC) with the Computer Canada / SciNet Niagara cluster. This RAC affords us the use of SciNet Niagara facilities and resources on a lab-accounted _and_ member-accounted basis. Our RAC consists of 182 core years, divisible ac...
-TODO
+As part of our work with publically available neuroscience datasets, Kimel Lab has a Resource Allocation (RAC) with the Computer Canada / SciNet Niagara cluster. This RAC affords us the use of SciNet Niagara facilities and resources on a lab-accounted _and_ member-accounted basis. Our RAC consists of 182 core years, divisible across 80-core nodes in regular increments of no more than 24hs. In addition, SciNet Niagara affords us 20 terabytes of "temporary" scratch space _per-user_ and 10TB of "permanent" project space per user. We use these resources to store and process ... TODO
