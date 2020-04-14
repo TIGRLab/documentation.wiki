@@ -9,6 +9,8 @@
   + [[ Lab research ]]
 + Technical Skills
   + Intro
+    + [[ Remote Access ]]
+    + [[ SciNet ]]
     + [[ Using the Terminal ]]
     + [[ Using Git ]]
     + [[ The bashrc file ]]
@@ -18,8 +20,6 @@
   + Advanced
     + [[ Writing Python Tests | Writing Tests]]
 + Resources
-  + [[ Remote Access ]]
-  + [[ SciNet ]]
   + [[ Compute Clusters ]] 
   + [[ Private Modules ]]
   + [[ Laptops ]]
