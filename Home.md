@@ -12,6 +12,7 @@ New TIGR-Cubs should read the 'Onboarding / Introduction' section in its entiret
 + Technical Skills
   + Intro
     + [[ Remote Access ]]
+    + [[ Remote X with X2Go ]]
     + [[ SciNet ]]
     + [[ Using the Terminal ]]
     + [[ Using Git ]]
