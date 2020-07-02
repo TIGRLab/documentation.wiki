@@ -11,6 +11,7 @@
   + Intro
     + [[ Remote Access ]]
     + [[ SciNet ]]
+    + [[ Remote X with X2Go ]]
     + [[ Using the Terminal ]]
     + [[ Using Git ]]
     + [[ The bashrc file ]]
