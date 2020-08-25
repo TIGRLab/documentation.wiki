@@ -176,7 +176,7 @@ In this example, we've used pattern matching inside 'singlequotes'. Ordinarily t
 
 Essentially, using `datalad run` in this way is effectively much like handling these file list values yourself, except you offload the issue onto DataLad. In exchange for trusting DataLad to correctly handle the inputs and outputs, a successful `datalad run` command will make a `git commit` to the dataset with a commit message featuring a json describing the action taken to perform that commit's changes, looking something like this:
 
-``` log
+``` json-with-comments
 commit f50fd28ea90f63c9daa9f7d8dd78eef7df6e3ff2 (HEAD -> master)
 Author: Kevin J Witczak <kevin_witczak@camh.ca>
 Date:   Fri Aug 21 18:13:59 2020 -0400
