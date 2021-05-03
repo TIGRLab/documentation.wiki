@@ -243,7 +243,7 @@ Crucially, datasets in our lab should **not** use `* annex.backend=MD5E` as an a
 
 ``` sh
 datalad create new_dataset
-sed -i 's/MD5/SHA256/' new_dataset/.gitattributes
+sed -i 's/MD5/SHA256/' new_dataset/.gitattributes new_dataset/.git/config
 ```
 
 This can be performed at any time **before any data has been saved with `datalad save`**. Any work you do with a personally maintained dataset will be expected to be in, or upgraded to, the `SHA256E` backend before it is accepted into the archive.
@@ -252,7 +252,7 @@ Finally, if you choose the `text2git` config option pushes text files into a reg
 
 ``` sh
 datalad create -c text2git new_dataset
-sed -i 's/and/or/;s/=0/=1024/;s/MD5/SHA256/' new_dataset/.gitattributes
+sed -i 's/and/or/;s/=0/=1024/;s/MD5/SHA256/' new_dataset/.gitattributes new_dataset/.git/config
 ```
 
-Doing so will ensure that only small text files are placed directly in the repo, ensuring against massive, potentially very data-intensive `datalad install` operations.
+Doing so will configure that only small text files to be placed directly in the repo, ensuring against massive, potentially very data-intensive `datalad install` operations.
